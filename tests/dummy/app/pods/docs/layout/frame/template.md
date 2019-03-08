@@ -14,6 +14,19 @@ You should use `<Frame>` any time you need to wrap some content, from error bann
 {{docs/layout/frame/advanced-usage}}
 
 
+## Variants
+
+### default
+
+This is the variant used by the majority of the content.
+
+### no-styles
+
+Has no styling and is used to frame content inside other frames.
+
+{{docs/layout/frame/variant-no-styles}}
+
+
 ## Arguments
 
 ### highlight
@@ -66,6 +79,6 @@ Controls the tag used by the frame.
 {{docs/layout/frame/argument-tag}}
 
 ### variant
-`{string} 'default'`
+`{string} 'default|no-style'`
 
 Sets the aesthetic style of the frame.
