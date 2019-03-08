@@ -1,0 +1,11 @@
+.Hr {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+@value gray200 from 'ember-lighthouse/styles/color';
+.Hr[data-variant=default] {
+  height: 1px;
+  background: gray200;
+}

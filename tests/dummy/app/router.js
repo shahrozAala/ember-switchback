@@ -25,6 +25,7 @@ Router.map(function() {
       this.route('grid');
       this.route('spacing');
       this.route('frame');
+      this.route('hr');
     });
   });
 
