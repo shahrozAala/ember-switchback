@@ -10,6 +10,7 @@ Router.map(function() {
   docsRoute(this, function() {
     this.route('design', function() {
       this.route('colors');
+      this.route('shadows');
     });
 
     this.route('typography', function() {
