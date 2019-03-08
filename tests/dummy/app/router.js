@@ -14,6 +14,7 @@ Router.map(function() {
 
     this.route('typography', function() {
       this.route('heading');
+      this.route('p');
     });
 
     this.route('buttons', function() {
