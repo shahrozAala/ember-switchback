@@ -1,0 +1,45 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="button-argument-size.hbs"}}
+    <Button @size="small">
+      Save Changes
+    </Button>
+
+    <Button @size="medium">
+      Save Changes
+    </Button>
+
+    <Button @size="large">
+      Save Changes
+    </Button>
+
+    <br><br>
+
+    <Button @size="small" @variant="primary">
+      Save Changes
+    </Button>
+
+    <Button @size="medium" @variant="primary">
+      Save Changes
+    </Button>
+
+    <Button @size="large" @variant="primary">
+      Save Changes
+    </Button>
+
+    <br><br>
+
+    <Button @size="small" @variant="dangerous">
+      Save Changes
+    </Button>
+
+    <Button @size="medium" @variant="dangerous">
+      Save Changes
+    </Button>
+
+    <Button @size="large" @variant="dangerous">
+      Save Changes
+    </Button>
+  {{/demo.example}}
+
+  {{demo.snippet "button-argument-size.hbs"}}
+{{/docs-demo}}

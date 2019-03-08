@@ -1,0 +1,21 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="frame-advanced-usage.hbs"}}
+    <Frame
+      @highlight="left-red"
+      @padding="all-1"
+      @margin="bottom-1"
+      @onClick={{action "onClick"}}>
+      Error banner
+    </Frame>
+
+    <Frame
+      @highlight="top-green"
+      @padding="all-1"
+      @selected={{selected}}
+      @onClick={{action (mut selected) (not selected)}}>
+      Selectable card
+    </Frame>
+  {{/demo.example}}
+
+  {{demo.snippet "frame-advanced-usage.hbs"}}
+{{/docs-demo}}

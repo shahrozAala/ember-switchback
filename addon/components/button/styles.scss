@@ -1,0 +1,283 @@
+.Button {
+  contain: content;
+  display: inline-block;
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+  margin: 0;
+  outline: none !important;
+  border: none;
+  border-radius: 0.2rem;
+  fill: currentColor;
+  padding: 1px;
+  transition: box-shadow 0.2s, opacity 0.2s;
+  text-decoration: none;
+  align-self: start;
+  justify-self: left;
+  width: auto;
+  vertical-align: middle;
+}
+
+.content {
+  position: relative;
+  text-align: center;
+  border-radius: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 100%;
+  min-height: 100%;
+  transition: background 0.2s, color 0.2s;
+}
+
+.label {
+  display: grid;
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Sizes */
+.Button[data-size=small] .label {
+  font-size: 0.9em;
+  height: 2.1rem;
+  line-height: 2rem;
+  padding: 0 0.9rem;
+  grid-gap: 0.9rem;
+}
+
+.Button[data-size=medium] .label {
+  font-size: 1.1em;
+  height: 2.8rem;
+  line-height: 2.7rem;
+  padding: 0 1.2rem;
+  grid-gap: 1.2rem;
+}
+
+.Button[data-size=large] .label {
+  font-size: 1.3em;
+  height: 3.5rem;
+  line-height: 3.4rem;
+  padding: 0 1.5rem;
+  grid-gap: 1.5rem;
+}
+
+/* Widths */
+.Button[data-width=full] {
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Focus */
+.Button:focus,
+.Button[data-focused] {
+  z-index: 1;
+}
+
+/* Active */
+.Button:active,
+.Button[data-active] {
+  z-index: 1;
+}
+
+  .Button:active .label,
+  .Button[data-active] .label {
+    transform: translateY(1px);
+  }
+
+/* Disabled */
+.Button[disabled] {
+  cursor: default;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Loading */
+.Button[data-loading] {
+  opacity: 1;
+}
+
+  .Button[data-loading] .loading {
+    border-radius: inherit;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+
+/**
+  * Variant: default
+  */
+@value textColor from 'ember-lighthouse/styles/typography';
+@value gray100, gray200, gray300 from 'ember-lighthouse/styles/color';
+@value contentBackground from 'theme';
+@value insetShadow100, raisedShadow100, raisedShadow200 from 'ember-lighthouse/styles/shadow';
+
+.Button[data-variant=default] {
+  color: textColor;
+  background: gray200;
+  box-shadow: raisedShadow100;
+
+  .content {
+    background: contentBackground;
+  }
+
+  /* Hover */
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: raisedShadow200;
+
+      .content {
+        background: gray100;
+      }
+    }
+  }
+
+  /* Errored */
+  @include state-errored();
+
+  /* Focused */
+  @include state-focused();
+
+  /* Active */
+  &:active,
+  &[data-active] {
+    background: gray200;
+    box-shadow: none;
+
+    .content {
+      box-shadow: insetShadow100;
+    }
+  }
+
+  /* Disabled */
+  &[disabled] .content {
+    color: gray400;
+    box-shadow: raisedShadow100;
+  }
+
+  /* Loading */
+  &[data-loading] .loading {
+    background: contentBackground;
+  }
+}
+
+/**
+  * Variant: primary
+  */
+@value brand100, brand500, brand600, brand700 from 'theme';
+.Button[data-variant=primary] {
+  color: hsl(0, 0%, 100%);
+  background: brand600;
+  box-shadow: raisedShadow100;
+  text-shadow: 0px 1px 1px hsla(0, 0%, 0%, 0.3);
+
+  .content {
+    background: brand600;
+  }
+
+  /* Hover */
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: raisedShadow200;
+
+      .content {
+        background: brand700;
+      }
+    }
+  }
+
+  /* Errored */
+  @include state-errored();
+
+  /* Focused */
+  @include state-focused();
+
+  /* Active */
+  &:active,
+  &[data-active] {
+    background: brand600;
+    box-shadow: none;
+
+    .content {
+      box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.10);
+    }
+  }
+
+  /* Disabled */
+  &[disabled] .content {
+    color: brand100;
+    background: brand500;
+    box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Loading */
+  &[data-loading] .loading {
+    background: brand500;
+  }
+}
+
+
+/**
+  * Variant: dangerous
+  */
+@value red600 from 'ember-lighthouse/styles/color';
+.Button[data-variant=dangerous] {
+  color: red600;
+  background: gray200;
+  box-shadow: raisedShadow100;
+
+  .content {
+    background: contentBackground;
+  }
+
+  /* Hover */
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: raisedShadow200;
+
+      .content {
+        background: gray100;
+      }
+    }
+  }
+
+  /* Errored */
+  @include state-errored();
+
+  /* Focused */
+  @include state-focused();
+
+  /* Active */
+  &:active,
+  &[data-active] {
+    background: gray200;
+    box-shadow: none;
+
+    .content {
+      box-shadow: insetShadow100;
+    }
+  }
+
+  /* Disabled */
+  &[disabled] .content {
+    color: gray400;
+    box-shadow: raisedShadow100;
+  }
+
+  /* Loading */
+  &[data-loading] .loading {
+    background: contentBackground;
+  }
+}

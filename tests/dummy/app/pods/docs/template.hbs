@@ -1,0 +1,27 @@
+{{docs-header}}
+
+{{#docs-viewer as |viewer|}}
+  {{#viewer.nav as |nav|}}
+    {{nav.section "Getting Started"}}
+    {{nav.item "Introduction" "docs.index"}}
+
+    {{nav.section "Design"}}
+    {{nav.item "Colors" "docs.design.colors"}}
+
+    {{nav.section "Typography"}}
+    {{nav.item "Intro" "docs.typography.index"}}
+    {{nav.item "Heading" "docs.typography.heading"}}
+
+    {{nav.section "Layout"}}
+    {{nav.item "Grid" "docs.layout.grid"}}
+    {{nav.item "Spacing" "docs.layout.spacing"}}
+    {{nav.item "Frame" "docs.layout.frame"}}
+
+    {{nav.section "Buttons"}}
+    {{nav.item "Button" "docs.buttons.button"}}
+  {{/viewer.nav}}
+
+  {{#viewer.main}}
+    {{outlet}}
+  {{/viewer.main}}
+{{/docs-viewer}}

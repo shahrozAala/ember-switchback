@@ -1,0 +1,36 @@
+{{#let (element this.computedElement) as |Tag|}}
+  <Tag
+    id={{this.id}}
+    local-class="Button"
+    data-variant={{or @variant "default"}}
+    data-size={{or @size "medium"}}
+    data-width={{or @width "auto"}}
+    data-margin={{@margin}}
+    type={{or this.type "button"}}
+    role={{or this.role "button"}}
+    style={{this.style}}
+    aria-disabled={{concat (or @disabled @loading)}}
+    disabled={{or @disabled @loading}}
+    data-active={{@active}}
+    data-loading={{@loading}}
+    data-focused={{@focused}}
+    data-errored={{@errored}}
+    onclick={{@onClick}}
+    onfocus={{@onFocus}}
+    onblur={{@onBlur}}
+    onKeyDown={{@onKeyDown}}
+    ...attributes>
+    <div local-class="content">
+      <div local-class="label">
+        {{yield}}
+      </div>
+
+      {{#if @loading}}
+        <div local-class="loading">
+          {{!-- TODO: Add loading spinner --}}
+          Loading...
+        </div>
+      {{/if}}
+    </div>
+  </Tag>
+{{/let}}

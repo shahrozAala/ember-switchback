@@ -1,0 +1,81 @@
+{
+  "name": "ember-lighthouse",
+  "version": "0.0.0",
+  "description": "The default blueprint for ember-cli addons.",
+  "keywords": [
+    "ember-addon"
+  ],
+  "repository": "",
+  "license": "MIT",
+  "author": "",
+  "directories": {
+    "doc": "doc",
+    "test": "tests"
+  },
+  "scripts": {
+    "build": "ember build",
+    "lint:hbs": "ember-template-lint .",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint './addon/**/*.scss' './tests/**/*.css'",
+    "start": "ember serve",
+    "test": "ember test",
+    "test:all": "ember try:each"
+  },
+  "dependencies": {
+    "@ember-decorators/babel-transforms": "^2.1.2",
+    "ember-cli-babel": "^7.1.2",
+    "ember-cli-htmlbars": "^3.0.0",
+    "ember-cli-sass": "^10.0.0",
+    "ember-css-modules": "^1.1.0",
+    "ember-css-modules-sass": "^1.0.1",
+    "ember-decorators": "^5.1.3",
+    "ember-element-helper": "^0.1.1",
+    "stylelint-config-recommended-scss": "^3.2.0"
+  },
+  "devDependencies": {
+    "@ember/optional-features": "^0.6.3",
+    "autoprefixer": "^9.4.7",
+    "babel-eslint": "^8.0.0",
+    "broccoli-asset-rev": "^2.7.0",
+    "ember": "^1.0.3",
+    "ember-cli": "~3.7.1",
+    "ember-cli-addon-docs": "^0.6.4",
+    "ember-cli-addon-docs-esdoc": "^0.2.1",
+    "ember-cli-babel-polyfills": "^1.0.3",
+    "ember-cli-dependency-checker": "^3.0.0",
+    "ember-cli-deploy": "^1.0.2",
+    "ember-cli-deploy-build": "^1.1.1",
+    "ember-cli-deploy-git": "^1.3.3",
+    "ember-cli-deploy-git-ci": "^1.0.1",
+    "ember-cli-eslint": "^5.1.0",
+    "ember-cli-htmlbars-inline-precompile": "^2.1.0",
+    "ember-cli-inject-live-reload": "^2.0.1",
+    "ember-cli-sri": "^2.1.1",
+    "ember-cli-uglify": "^2.1.0",
+    "ember-disable-prototype-extensions": "^1.1.3",
+    "ember-export-application-global": "^2.0.0",
+    "ember-load-initializers": "^2.0.0",
+    "ember-maybe-import-regenerator": "^0.1.6",
+    "ember-qunit": "^4.3.0",
+    "ember-resolver": "^5.1.1",
+    "ember-source": "~3.7.3",
+    "ember-source-channel-url": "^1.1.0",
+    "ember-template-lint": "^1.1.0",
+    "ember-try": "^1.0.0",
+    "eslint-plugin-ember": "^6.2.0",
+    "eslint-plugin-node": "^8.0.1",
+    "install": "^0.12.2",
+    "loader.js": "^4.7.0",
+    "qunit-dom": "^0.8.4",
+    "sass": "^1.17.0",
+    "sparkles-component": "^1.3.0",
+    "stylelint": "^9.10.1",
+    "stylelint-scss": "^3.5.3"
+  },
+  "engines": {
+    "node": "6.* || 8.* || >= 10.*"
+  },
+  "ember-addon": {
+    "configPath": "tests/dummy/config"
+  }
+}

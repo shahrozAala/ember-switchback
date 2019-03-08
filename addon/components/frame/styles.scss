@@ -1,0 +1,46 @@
+@value gray200, red600, green600, orange600, blue600 from 'ember-lighthouse/styles/color';
+@value brand200, brand400, brand600 from 'theme';
+@value raisedShadow200, raisedShadow300 from 'ember-lighthouse/styles/shadow';
+
+.Frame {
+  border-radius: 0.2rem;
+  outline: none;
+}
+
+.Frame[data-clickable] {
+  cursor: pointer;
+}
+
+.Frame[data-highlight=top-red] { border-top: solid 3px red600 !important; }
+.Frame[data-highlight=top-green] { border-top: solid 3px green600 !important; }
+.Frame[data-highlight=top-orange] { border-top: solid 3px orange600 !important; }
+.Frame[data-highlight=top-blue] { border-top: solid 3px blue600 !important; }
+.Frame[data-highlight=top-brand] { border-top: solid 3px brand600 !important; }
+
+.Frame[data-highlight=left-red] { border-left: solid 3px red600 !important; }
+.Frame[data-highlight=left-green] { border-left: solid 3px green600 !important; }
+.Frame[data-highlight=left-orange] { border-left: solid 3px orange600 !important; }
+.Frame[data-highlight=left-blue] { border-left: solid 3px blue600 !important; }
+.Frame[data-highlight=left-brand] { border-left: solid 3px brand600 !important; }
+
+/**
+ * Variant: default
+ */
+.Frame[data-variant=default] {
+  border: solid 1px gray200;
+  box-shadow: raisedShadow200;
+
+  &[data-clickable] {
+    transition: box-shadow 0.2s;
+
+    &:hover:not([data-selected]) {
+      box-shadow: raisedShadow300;
+    }
+  }
+
+  &[data-selected] {
+    border-color: brand400;
+    box-shadow: 0px 0px 0px 2px brand200;
+    cursor: inherit;
+  }
+}

@@ -1,0 +1,17 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="button-state-focused.hbs"}}
+    <Button @focused={{true}}>
+      View Profile
+    </Button>
+
+    <Button @focused={{true}} @variant="primary">
+      Save Changes
+    </Button>
+
+    <Button @focused={{true}} @variant="dangerous">
+      Delete
+    </Button>
+  {{/demo.example}}
+
+  {{demo.snippet "button-state-focused.hbs"}}
+{{/docs-demo}}

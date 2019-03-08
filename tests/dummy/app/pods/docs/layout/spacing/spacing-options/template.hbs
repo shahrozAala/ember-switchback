@@ -1,0 +1,48 @@
+{{#let (component "docs/layout/spacing/spacing-option") as |SpacingOption|}}
+  <div class="docs-flex docs-items-start docs-mt-8 docs-text-sm">
+    <div class="docs-pr-8">
+      <div class="docs-my-4">
+        <div class="docs-mb-3 docs-text-grey-darker">
+          <span class="docs-uppercase">
+            Device
+          </span>
+          (optional)
+        </div>
+        <SpacingOption @input="&nbsp;" @output="All" />
+        <SpacingOption @input="sm" @output="< 600px" />
+      </div>
+    </div>
+
+    <div class="docs-pl-8 docs-pr-8 docs-border-l">
+      <div class="docs-my-4">
+        <div class="docs-mb-3 docs-text-grey-darker docs-uppercase">
+          Sides
+        </div>
+        <SpacingOption @input="all" @output="All sides" />
+        <SpacingOption @input="x" @output="Left + right" />
+        <SpacingOption @input="y" @output="Top + bottom" />
+        <SpacingOption @input="top" @output="top" />
+        <SpacingOption @input="right" @output="right" />
+        <SpacingOption @input="bottom" @output="bottom" />
+        <SpacingOption @input="left" @output="left" />
+      </div>
+    </div>
+
+    <div class="docs-pl-8 docs-border-l">
+      <div class="docs-my-4">
+        <div class="docs-mb-3 docs-text-grey-darker docs-uppercase">
+          Sizes
+        </div>
+        <SpacingOption @input="0.25" @output="0.25rem / 4px" />
+        <SpacingOption @input="0.5" @output="0.5rem / 8px" />
+        <SpacingOption @input="1" @output="1rem / 16px" />
+        <SpacingOption @input="1.5" @output="1.5rem / 24px" />
+        <SpacingOption @input="2" @output="2rem / 32px" />
+        <SpacingOption @input="3" @output="3rem / 48px" />
+        <SpacingOption @input="4" @output="4rem / 64px" />
+        <SpacingOption @input="5" @output="5rem / 80px" />
+        <SpacingOption @input="6" @output="6rem / 96px" />
+      </div>
+    </div>
+  </div>
+{{/let}}

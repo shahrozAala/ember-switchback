@@ -1,0 +1,10 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="button-basic-usage.hbs"}}
+    <Button @onClick={{action "saveChanges"}}>
+      Save Changes
+    </Button>
+  {{/demo.example}}
+
+  {{demo.snippet "button-basic-usage.hbs"}}
+  {{demo.snippet "button-basic-usage.js" label="component.js"}}
+{{/docs-demo}}

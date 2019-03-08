@@ -1,0 +1,7 @@
+@value fontFamily from 'theme';
+@value textColor: hsl(0, 0%, 30%);
+
+body {
+  font-size: 16px;
+  font-family: fontFamily; /* stylelint-disable-line */
+}

@@ -1,0 +1,16 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="spacing-basic-usage.hbs"}}
+    <Heading @margin="bottom-0.5">Title</Heading>
+
+    <Frame @margin="bottom-1" @padding="all-1">
+      Content
+    </Frame>
+
+    <Frame @margin="y-1" @padding="all-1">
+      <Button @variant="primary">Save Changes</Button>
+      <Button @margin="left-1">Cancel</Button>
+    </Frame>
+  {{/demo.example}}
+
+  {{demo.snippet "spacing-basic-usage.hbs"}}
+{{/docs-demo}}

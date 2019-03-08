@@ -1,0 +1,10 @@
+{{#let (element this.computedElement) as |Tag|}}
+  <Tag
+    local-class="Heading"
+    data-variant={{or @variant "default"}}
+    data-margin={{@margin}}
+    data-padding={{@padding}}
+    ...attributes>
+    {{yield}}
+  </Tag>
+{{/let}}

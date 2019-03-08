@@ -1,0 +1,51 @@
+/* stylelint-disable */
+$map: (
+  0.25: 0\.25,
+  0.5: 0\.5,
+  1: 1,
+  1.5: 1\.5,
+  2: 2,
+  3: 3,
+  4: 4,
+  5: 5,
+  6: 6
+);
+/* stylelint-enable */
+
+@each $size, $attr in $map {
+  [data-margin~=all-#{$attr}]     { margin: #{$size}rem;         }
+  [data-margin~=x-#{$attr}]       { margin: 0 #{$size}rem;       }
+  [data-margin~=y-#{$attr}]       { margin: #{$size}rem 0;       }
+  [data-margin~=top-#{$attr}]     { margin-top: #{$size}rem;     }
+  [data-margin~=right-#{$attr}]   { margin-right: #{$size}rem;   }
+  [data-margin~=bottom-#{$attr}]  { margin-bottom: #{$size}rem;  }
+  [data-margin~=left-#{$attr}]    { margin-left: #{$size}rem;    }
+
+  [data-padding~=all-#{$attr}]    { padding: #{$size}rem;        }
+  [data-padding~=x-#{$attr}]      { padding: 0 #{$size}rem;      }
+  [data-padding~=y-#{$attr}]      { padding: #{$size}rem 0;      }
+  [data-padding~=top-#{$attr}]    { padding-top: #{$size}rem;    }
+  [data-padding~=right-#{$attr}]  { padding-right: #{$size}rem;  }
+  [data-padding~=bottom-#{$attr}] { padding-bottom: #{$size}rem; }
+  [data-padding~=left-#{$attr}]   { padding-left: #{$size}rem;   }
+}
+
+@media (max-width: 600px) {
+  @each $size, $attr in $map {
+    [data-margin~=sm\:all-#{$attr}]     { margin: #{$size}rem;         }
+    [data-margin~=sm\:x-#{$attr}]       { margin: 0 #{$size}rem;       }
+    [data-margin~=sm\:y-#{$attr}]       { margin: #{$size}rem 0;       }
+    [data-margin~=sm\:top-#{$attr}]     { margin-top: #{$size}rem;     }
+    [data-margin~=sm\:right-#{$attr}]   { margin-right: #{$size}rem;   }
+    [data-margin~=sm\:bottom-#{$attr}]  { margin-bottom: #{$size}rem;  }
+    [data-margin~=sm\:left-#{$attr}]    { margin-left: #{$size}rem;    }
+
+    [data-padding~=sm\:all-#{$attr}]    { padding: #{$size}rem;        }
+    [data-padding~=sm\:x-#{$attr}]      { padding: 0 #{$size}rem;      }
+    [data-padding~=sm\:y-#{$attr}]      { padding: #{$size}rem 0;      }
+    [data-padding~=sm\:top-#{$attr}]    { padding-top: #{$size}rem;    }
+    [data-padding~=sm\:right-#{$attr}]  { padding-right: #{$size}rem;  }
+    [data-padding~=sm\:bottom-#{$attr}] { padding-bottom: #{$size}rem; }
+    [data-padding~=sm\:left-#{$attr}]   { padding-left: #{$size}rem;   }
+  }
+}

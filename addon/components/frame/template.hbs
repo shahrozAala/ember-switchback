@@ -1,0 +1,16 @@
+{{#let (element (or this.args.tagName "div")) as |Tag|}}
+  <Tag
+    local-class="Frame"
+    data-variant={{or @variant "default"}}
+    data-margin={{@margin}}
+    data-padding={{@padding}}
+    data-highlight={{@highlight}}
+    data-selected={{@selected}}
+    data-clickable={{if @onClick "true"}}
+    onclick={{@onClick}}
+    onKeyDown={{@onKeyDown}}
+    tabindex={{if @onKeyDown "0" "-1"}}
+    ...attributes>
+    {{yield}}
+  </Tag>
+{{/let}}

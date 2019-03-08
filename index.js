@@ -1,0 +1,40 @@
+'use strict';
+
+module.exports = {
+  name: require('./package').name,
+
+  included() {
+    this.options = Object.assign({}, this.options, {
+      cssModules: {
+        headerModules: [
+          'ember-lighthouse/styles/normalize',
+          'ember-lighthouse/styles/color',
+          'ember-lighthouse/styles/shadow',
+          'ember-lighthouse/styles/typography',
+          'ember-lighthouse/styles/state-errored',
+          'ember-lighthouse/styles/state-focused'
+        ],
+        footerModules: [
+          'ember-lighthouse/styles/spacing'
+        ],
+        virtualModules: {
+          "theme": {
+            "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;",
+            "contentBackground": "hsl(0, 0%, 100%)",
+            "brand100": "hsl(100, 63%, 92%)",
+            "brand200": "hsl(103, 54%, 83%)",
+            "brand300": "hsl(103, 61%, 69%)",
+            "brand400": "hsl(103, 48%, 55%)",
+            "brand500": "hsl(103, 50%, 43%)",
+            "brand600": "hsl(103, 55%, 34%)",
+            "brand700": "hsl(103, 53%, 29%)",
+            "brand800": "hsl(103, 47%, 20%)",
+            "brand900": "hsl(103, 39%, 14%)"
+          }
+        }
+      }
+    });
+
+    this._super.included.apply(this, arguments);
+  }
+};

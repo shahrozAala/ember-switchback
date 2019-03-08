@@ -1,0 +1,71 @@
+# Frame
+
+A frame that encloses content.
+
+
+## Usage
+
+The most basic invocation create a non-interactable object and looks like this:
+
+{{docs/layout/frame/basic-usage}}
+
+You should use `<Frame>` any time you need to wrap some content, from error banners to selectable cards.
+
+{{docs/layout/frame/advanced-usage}}
+
+
+## Arguments
+
+### highlight
+`{string} '{color}-{location}'`
+
+Location can be either `top` or `left`. Color can be any of the swatch colors plus the `brand` color.
+
+{{docs/layout/frame/argument-highlight}}
+
+### margin
+`{string} '{device?}:{side}-{size}'`
+
+Adds margin to the component. See the {{link-to "spacing" "docs.layout.spacing"}} docs for detailed usage instructions.
+
+{{docs/layout/frame/argument-margin}}
+
+### onClick
+`{closure-action}`
+
+This enables the `data-clickable` attribute for styling by the variant.
+
+{{docs/layout/frame/argument-onclick}}
+
+### onKeyDown
+`{closure-action}`
+
+Event to trigger when the user presses a key while focused on the frame. If `onKeyDown` is provided the frame will become focusable in order to capture the event.
+
+{{docs/layout/frame/argument-onkeydown}}
+
+### padding
+`{string} '{device?}:{side}-{size}'`
+
+Adds padding inside the frame. See the {{link-to "spacing" "docs.layout.spacing"}} docs for detailed usage instructions.
+
+{{docs/layout/frame/argument-padding}}
+
+### selected
+`{boolean}`
+
+Forces the frame into a selected state.
+
+{{docs/layout/frame/argument-selected}}
+
+### tagName
+`{string} 'div | section | a'`
+
+Controls the tag used by the frame.
+
+{{docs/layout/frame/argument-tag}}
+
+### variant
+`{string} 'default'`
+
+Sets the aesthetic style of the frame.
