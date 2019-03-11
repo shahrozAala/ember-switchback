@@ -16,7 +16,7 @@ There are five possible font size/weight combinations you can use. The 200 font 
 To make use of these font presets in your code simply import them in your css module file:
 
 ```css
-import font300 from 'ember-lighthouse/styles/typography';
+@value font300 from 'ember-lighthouse/styles/typography';
 
 .className {
   shadow: font300;
