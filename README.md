@@ -1,7 +1,7 @@
 ember-lighthouse
 ==============================================================================
 
-[Short description of the addon.]
+Documentation can be found [here](https://outdoorsy.github.io/ember-lighthouse)
 
 
 Compatibility
