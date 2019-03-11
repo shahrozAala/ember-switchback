@@ -3,6 +3,7 @@
 @value raisedShadow200, raisedShadow300 from 'ember-lighthouse/styles/shadow';
 
 .Frame {
+  contain: content;
   border-radius: 0.2rem;
   outline: none;
 }
