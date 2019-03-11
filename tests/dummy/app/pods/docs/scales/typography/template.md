@@ -1,6 +1,5 @@
 # Typography Introduction
 
-
 ## Default font
 
 The default font stack is set to use system fonts:
@@ -20,3 +19,4 @@ cssModules: {
     }
   }
 ```
+

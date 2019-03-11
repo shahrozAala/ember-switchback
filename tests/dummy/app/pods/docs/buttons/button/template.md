@@ -35,7 +35,7 @@ There are three variants available. The `primary` variant should only be used on
 
 ### margin
 
-Adds margin to the comopnent. See the {{link-to "spacing" "docs.layout.spacing"}} docs.
+Adds margin to the comopnent. See the {{link-to "spacing" "docs.scales.grid"}} docs.
 
 ### size
 

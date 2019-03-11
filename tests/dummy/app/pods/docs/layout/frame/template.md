@@ -39,7 +39,7 @@ Location can be either `top` or `left`. Color can be any of the swatch colors pl
 ### margin
 `{string} '{device?}:{side}-{size}'`
 
-Adds margin to the component. See the {{link-to "spacing" "docs.layout.spacing"}} docs for detailed usage instructions.
+Adds margin to the component. See the {{link-to "spacing" "docs.scales.grid"}} docs for detailed usage instructions.
 
 {{docs/layout/frame/argument-margin}}
 
@@ -60,7 +60,7 @@ Event to trigger when the user presses a key while focused on the frame. If `onK
 ### padding
 `{string} '{device?}:{side}-{size}'`
 
-Adds padding inside the frame. See the {{link-to "spacing" "docs.layout.spacing"}} docs for detailed usage instructions.
+Adds padding inside the frame. See the {{link-to "spacing" "docs.scales.grid"}} docs for detailed usage instructions.
 
 {{docs/layout/frame/argument-padding}}
 

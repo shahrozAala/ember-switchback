@@ -8,14 +8,16 @@ const Router = AddonDocsRouter.extend({
 
 Router.map(function() {
   docsRoute(this, function() {
-    this.route('design', function() {
+    this.route('scales', function() {
       this.route('colors');
       this.route('shadows');
+      this.route('typography');
+      this.route('grid');
     });
 
     this.route('typography', function() {
       this.route('heading');
-      this.route('p');
+      this.route('paragraph');
     });
 
     this.route('buttons', function() {
@@ -23,8 +25,6 @@ Router.map(function() {
     });
 
     this.route('layout', function() {
-      this.route('grid');
-      this.route('spacing');
       this.route('frame');
       this.route('hr');
     });
