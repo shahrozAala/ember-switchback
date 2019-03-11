@@ -2,6 +2,7 @@
   background-image: url('../images/hero.jpg');
   background-position: 50% 30%;
   background-size: cover;
+  min-height: calc(100vh - 72px);
 
   .docs-bg-brand {
     background: none !important;
