@@ -1,7 +1,14 @@
 @value fontFamily from 'theme';
 @value textColor: hsl(0, 0%, 30%);
 
+//  style, variant, weight, size/line-height, font-family
+@value font100: normal normal 400 normal 0.94rem/1.4rem fontFamily;
+@value font200: normal normal 400 normal 16px/1.7rem fontFamily;
+@value font300: normal normal 600 normal 1.1rem/2rem fontFamily;
+@value font400: normal normal 600 normal 1.35rem/2.2rem fontFamily;
+@value font500: normal normal 600 normal 1.6rem/3rem fontFamily;
+
 body {
-  font-size: 16px;
-  font-family: fontFamily; /* stylelint-disable-line */
+  font: font200;
 }
+

@@ -9,7 +9,7 @@
 /**
  * Variant: default
  */
+ @value font300 from 'ember-lighthouse/styles/typography';
 .Heading[data-variant=default] {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font: font300;
 }
