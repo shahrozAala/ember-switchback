@@ -24,3 +24,4 @@
 /package.json.ember-try
 
 .DS_Store
+package-lock.json
