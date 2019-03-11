@@ -1,6 +1,6 @@
 # Button
 
-A button that allows you to use it as a traditional button or as a lonk styled to look like a button.
+A button that allows you to use it as a traditional button or as a link styled to look like a button.
 
 ## Basic Usage
 

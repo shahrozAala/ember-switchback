@@ -7,9 +7,9 @@ import { guidFor } from '@ember/object/internals';
 /**
  * A basic button.
  *
- * If you provide it with a `href` it will use an <a> tag while retaining
- * the visiual look of a button. You may also overide the tag and use any
- * tag you want.
+ * If you provide it with a `href` it will use an `<a>` tag while retaining
+ * the visual aesthetic of a button. You may also override the tag and use
+ * any tag you want.
  *
  * ```handlebars
  * <Button @onClick={{action "continue"}}>
