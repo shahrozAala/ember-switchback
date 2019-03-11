@@ -6,6 +6,11 @@ import { isEmpty } from '@ember/utils';
 
 /**
  * A typographic heading
+ *
+ * ```handlebars
+ *  <Heading @level="2">Heading</Heading>
+ * ```
+ *
  * @public
  */
 export default class Heading extends Component {
