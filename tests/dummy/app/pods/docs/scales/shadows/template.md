@@ -28,7 +28,7 @@ Similar to colors, there is a palette of nine shadows going from small to large.
 To make use of these shadows in your code simply import them in your css files. You can only use these shadows inside css-modules files:
 
 ```css
-import raisedShadow200 from 'ember-lighthouse/styles/shadow';
+@value raisedShadow200 from 'ember-lighthouse/styles/shadow';
 
 .className {
   shadow: raisedShadow200;
