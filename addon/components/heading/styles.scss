@@ -10,6 +10,8 @@
  * Variant: default
  */
  @value font300 from 'ember-lighthouse/styles/typography';
+
 .Heading[data-variant=default] {
+  /* stylelint-disable font-family-no-missing-generic-family-keyword */
   font: font300;
 }

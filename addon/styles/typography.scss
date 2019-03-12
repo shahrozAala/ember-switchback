@@ -9,6 +9,7 @@
 @value font500: normal normal 600 normal 1.6rem/3rem fontFamily;
 
 body {
+  /* stylelint-disable font-family-no-missing-generic-family-keyword */
   font: font200;
 }
 
