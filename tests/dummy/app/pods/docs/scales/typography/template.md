@@ -34,11 +34,11 @@ The font stack for levels 100 to 500 makes use of system fonts:
 
 To switch out the font family stack you can override the Lighthouse theme via the consuming app's `ember-cli-build.js`:
 
-```
+```js
 cssModules: {
   virtualModules: {
-    "theme": {
-      "fontFamily": "Comic Sans, sans-serif;"
+    'theme': {
+      'fontFamily': 'Comic Sans, sans-serif;'
     }
   }
 ```
@@ -49,7 +49,7 @@ The font stack for levels 600 to 700 makes use of a custom font called Sentinel:
 
 Sentinel is **not** loaded by default and needs to be manually enabled. You can tell lighthouse to load the Sentinel font files via the the consuming app's `ember-cli-build.js`:
 
-```
+```js
 'ember-lighthouse': {
   includeSentinel: true
 }
