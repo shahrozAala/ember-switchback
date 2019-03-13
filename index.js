@@ -8,14 +8,8 @@ module.exports = {
       cssModules: {
         headerModules: [
           'ember-lighthouse/styles/normalize',
-          'ember-lighthouse/styles/color',
-          'ember-lighthouse/styles/shadow',
-          'ember-lighthouse/styles/typography',
           'ember-lighthouse/styles/state-errored',
           'ember-lighthouse/styles/state-focused'
-        ],
-        footerModules: [
-          'ember-lighthouse/styles/spacing'
         ],
         virtualModules: {
           "theme": {
