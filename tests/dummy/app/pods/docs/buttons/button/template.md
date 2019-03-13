@@ -11,31 +11,54 @@ The most basic invocation looks like this:
 
 ## Variants
 
-There are three variants available. The `primary` variant should only be used once per page.
+### default
 
-{{docs/buttons/button/argument-variants}}
+General button to be used in most circumstances.
 
+{{docs/buttons/button/variant-default}}
 
-## States
+### primary
 
-### Disabled
-{{docs/buttons/button/state-disabled}}
+The primary action of the page. There should generally only be one of these on the page.
 
-### Focused
-{{docs/buttons/button/state-focused}}
+{{docs/buttons/button/variant-primary}}
 
-### Loading
-{{docs/buttons/button/state-loading}}
+### dangerous
 
-### Errored
-{{docs/buttons/button/state-errored}}
+Used when clicking the button performs a destructive action.
+
+{{docs/buttons/button/variant-dangerous}}
 
 
 ## Arguments
 
+### disabled
+
+Disables the button and prevents the action from working.
+
+{{docs/buttons/button/argument-disabled}}
+
+### errored
+
+Sets the button to an errored state.
+
+{{docs/buttons/button/argument-errored}}
+
+### focused
+
+Sets the button to a focused state.
+
+{{docs/buttons/button/argument-focused}}
+
+### loading
+
+Sets the button to an loading state. This also disables the button.
+
+{{docs/buttons/button/argument-loading}}
+
 ### margin
 
-Adds margin to the comopnent. See the {{link-to "spacing" "docs.scales.grid"}} docs.
+Adds margin to the component. See the {{link-to "spacing" "docs.scales.grid"}} docs.
 
 ### size
 
@@ -44,6 +67,18 @@ Controls the size of the button.
 {{docs/buttons/button/argument-size}}
 
 ### tagName
-`{string} 'button | a | span'`
+`{string} 'button|a|span'`
 
 Controls the tag used by the button.
+
+### variant
+`{string} 'default|primary|dangerous'`
+
+Sets the aesthetic style of the button.
+
+### width
+`{string} 'auto|full'`
+
+Controls how wide the button is. `auto` will grow to fit the content and `full` will be as wide as possible.
+
+{{docs/buttons/button/argument-width}}
