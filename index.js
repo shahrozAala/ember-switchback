@@ -3,7 +3,7 @@
 module.exports = {
   name: require('./package').name,
 
-  included() {
+  included(includer) {
     this.options = Object.assign({}, this.options, {
       cssModules: {
         headerModules: [
@@ -14,6 +14,7 @@ module.exports = {
         virtualModules: {
           "theme": {
             "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;",
+            "brandedFontFamily": "Sentinel A, Sentinel B, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;",
             "contentBackground": "hsl(0, 0%, 100%)",
             "brand100": "hsl(100, 63%, 92%)",
             "brand200": "hsl(103, 54%, 83%)",
@@ -28,6 +29,12 @@ module.exports = {
         }
       }
     });
+
+    let lighthouseOptions = includer.options && includer.options['ember-lighthouse'];
+
+    if (lighthouseOptions.includeSentinel) {
+      this.options.cssModules.headerModules.push('ember-lighthouse/styles/fonts/sentinel');
+    }
 
     this._super.included.apply(this, arguments);
   }
