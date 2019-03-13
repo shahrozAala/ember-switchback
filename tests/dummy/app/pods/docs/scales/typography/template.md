@@ -2,6 +2,8 @@
 
 There are five possible font size/weight combinations you can use. The 200 font style is used for body text while 600 and higher should only be used very selectively for high impact headings.
 
+These type samples only concerns themselves with font, size, and line-height. Decorations, colours, etc. will get implemented via the `<Heading>` and `<Paragraph>` components.
+
 ## Type Scale
 
 {{#each fontOptions as |type index|}}
@@ -24,9 +26,9 @@ To make use of these font presets in your code simply import them in your css mo
 ```
 
 
-## Default Font
+## Font Stacks
 
-The font stack for 100 to 500 makes use of system fonts:
+The font stack for levels 100 to 500 makes use of system fonts:
 
 `-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;`
 
@@ -41,11 +43,14 @@ cssModules: {
   }
 ```
 
-Headings 600-700 makes use of a custom font called Sentinel which is **not** loaded by default. You can tell lighthouse to load the Sentinel font files via the the consuming app's `ember-cli-build.js`:
+The font stack for levels 600 to 700 makes use of a custom font called Sentinel:
+
+`Sentinel, Georgia, Cambria, Times New Roman, Times, serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;`
+
+Sentinel is **not** loaded by default and needs to be manually enabled. You can tell lighthouse to load the Sentinel font files via the the consuming app's `ember-cli-build.js`:
 
 ```
 'ember-lighthouse': {
   includeSentinel: true
 }
 ```
-
