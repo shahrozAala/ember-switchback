@@ -120,7 +120,7 @@
   * Variant: default
   */
 @value textColor from 'ember-lighthouse/styles/typography';
-@value gray100, gray200, gray300 from 'ember-lighthouse/styles/color';
+@value gray200, gray300 from 'ember-lighthouse/styles/color';
 @value contentBackground from 'theme';
 @value insetShadow100, raisedShadow100, raisedShadow200 from 'ember-lighthouse/styles/shadow';
 
@@ -137,10 +137,6 @@
   @media (hover: hover) {
     &:hover {
       box-shadow: raisedShadow200;
-
-      .content {
-        background: gray100;
-      }
     }
   }
 

@@ -6,7 +6,11 @@ export default class ColorsController extends Controller {
     let shadows = [];
 
     for (var key in shadowPalettes) {
-      let name = key.search('inset') > -1 ? 'inset' : 'raised';
+      if (key.search('Shadow') === -1) {
+        continue;
+      }
+
+      let name = key.slice(0, key.search('Shadow'));
       let level = key.slice(-3);
       let shadowSet = shadows.find((item) => {
         return item[0].name === name;
