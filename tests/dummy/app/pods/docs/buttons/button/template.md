@@ -58,7 +58,7 @@ Sets the button to an loading state. This also disables the button.
 
 ### margin
 
-Adds margin to the component. See the {{link-to "spacing" "docs.scales.grid"}} docs.
+Adds margin to the component. See the {{link-to "grid" "docs.scales.grid"}} docs.
 
 ### size
 

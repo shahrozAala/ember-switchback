@@ -26,7 +26,7 @@ Controls which `h` tag to use for accessibility and SEO purposes. Defaults to `2
 ### margin
 `{string} '{device?}:{side}-{size}'`
 
-Adds margin to the component. See the {{link-to "spacing" "docs.scales.grid"}} docs for detailed usage instructions.
+Adds margin to the component. See the {{link-to "grid" "docs.scales.grid"}} docs for detailed usage instructions.
 
 {{docs/typography/heading/argument-margin}}
 
