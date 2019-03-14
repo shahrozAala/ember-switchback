@@ -58,7 +58,7 @@ Sets the button to an loading state. This also disables the button.
 
 ### margin
 
-Adds margin to the component. See the {{link-to "grid" "docs.scales.grid"}} docs.
+Utility argument. Adds margin to the component. See the {{link-to "grid" "docs.scales.grid"}} docs.
 
 ### size
 
@@ -79,6 +79,6 @@ Sets the aesthetic style of the button.
 ### width
 `{string} 'auto|full'`
 
-Controls how wide the button is. `auto` will grow to fit the content and `full` will be as wide as possible.
+Utility argument. Controls how wide the button is. `auto` will grow to fit the content and `full` will be as wide as possible.
 
 {{docs/buttons/button/argument-width}}

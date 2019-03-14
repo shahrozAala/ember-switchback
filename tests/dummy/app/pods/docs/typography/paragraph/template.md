@@ -17,7 +17,7 @@ The body text style.
 ### margin
 `{string} '{device?}:{side}-{size}'`
 
-Adds margin to the component. See the {{link-to "grid" "docs.scales.grid"}} docs for detailed usage instructions.
+Utility argument. Adds margin to the component. See the {{link-to "grid" "docs.scales.grid"}} docs for detailed usage instructions.
 
 {{docs/typography/paragraph/argument-margin}}
 

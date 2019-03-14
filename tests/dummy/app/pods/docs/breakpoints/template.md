@@ -8,3 +8,4 @@ Any utility argument can take its arguments prefixed with a breakpoint indicator
 
 - margin
 - padding
+- width

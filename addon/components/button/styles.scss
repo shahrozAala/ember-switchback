@@ -1,3 +1,5 @@
+@value sm, md from 'ember-lighthouse/styles/breakpoints';
+
 .Button {
   contain: content;
   display: inline-block;
@@ -14,7 +16,6 @@
   text-decoration: none;
   align-self: start;
   justify-self: left;
-  width: auto;
   vertical-align: middle;
 }
 
@@ -69,9 +70,38 @@
 }
 
 /* Widths */
+.Button[data-width=auto] {
+  max-width: none;
+  width: auto;
+}
+
 .Button[data-width=full] {
   max-width: 100%;
   width: 100%;
+}
+
+@media (max-width: md) {
+  .Button[data-width=md\:auto] {
+    max-width: none;
+    width: auto;
+  }
+
+  .Button[data-width=md\:full] {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: sm) {
+  .Button[data-width=sm\:auto] {
+    max-width: none;
+    width: auto;
+  }
+
+  .Button[data-width=sm\:full] {
+    max-width: 100%;
+    width: 100%;
+  }
 }
 
 /* Focus */
