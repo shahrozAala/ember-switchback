@@ -4,12 +4,14 @@
       <div class="docs-my-4">
         <div class="docs-mb-3 docs-text-grey-darker">
           <span class="docs-uppercase">
-            Device
+            Breakpoint
           </span>
           (optional)
         </div>
         <SpacingOption @input="&nbsp;" @output="All" />
-        <SpacingOption @input="sm" @output="< 600px" />
+        {{#each-in this.breakpoints as |key value|}}
+          <SpacingOption @input={{key}} @output="< {{value}}" />
+        {{/each-in}}
       </div>
     </div>
 

@@ -1,3 +1,5 @@
+@value sm, md from 'ember-lighthouse/styles/breakpoints';
+
 /* stylelint-disable */
 $map: (
   0: 0,
@@ -31,7 +33,27 @@ $map: (
   [data-padding~=left-#{$attr}]   { padding-left: #{$size}rem !important;   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: md) {
+  @each $size, $attr in $map {
+    [data-margin~=md\:all-#{$attr}]     { margin: #{$size}rem !important;         }
+    [data-margin~=md\:x-#{$attr}]       { margin: 0 #{$size}rem !important;       }
+    [data-margin~=md\:y-#{$attr}]       { margin: #{$size}rem 0 !important;       }
+    [data-margin~=md\:top-#{$attr}]     { margin-top: #{$size}rem !important;     }
+    [data-margin~=md\:right-#{$attr}]   { margin-right: #{$size}rem !important;   }
+    [data-margin~=md\:bottom-#{$attr}]  { margin-bottom: #{$size}rem !important;  }
+    [data-margin~=md\:left-#{$attr}]    { margin-left: #{$size}rem !important;    }
+
+    [data-padding~=md\:all-#{$attr}]    { padding: #{$size}rem !important;        }
+    [data-padding~=md\:x-#{$attr}]      { padding: 0 #{$size}rem !important;      }
+    [data-padding~=md\:y-#{$attr}]      { padding: #{$size}rem 0 !important;      }
+    [data-padding~=md\:top-#{$attr}]    { padding-top: #{$size}rem !important;    }
+    [data-padding~=md\:right-#{$attr}]  { padding-right: #{$size}rem !important;  }
+    [data-padding~=md\:bottom-#{$attr}] { padding-bottom: #{$size}rem !important; }
+    [data-padding~=md\:left-#{$attr}]   { padding-left: #{$size}rem !important;   }
+  }
+}
+
+@media (max-width: sm) {
   @each $size, $attr in $map {
     [data-margin~=sm\:all-#{$attr}]     { margin: #{$size}rem !important;         }
     [data-margin~=sm\:x-#{$attr}]       { margin: 0 #{$size}rem !important;       }

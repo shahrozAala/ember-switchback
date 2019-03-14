@@ -17,7 +17,7 @@ Layout components such as `<Frame>` support the `padding` argument where it make
 
 ## How to use
 
-The `margin` and `padding` arguments takes a value in the following structure: `{device?}:{side}-{size}`. You may also specify multiple arguments separated by a space.
+The `margin` and `padding` arguments takes a value in the following structure: `{breakpoint?}:{side}-{size}`. You may also specify multiple arguments separated by a space.
 
 {{docs/scales/grid/spacing-options}}
 

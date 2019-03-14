@@ -8,6 +8,8 @@ const Router = AddonDocsRouter.extend({
 
 Router.map(function() {
   docsRoute(this, function() {
+    this.route('breakpoints');
+
     this.route('scales', function() {
       this.route('colors');
       this.route('shadows');
