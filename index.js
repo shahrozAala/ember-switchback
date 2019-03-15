@@ -1,4 +1,5 @@
 'use strict';
+var autoprefixer = require('autoprefixer');
 
 module.exports = {
   name: require('./package').name,
@@ -6,6 +7,9 @@ module.exports = {
   included(includer) {
     this.options = Object.assign({}, this.options, {
       cssModules: {
+        plugins: [
+          autoprefixer(['last 2 versions', 'ie 11'])
+        ],
         headerModules: [
           'ember-lighthouse/styles/normalize',
           'ember-lighthouse/styles/state-errored',
