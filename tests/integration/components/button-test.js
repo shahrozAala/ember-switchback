@@ -1,6 +1,7 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
+import { percySnapshot } from 'ember-percy';
 import hbs from 'htmlbars-inline-precompile';
 
 module('Integration | Component | button', function(hooks) {
@@ -8,12 +9,111 @@ module('Integration | Component | button', function(hooks) {
 
   test('Content renders', async function(assert) {
     await render(hbs`
-      <Button>
-        template block text
+      <Button @size="small">
+        Small
+      </Button>
+
+      <Button data-test-button>
+        Medium
+      </Button>
+
+      <Button @size="large">
+        Large
+      </Button>
+
+      <Button @disabled="true">
+        Disabled
+      </Button>
+
+      <Button @active="true">
+        Active
+      </Button>
+
+      <Button @focused="true">
+        Focused
+      </Button>
+
+      <Button @errored="true">
+        Errored
+      </Button>
+
+      <Button @loading="true">
+        Loading
+      </Button>
+
+      <br><br>
+
+      <Button @variant="primary" @size="small">
+        Small
+      </Button>
+
+      <Button @variant="primary">
+        Medium
+      </Button>
+
+      <Button @variant="primary" @size="large">
+        Large
+      </Button>
+
+      <Button @variant="primary" @disabled="true">
+        Disabled
+      </Button>
+
+      <Button @variant="primary" @active="true">
+        Active
+      </Button>
+
+      <Button @variant="primary" @focused="true">
+        Focused
+      </Button>
+
+      <Button @variant="primary" @errored="true">
+        Errored
+      </Button>
+
+      <Button @variant="primary" @loading="true">
+        Loading
+      </Button>
+
+      <br><br>
+
+      <Button @variant="dangerous" @size="small">
+        Small
+      </Button>
+
+      <Button @variant="dangerous">
+        Medium
+      </Button>
+
+      <Button @variant="dangerous" @size="large">
+        Large
+      </Button>
+
+      <Button @variant="dangerous" @disabled="true">
+        Disabled
+      </Button>
+
+      <Button @variant="dangerous" @active="true">
+        Active
+      </Button>
+
+      <Button @variant="dangerous" @focused="true">
+        Focused
+      </Button>
+
+      <Button @variant="dangerous" @errored="true">
+        Errored
+      </Button>
+
+      <Button @variant="dangerous" @loading="true">
+        Loading
       </Button>
     `);
 
-    assert.equal(this.element.textContent.trim(), 'template block text');
+    await this.pauseTest()
+    assert.equal(this.element.textContent.trim(), 'medium');
+
+    percySnapshot('Button');
   });
 
   test('Arguments get applied as data attributes', async function(assert) {
@@ -27,7 +127,8 @@ module('Integration | Component | button', function(hooks) {
         @active="true"
         @focused="true"
         @errored="true"
-        type="submit">
+        type="submit"
+        data-test-button>
         Label
       </Button>
     `);
@@ -46,7 +147,7 @@ module('Integration | Component | button', function(hooks) {
 
   test('Loading argument disabled button and shows loading indicator', async function(assert) {
     await render(hbs`
-      <Button @loading="true">
+      <Button @loading="true" data-test-button>
         Label
       </Button>
     `);
