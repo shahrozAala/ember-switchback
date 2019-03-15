@@ -165,7 +165,7 @@
   }
 
   /* Hover */
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
       box-shadow: raisedShadow200;
     }
@@ -215,7 +215,7 @@
   }
 
   /* Hover */
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
       box-shadow: raisedShadow200;
 
@@ -270,7 +270,7 @@
   }
 
   /* Hover */
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
       box-shadow: raisedShadow200;
 
