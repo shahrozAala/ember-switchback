@@ -110,8 +110,7 @@ module('Integration | Component | button', function(hooks) {
       </Button>
     `);
 
-    await this.pauseTest()
-    assert.equal(this.element.textContent.trim(), 'medium');
+    assert.dom('[data-test-button]').hasText('Medium');
 
     percySnapshot('Button');
   });
