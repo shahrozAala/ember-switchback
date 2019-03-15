@@ -1,6 +1,7 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render, click, triggerKeyEvent } from '@ember/test-helpers';
+import { percySnapshot } from 'ember-percy';
 import hbs from 'htmlbars-inline-precompile';
 
 module('Integration | Component | Frame', function(hooks) {
@@ -8,12 +9,82 @@ module('Integration | Component | Frame', function(hooks) {
 
   test('Content renders', async function(assert) {
     await render(hbs`
-      <Frame>
-        template block text
+      <Frame
+        data-test-frame>
+        default
+      </Frame>
+
+      <br>
+
+      <Frame
+        @highlight="left-red"
+        @padding="all-1">
+        left-red<br>
+        padding=all-1
+      </Frame>
+
+      <br>
+
+      <Frame
+        @highlight="left-green"
+        @margin="all-1">
+        left-green<br>
+        margin=all-1
+      </Frame>
+
+      <br>
+
+      <Frame
+        @highlight="left-orange">
+        left-orange
+      </Frame>
+
+      <br>
+
+      <Frame
+        @highlight="left-blue">
+        left-blue
+      </Frame>
+
+      <br>
+
+      <Frame
+        @highlight="top-red">
+        top-red
+      </Frame>
+
+      <br>
+
+      <Frame
+        @highlight="top-green">
+        top-green
+      </Frame>
+
+      <br>
+
+      <Frame
+        @highlight="top-orange">
+        top-orange
+      </Frame>
+
+      <br>
+
+      <Frame
+        @highlight="top-blue">
+        top-blue
+      </Frame>
+
+      <br>
+
+      <Frame
+        @selected={{true}}>
+        Selected
       </Frame>
     `);
 
-    assert.equal(this.element.textContent.trim(), 'template block text');
+    assert.dom('[data-test-frame]').hasText('default');
+
+    percySnapshot('Frame');
   });
 
   test('onClick and onKeyDown works', async function(assert) {
