@@ -30,6 +30,10 @@ Router.map(function() {
       this.route('frame');
       this.route('hr');
     });
+
+    this.route('utility', function() {
+      this.route('loading');
+    });
   });
 
   this.route('not-found', { path: '/*path' });
