@@ -1,8 +1,6 @@
 /** @documenter esdoc */
 
-import Component, { tracked } from 'sparkles-component';
-
-import { guidFor } from '@ember/object/internals';
+import Component from 'sparkles-component';
 
 /**
  * A basic button.
@@ -34,13 +32,5 @@ export default class Button extends Component {
    */
   get computedElement() {
     return this.args.tagName || this.args.href ? 'a' : 'button';
-  }
-
-  /**
-   * Set an id to assign to the button, or returns a default one.
-  **/
-  @tracked('args')
-  get id() {
-    return this.args.id || `${guidFor(this)}--button`;
   }
 }

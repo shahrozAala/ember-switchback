@@ -1,6 +1,5 @@
 {{#let (element this.computedElement) as |Tag|}}
   <Tag
-    id={{this.id}}
     local-class="Button"
     data-variant={{or @variant "default"}}
     data-size={{or @size "medium"}}
@@ -22,7 +21,7 @@
 
       {{#if @loading}}
         <div local-class="loading">
-          <Loading @size="small" />
+          <Loading @size="small" data-test-loading />
         </div>
       {{/if}}
     </div>
