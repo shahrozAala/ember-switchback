@@ -33,51 +33,57 @@ Used when clicking the button performs a destructive action.
 ## Arguments
 
 ### disabled
+`{boolean} true |`**`false`**
 
 Disables the button and prevents the action from working.
 
 {{docs/buttons/button/argument-disabled}}
 
 ### errored
+`{boolean} true |`**`false`**
 
 Sets the button to an errored state.
 
 {{docs/buttons/button/argument-errored}}
 
 ### focused
+`{boolean} true |`**`false`**
 
 Sets the button to a focused state.
 
 {{docs/buttons/button/argument-focused}}
 
 ### loading
+`{boolean} true |`**`false`**
 
 Sets the button to an loading state. This also disables the button.
 
 {{docs/buttons/button/argument-loading}}
 
 ### margin
+`{string} '{device?}:{side}-{size}'`
 
 Utility argument. Adds margin to the component. See the {{link-to "grid" "docs.scales.grid"}} docs.
 
 ### size
+`{string} 'small |`**`medium`**`| large'`
 
 Controls the size of the button.
 
 {{docs/buttons/button/argument-size}}
 
 ### tagName
-`{string} 'button|a|span'`
+`{string} '`**`button`**`| a | span'`
 
 Controls the tag used by the button.
 
 ### variant
-`{string} 'default|primary|dangerous'`
+`{string} '`**`default`**`| primary | dangerous'`
 
 Sets the aesthetic style of the button.
 
 ### width
-`{string} 'auto|full'`
+`{string} '`**`auto`**` | full'`
 
 Utility argument. Controls how wide the button is. `auto` will grow to fit the content and `full` will be as wide as possible.
 

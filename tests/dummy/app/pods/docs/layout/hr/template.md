@@ -12,7 +12,7 @@ A separator of content.
 
 ### default
 
-TODO
+Basic frame.
 
 
 ## Arguments

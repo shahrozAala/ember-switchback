@@ -11,13 +11,13 @@ Heading separates the concept of level (h1, h2, etc.) and aesthetic. The level s
 
 ### default
 
-TODO
+Basic heading.
 
 
 ## Arguments
 
 ### level
-`{number|string} '{1-6}'`
+`{number|string} '1 |`**`2`**`| 3 | 4 | 5 | 6'`
 
 Controls which `h` tag to use for accessibility and SEO purposes. Defaults to `2`. This does not affect the aesthetic of the heading.
 
@@ -31,6 +31,6 @@ Utility argument. Adds margin to the component. See the {{link-to "grid" "docs.s
 {{docs/typography/heading/argument-margin}}
 
 ### variant
-`{string} 'default'`
+`{string} '`**`default`**`'`
 
 Sets the aesthetic style of the heading.

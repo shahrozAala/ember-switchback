@@ -65,20 +65,20 @@ Utility argument. Adds padding inside the frame. See the {{link-to "grid" "docs.
 {{docs/layout/frame/argument-padding}}
 
 ### selected
-`{boolean}`
+`{boolean} true |`**`false`**`
 
 Forces the frame into a selected state.
 
 {{docs/layout/frame/argument-selected}}
 
 ### tagName
-`{string} 'div | section | a'`
+`{string} '`**`div`**`| section | a'`
 
 Controls the tag used by the frame.
 
 {{docs/layout/frame/argument-tag}}
 
 ### variant
-`{string} 'default|no-style'`
+`{string} '`**`default`**`| no-style'`
 
 Sets the aesthetic style of the frame.
