@@ -1,5 +1,7 @@
  ---
+name: 'New component'
 title: 'New: <ComponentName>'
+about: 'Use when you are creating a brand new component'
 ---
 # \<ComponentName>
 

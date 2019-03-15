@@ -1,5 +1,8 @@
  ---
+name: '[RFC] Component'
 title: '[RFC] <ComponentName>'
+about: 'RFC template'
+
 ---
 # \<ComponentName>
 

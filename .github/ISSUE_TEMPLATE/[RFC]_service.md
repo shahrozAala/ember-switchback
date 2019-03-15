@@ -1,5 +1,7 @@
  ---
+name: '[RFC] Service'
 title: '[RFC] @service serviceName'
+about: 'RFC template'
 ---
 # @service serviceName
 
