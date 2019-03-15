@@ -43,6 +43,12 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: 500;
+
+  svg {
+    fill: currentColor;
+    width: 1.1em;
+    height: 1.1em;
+  }
 }
 
 /* Sizes */
@@ -51,7 +57,7 @@
   height: 2.1rem;
   line-height: 2rem;
   padding: 0 0.9rem;
-  grid-gap: 0.9rem;
+  grid-gap: 0.45rem;
 }
 
 .Button[data-size=medium] .label {
@@ -59,7 +65,7 @@
   height: 2.8rem;
   line-height: 2.7rem;
   padding: 0 1.2rem;
-  grid-gap: 1.2rem;
+  grid-gap: 0.6rem;
 }
 
 .Button[data-size=large] .label {
@@ -67,7 +73,7 @@
   height: 3.5rem;
   line-height: 3.4rem;
   padding: 0 1.5rem;
-  grid-gap: 1.5rem;
+  grid-gap: 0.75rem;
 }
 
 /* Widths */

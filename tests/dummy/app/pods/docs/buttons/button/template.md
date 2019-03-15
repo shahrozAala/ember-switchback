@@ -8,6 +8,12 @@ The most basic invocation looks like this:
 
 {{docs/buttons/button/basic-usage}}
 
+## Including an icon
+
+You can include an icon before the button label with an SVG.
+
+{{docs/buttons/button/icon-usage}}
+
 
 ## Variants
 

@@ -9,15 +9,30 @@ module('Integration | Component | button', function(hooks) {
 
   test('Content renders', async function(assert) {
     await render(hbs`
+      <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="example-icon" viewBox="0 0 448 512">
+          <path fill="currentColor" d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path>
+        </symbol>
+      </svg>
+
       <Button @size="small">
-        Small
+      <svg>
+        <use xlink:href="#example-icon" />
+      </svg>
+      Small
       </Button>
 
       <Button data-test-button>
+        <svg>
+          <use xlink:href="#example-icon" />
+        </svg>
         Medium
       </Button>
 
       <Button @size="large">
+        <svg>
+          <use xlink:href="#example-icon" />
+        </svg>
         Large
       </Button>
 
@@ -44,14 +59,23 @@ module('Integration | Component | button', function(hooks) {
       <br><br>
 
       <Button @variant="primary" @size="small">
+        <svg>
+          <use xlink:href="#example-icon" />
+        </svg>
         Small
       </Button>
 
       <Button @variant="primary">
+        <svg>
+          <use xlink:href="#example-icon" />
+        </svg>
         Medium
       </Button>
 
       <Button @variant="primary" @size="large">
+        <svg>
+          <use xlink:href="#example-icon" />
+        </svg>
         Large
       </Button>
 
@@ -78,14 +102,23 @@ module('Integration | Component | button', function(hooks) {
       <br><br>
 
       <Button @variant="dangerous" @size="small">
+        <svg>
+          <use xlink:href="#example-icon" />
+        </svg>
         Small
       </Button>
 
       <Button @variant="dangerous">
+        <svg>
+          <use xlink:href="#example-icon" />
+        </svg>
         Medium
       </Button>
 
       <Button @variant="dangerous" @size="large">
+        <svg>
+          <use xlink:href="#example-icon" />
+        </svg>
         Large
       </Button>
 
