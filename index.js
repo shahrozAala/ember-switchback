@@ -1,5 +1,5 @@
 'use strict';
-var autoprefixer = require('autoprefixer');
+var autoprefixer = require('autoprefixer'); //eslint-disable-line node/no-unpublished-require
 
 module.exports = {
   name: require('./package').name,

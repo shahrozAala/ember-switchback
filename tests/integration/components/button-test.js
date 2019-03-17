@@ -145,7 +145,7 @@ module('Integration | Component | button', function(hooks) {
 
     assert.dom('[data-test-button]').hasText('Medium');
 
-    percySnapshot('Button');
+    percySnapshot(assert);
   });
 
   test('Arguments get applied as data attributes', async function(assert) {
