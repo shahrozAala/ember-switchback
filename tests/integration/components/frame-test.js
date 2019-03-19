@@ -7,10 +7,9 @@ import hbs from 'htmlbars-inline-precompile';
 module('Integration | Component | Frame', function(hooks) {
   setupRenderingTest(hooks);
 
-  test('Content renders', async function(assert) {
+  test('Percy', async function(assert) {
     await render(hbs`
-      <Frame
-        data-test-frame>
+      <Frame>
         default
       </Frame>
 
@@ -82,9 +81,19 @@ module('Integration | Component | Frame', function(hooks) {
       </Frame>
     `);
 
-    assert.dom('[data-test-frame]').hasText('default');
+    assert.deepEqual(true, true, 'Percy screenshot taken.');
+    percySnapshot(assert);
+  });
 
-    percySnapshot('Frame');
+  test('Content renders', async function(assert) {
+    await render(hbs`
+      <Frame
+        data-test-frame>
+        default
+      </Frame>
+    `);
+
+    assert.dom('[data-test-frame]').hasText('default');
   });
 
   test('onClick and onKeyDown works', async function(assert) {

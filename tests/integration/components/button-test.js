@@ -4,8 +4,150 @@ import { render } from '@ember/test-helpers';
 import { percySnapshot } from 'ember-percy';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | button', function(hooks) {
+module('Integration | Component | Button', function(hooks) {
   setupRenderingTest(hooks);
+
+  test('Percy', async function(assert) {
+    await render(hbs`
+      <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="example-icon" viewBox="0 0 448 512">
+          <path fill="currentColor" d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path>
+        </symbol>
+      </svg>
+
+      <Frame @padding="all-1">
+        <Button @size="small">
+        <svg>
+          <use xlink:href="#example-icon" />
+        </svg>
+        Small
+        </Button>
+
+        <Button>
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Medium
+        </Button>
+
+        <Button @size="large">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Large
+        </Button>
+
+        <Button @disabled="true">
+          Disabled
+        </Button>
+
+        <Button @active="true">
+          Active
+        </Button>
+
+        <Button @focused="true">
+          Focused
+        </Button>
+
+        <Button @errored="true">
+          Errored
+        </Button>
+
+        <Button @loading="true">
+          Loading
+        </Button>
+
+        <br><br>
+
+        <Button @variant="primary" @size="small">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Small
+        </Button>
+
+        <Button @variant="primary">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Medium
+        </Button>
+
+        <Button @variant="primary" @size="large">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Large
+        </Button>
+
+        <Button @variant="primary" @disabled="true">
+          Disabled
+        </Button>
+
+        <Button @variant="primary" @active="true">
+          Active
+        </Button>
+
+        <Button @variant="primary" @focused="true">
+          Focused
+        </Button>
+
+        <Button @variant="primary" @errored="true">
+          Errored
+        </Button>
+
+        <Button @variant="primary" @loading="true">
+          Loading
+        </Button>
+
+        <br><br>
+
+        <Button @variant="dangerous" @size="small">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Small
+        </Button>
+
+        <Button @variant="dangerous">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Medium
+        </Button>
+
+        <Button @variant="dangerous" @size="large">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Large
+        </Button>
+
+        <Button @variant="dangerous" @disabled="true">
+          Disabled
+        </Button>
+
+        <Button @variant="dangerous" @active="true">
+          Active
+        </Button>
+
+        <Button @variant="dangerous" @focused="true">
+          Focused
+        </Button>
+
+        <Button @variant="dangerous" @errored="true">
+          Errored
+        </Button>
+
+        <Button @variant="dangerous" @loading="true">
+          Loading
+        </Button>
+      </Frame>
+    `);
+
+    assert.deepEqual(true, true, 'Percy screenshot taken.');
+    percySnapshot(assert);
+  });
 
   test('Content renders', async function(assert) {
     await render(hbs`
@@ -15,137 +157,15 @@ module('Integration | Component | button', function(hooks) {
         </symbol>
       </svg>
 
-      <Button @size="small">
-      <svg>
-        <use xlink:href="#example-icon" />
-      </svg>
-      Small
-      </Button>
-
       <Button data-test-button>
         <svg>
           <use xlink:href="#example-icon" />
         </svg>
         Medium
       </Button>
-
-      <Button @size="large">
-        <svg>
-          <use xlink:href="#example-icon" />
-        </svg>
-        Large
-      </Button>
-
-      <Button @disabled="true">
-        Disabled
-      </Button>
-
-      <Button @active="true">
-        Active
-      </Button>
-
-      <Button @focused="true">
-        Focused
-      </Button>
-
-      <Button @errored="true">
-        Errored
-      </Button>
-
-      <Button @loading="true">
-        Loading
-      </Button>
-
-      <br><br>
-
-      <Button @variant="primary" @size="small">
-        <svg>
-          <use xlink:href="#example-icon" />
-        </svg>
-        Small
-      </Button>
-
-      <Button @variant="primary">
-        <svg>
-          <use xlink:href="#example-icon" />
-        </svg>
-        Medium
-      </Button>
-
-      <Button @variant="primary" @size="large">
-        <svg>
-          <use xlink:href="#example-icon" />
-        </svg>
-        Large
-      </Button>
-
-      <Button @variant="primary" @disabled="true">
-        Disabled
-      </Button>
-
-      <Button @variant="primary" @active="true">
-        Active
-      </Button>
-
-      <Button @variant="primary" @focused="true">
-        Focused
-      </Button>
-
-      <Button @variant="primary" @errored="true">
-        Errored
-      </Button>
-
-      <Button @variant="primary" @loading="true">
-        Loading
-      </Button>
-
-      <br><br>
-
-      <Button @variant="dangerous" @size="small">
-        <svg>
-          <use xlink:href="#example-icon" />
-        </svg>
-        Small
-      </Button>
-
-      <Button @variant="dangerous">
-        <svg>
-          <use xlink:href="#example-icon" />
-        </svg>
-        Medium
-      </Button>
-
-      <Button @variant="dangerous" @size="large">
-        <svg>
-          <use xlink:href="#example-icon" />
-        </svg>
-        Large
-      </Button>
-
-      <Button @variant="dangerous" @disabled="true">
-        Disabled
-      </Button>
-
-      <Button @variant="dangerous" @active="true">
-        Active
-      </Button>
-
-      <Button @variant="dangerous" @focused="true">
-        Focused
-      </Button>
-
-      <Button @variant="dangerous" @errored="true">
-        Errored
-      </Button>
-
-      <Button @variant="dangerous" @loading="true">
-        Loading
-      </Button>
     `);
 
     assert.dom('[data-test-button]').hasText('Medium');
-
-    percySnapshot(assert);
   });
 
   test('Arguments get applied as data attributes', async function(assert) {
