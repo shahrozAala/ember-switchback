@@ -8,7 +8,7 @@ export default class ColorsController extends Controller {
     for (var key in colorPalettes) {
       let name = key.slice(0, -3);
       let level = key.slice(-3);
-      let colorSet = colors.find((item) => {
+      let colorSet = colors.find(item => {
         return item[0].name === name;
       });
 
@@ -20,7 +20,7 @@ export default class ColorsController extends Controller {
       colorSet.push({
         name: name,
         level: level,
-        hsl: colorPalettes[key]
+        hsl: colorPalettes[key],
       });
     }
 

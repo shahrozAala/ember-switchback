@@ -1,4 +1,4 @@
-@value sm, md from 'ember-lighthouse/styles/breakpoints';
+@value sm, md from "ember-lighthouse/styles/breakpoints";
 
 .Button {
   contain: content;
@@ -157,10 +157,10 @@
 /**
   * Variant: default
   */
-@value brand600 from 'theme';
-@value gray200, gray300 from 'ember-lighthouse/styles/color';
-@value contentBackground from 'theme';
-@value insetShadow100, raisedShadow100, raisedShadow200 from 'ember-lighthouse/styles/shadow';
+@value brand600 from "theme";
+@value gray200, gray300 from "ember-lighthouse/styles/color";
+@value contentBackground from "theme";
+@value insetShadow100, raisedShadow100, raisedShadow200 from "ember-lighthouse/styles/shadow";
 
 .Button[data-variant=default] {
   color: brand600;
@@ -210,7 +210,7 @@
 /**
   * Variant: primary
   */
-@value brand100, brand500, brand600, brand700 from 'theme';
+@value brand100, brand500, brand600, brand700 from "theme";
 .Button[data-variant=primary] {
   color: hsl(0, 0%, 100%);
   background: brand600;
@@ -266,7 +266,7 @@
 /**
   * Variant: dangerous
   */
-@value red600 from 'ember-lighthouse/styles/color';
+@value red600 from "ember-lighthouse/styles/color";
 .Button[data-variant=dangerous] {
   color: red600;
   background: gray200;

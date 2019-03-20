@@ -116,7 +116,7 @@ module('Integration | Component | Frame', function(hooks) {
       </Frame>
     `);
 
-    assert.dom('[data-test-frame]').hasAttribute('tabindex', '0', 'Frame can be tabbed on to.')
+    assert.dom('[data-test-frame]').hasAttribute('tabindex', '0', 'Frame can be tabbed on to.');
 
     await click('[data-test-frame]');
     await triggerKeyEvent('[data-test-frame]', 'keydown', 65);
@@ -130,7 +130,9 @@ module('Integration | Component | Frame', function(hooks) {
       </Frame>
     `);
 
-    assert.dom('[data-test-frame]').hasAttribute('tabindex', '-1', 'Frame can not be tabbed on to.')
+    assert
+      .dom('[data-test-frame]')
+      .hasAttribute('tabindex', '-1', 'Frame can not be tabbed on to.');
   });
 
   test('Arguments get applied as data attributes', async function(assert) {

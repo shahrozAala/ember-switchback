@@ -6,8 +6,8 @@ module.exports = function() {
   return Promise.all([
     getChannelURL('release'),
     getChannelURL('beta'),
-    getChannelURL('canary')
-  ]).then((urls) => {
+    getChannelURL('canary'),
+  ]).then(urls => {
     return {
       useYarn: true,
       scenarios: [
@@ -15,40 +15,40 @@ module.exports = function() {
           name: 'ember-release',
           npm: {
             devDependencies: {
-              'ember-source': urls[0]
-            }
-          }
+              'ember-source': urls[0],
+            },
+          },
         },
         {
           name: 'ember-beta',
           npm: {
             devDependencies: {
-              'ember-source': urls[1]
-            }
-          }
+              'ember-source': urls[1],
+            },
+          },
         },
         {
           name: 'ember-canary',
           npm: {
             devDependencies: {
-              'ember-source': urls[2]
-            }
-          }
+              'ember-source': urls[2],
+            },
+          },
         },
         {
           name: 'ember-default-with-jquery',
           env: {
             EMBER_OPTIONAL_FEATURES: JSON.stringify({
-              'jquery-integration': true
-            })
+              'jquery-integration': true,
+            }),
           },
           npm: {
             devDependencies: {
-              '@ember/jquery': '^0.5.1'
-            }
-          }
-        }
-      ]
+              '@ember/jquery': '^0.5.1',
+            },
+          },
+        },
+      ],
     };
   });
 };

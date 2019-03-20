@@ -11,5 +11,4 @@ import Component from 'sparkles-component';
  *
  * @public
  */
-export default class Loading extends Component {
-}
+export default class Loading extends Component {}

@@ -12,7 +12,7 @@ export default class ColorsController extends Controller {
 
       let name = key.slice(0, key.search('Shadow'));
       let level = key.slice(-3);
-      let shadowSet = shadows.find((item) => {
+      let shadowSet = shadows.find(item => {
         return item[0].name === name;
       });
 
@@ -24,7 +24,7 @@ export default class ColorsController extends Controller {
       shadowSet.push({
         name: name,
         level: level,
-        boxShadow: shadowPalettes[key]
+        boxShadow: shadowPalettes[key],
       });
     }
 

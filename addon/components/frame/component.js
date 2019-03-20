@@ -12,5 +12,4 @@ import Component from 'sparkles-component';
  * ```
  * @public
  */
-export default class Frame extends Component {
-}
+export default class Frame extends Component {}

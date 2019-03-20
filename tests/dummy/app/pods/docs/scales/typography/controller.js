@@ -10,7 +10,7 @@ export default class ColorsController extends Controller {
       if (key.slice(-3) > 0) {
         types.push({
           level: key.slice(-3),
-          font: headingScales[key]
+          font: headingScales[key],
         });
       }
     }

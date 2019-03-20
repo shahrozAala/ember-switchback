@@ -194,7 +194,9 @@ module('Integration | Component | Button', function(hooks) {
     assert.dom('button').hasAttribute('data-active', 'true', '@active');
     assert.dom('button').hasAttribute('data-focused', 'true', '@focused');
     assert.dom('button').hasAttribute('data-errored', 'true', '@errored');
-    assert.dom('button').hasAttribute('type', 'submit', '...attributes works and overrides default attributes');
+    assert
+      .dom('button')
+      .hasAttribute('type', 'submit', '...attributes works and overrides default attributes');
   });
 
   test('Loading argument disabled button and shows loading indicator', async function(assert) {
@@ -206,8 +208,10 @@ module('Integration | Component | Button', function(hooks) {
 
     assert.dom('button').hasAttribute('data-loading', 'true', 'Data-loading attribute is added');
     assert.dom('button').hasAttribute('disabled', '', 'Button is disabled when loading');
-    assert.dom('button').hasAttribute('aria-disabled', 'true', 'Button is disabled when loading (ARIA)');
-    assert.dom('[data-test-loading]').exists('Loading spinner is rendered')
+    assert
+      .dom('button')
+      .hasAttribute('aria-disabled', 'true', 'Button is disabled when loading (ARIA)');
+    assert.dom('[data-test-loading]').exists('Loading spinner is rendered');
   });
 
   test('Can override element tagName', async function(assert) {
