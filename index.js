@@ -34,7 +34,7 @@ module.exports = {
       },
     });
 
-    let lighthouseOptions = includer.options && includer.options['ember-lighthouse'];
+    let lighthouseOptions = (includer.options && includer.options['ember-lighthouse']) || {};
 
     if (lighthouseOptions.includeSentinel) {
       this.options.cssModules.headerModules.push('ember-lighthouse/styles/fonts/sentinel');
