@@ -18,7 +18,7 @@ These type samples only concerns themselves with font, size, and line-height. De
 To make use of these font presets in your code simply import them in your css module file:
 
 ```css
-@value font300 from 'ember-lighthouse/styles/typography';
+@value font300 from "@outdoorsyco/ember-lighthouse/styles/typography";
 
 .className {
   shadow: font300;

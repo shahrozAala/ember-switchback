@@ -1,1 +1,1 @@
-export { default } from 'ember-lighthouse/components/button/component';
+export { default } from '@outdoorsyco/ember-lighthouse/components/button/component';

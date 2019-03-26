@@ -33,7 +33,7 @@ To ensure a consistant visual aesthetic, Lighthouse provides five predefine colo
 To make use of these colors in your code simply import them in your css files. You can only use these colors inside css-modules files:
 
 ```css
-@value gray100 from 'ember-lighthouse/styles/color';
+@value gray100 from "@outdoorsyco/ember-lighthouse/styles/color";
 
 .className {
   color: gray100;

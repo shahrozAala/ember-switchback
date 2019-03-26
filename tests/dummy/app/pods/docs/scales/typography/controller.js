@@ -1,4 +1,4 @@
-import headingScales from 'ember-lighthouse/styles/typography';
+import headingScales from '@outdoorsyco/ember-lighthouse/styles/typography';
 import Controller from '@ember/controller';
 
 export default class ColorsController extends Controller {
