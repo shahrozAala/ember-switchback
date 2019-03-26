@@ -1,7 +1,7 @@
 {
   "name": "@outdoorsyco/ember-lighthouse",
-  "version": "0.0.0",
-  "description": "The default blueprint for ember-cli addons.",
+  "version": "1.0.0",
+  "description": "The Outdoorsy design system and component library.",
   "keywords": [
     "ember-addon"
   ],
