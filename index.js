@@ -9,9 +9,9 @@ module.exports = {
       cssModules: {
         plugins: [autoprefixer(['last 2 versions', 'ie 11'])],
         headerModules: [
-          '@outdoorsyco/ember-lighthouse/styles/normalize',
-          '@outdoorsyco/ember-lighthouse/styles/state-errored',
-          '@outdoorsyco/ember-lighthouse/styles/state-focused',
+          '@outdoorsyco/ember-switchback/styles/normalize',
+          '@outdoorsyco/ember-switchback/styles/state-errored',
+          '@outdoorsyco/ember-switchback/styles/state-focused',
         ],
         virtualModules: {
           theme: {
@@ -34,11 +34,11 @@ module.exports = {
       },
     });
 
-    let lighthouseOptions = (includer.options && includer.options['ember-lighthouse']) || {};
+    let switchbackOptions = (includer.options && includer.options['ember-switchback']) || {};
 
-    if (lighthouseOptions.includeSentinel) {
+    if (switchbackOptions.includeSentinel) {
       this.options.cssModules.headerModules.push(
-        '@outdoorsyco/ember-lighthouse/styles/fonts/sentinel',
+        '@outdoorsyco/ember-switchback/styles/fonts/sentinel',
       );
     }
 

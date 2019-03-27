@@ -5,20 +5,20 @@ references:
       - image: circleci/node:10.15.2-browsers
         environment:
           JOBS: 2
-    working_directory: ~/ember-lighthouse
+    working_directory: ~/ember-switchback
 
   - &restore_repo
     restore_cache:
       keys:
-        - v2-repo-{{ .Branch }}-{{ .Revision }}
-        - v2-repo-{{ .Branch }}
-        - v2-repo
+        - v1-repo-{{ .Branch }}-{{ .Revision }}
+        - v1-repo-{{ .Branch }}
+        - v1-repo
 
   - &restore_node_modules
     restore_cache:
       keys:
-        - v1-dependencies-{{ checksum "yarn.lock" }}
-        - v1-dependencies
+        - v2-dependencies-{{ checksum "yarn.lock" }}
+        - v2-dependencies
 
   - &npm_rc
     run:
@@ -46,7 +46,7 @@ jobs:
       - *restore_repo
       - checkout
       - save_cache:
-          key: v2-repo-{{ .Branch }}-{{ .Revision }}
+          key: v1-repo-{{ .Branch }}-{{ .Revision }}
           paths:
             - .
       - *npm_rc
@@ -54,7 +54,7 @@ jobs:
       - *known_hosts
       - run: yarn install
       - save_cache:
-          key: v1-dependencies-{{ checksum "yarn.lock" }}
+          key: v2-dependencies-{{ checksum "yarn.lock" }}
           paths:
             - node_modules
 

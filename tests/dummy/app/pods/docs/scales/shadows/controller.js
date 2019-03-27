@@ -1,4 +1,4 @@
-import shadowPalettes from '@outdoorsyco/ember-lighthouse/styles/shadow';
+import shadowPalettes from '@outdoorsyco/ember-switchback/styles/shadow';
 import Controller from '@ember/controller';
 
 export default class ColorsController extends Controller {

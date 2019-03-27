@@ -1,11 +1,11 @@
 {
-  "name": "@outdoorsyco/ember-lighthouse",
+  "name": "@outdoorsyco/ember-switchback",
   "version": "1.0.0",
   "description": "The Outdoorsy design system and component library.",
   "keywords": [
     "ember-addon"
   ],
-  "repository": "https://github.com/outdoorsy/ember-lighthouse",
+  "repository": "https://github.com/outdoorsy/ember-switchback",
   "license": "MIT",
   "author": "",
   "directories": {

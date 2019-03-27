@@ -1,1 +1,1 @@
-export { default } from '@outdoorsyco/ember-lighthouse/components/hr/template';
+export { default } from '@outdoorsyco/ember-switchback/components/hr/template';

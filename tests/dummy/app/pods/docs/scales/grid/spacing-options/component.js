@@ -1,5 +1,5 @@
 import Component from '@ember/component';
-import styles from '@outdoorsyco/ember-lighthouse/styles/breakpoints';
+import styles from '@outdoorsyco/ember-switchback/styles/breakpoints';
 
 export default class Button extends Component {
   get breakpoints() {

@@ -1,6 +1,6 @@
-# #ember-lighthouse
+# #ember-switchback
 
-Documentation can be found [here](https://outdoorsy.github.io/ember-lighthouse/versions/master/)
+Documentation can be found [here](https://outdoorsy.github.io/ember-switchback/versions/master/)
 
 ## Configuring Prettier
 
@@ -13,7 +13,7 @@ You may also need to add
   "editor.formatOnSave": false
 }```
 
-to VScode's `settings.json` file to prevent handlebars files from being formatted.
+to VSCode's `settings.json` file to prevent handlebars files from being formatted.
 ````
 
 See https://github.com/prettier/prettier-vscode/issues/323

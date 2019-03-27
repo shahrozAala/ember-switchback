@@ -1,8 +1,8 @@
-@value sm, md from "@outdoorsyco/ember-lighthouse/styles/breakpoints";
+@value sm, md from "@outdoorsyco/ember-switchback/styles/breakpoints";
 
 /**
   * This specificity is needed to overcome the ember-cli-addon-docs css
-  * coming after lighthouse'. Addon-docs includes tailwind, which in
+  * coming after switchback'. Addon-docs includes tailwind, which in
   * turn includes normalize.css which should always be the first css file.
   */
 button.Button {
@@ -164,9 +164,9 @@ button.Button {
   * Variant: default
   */
 @value brand600 from "theme";
-@value gray200, gray300 from "@outdoorsyco/ember-lighthouse/styles/color";
+@value gray200, gray300 from "@outdoorsyco/ember-switchback/styles/color";
 @value contentBackground from "theme";
-@value insetShadow100, raisedShadow100, raisedShadow200 from "@outdoorsyco/ember-lighthouse/styles/shadow";
+@value insetShadow100, raisedShadow100, raisedShadow200 from "@outdoorsyco/ember-switchback/styles/shadow";
 
 .Button[data-variant=default] {
   color: brand600;
@@ -272,7 +272,7 @@ button.Button {
 /**
   * Variant: dangerous
   */
-@value red600 from "@outdoorsyco/ember-lighthouse/styles/color";
+@value red600 from "@outdoorsyco/ember-switchback/styles/color";
 .Button[data-variant=dangerous] {
   color: red600;
   background: gray200;
