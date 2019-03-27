@@ -75,7 +75,7 @@ jobs:
           command: npm publish
       - run:
           name: Deploy documentation
-          command: yarn deploy
+          command: yarn deploy:docs
 
   lint:
     <<: *container_config
