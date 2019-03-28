@@ -1,0 +1,37 @@
+@value sm, md from "@outdoorsyco/ember-switchback/styles/breakpoints";
+
+/* stylelint-disable */
+$map: (
+  10: 10rem,
+  12: 12rem,
+  14: 14rem,
+  16: 16rem,
+  18: 18rem,
+  20: 20rem,
+  25: 25rem,
+  30: 30rem,
+  35: 35rem,
+  40: 40rem,
+  45: 45rem,
+  50: 50rem,
+  55: 55rem,
+  60: 60rem,
+  200: 200rem /* This value only exist for testing purposes */
+);
+/* stylelint-enable */
+
+@each $attr, $size in $map {
+  [data-max-width~="#{$attr}"] { max-width: #{$size}; }
+}
+
+@media (max-width: md) {
+  @each $attr, $size in $map {
+    [data-max-width~=md\:#{$attr}] { max-width: #{$size}; }
+  }
+}
+
+@media (max-width: sm) {
+  @each $attr, $size in $map {
+    [data-max-width~=sm\:#{$attr}] { max-width: #{$size}; }
+  }
+}

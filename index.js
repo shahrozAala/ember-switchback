@@ -1,5 +1,6 @@
 'use strict';
 var autoprefixer = require('autoprefixer'); //eslint-disable-line node/no-unpublished-require
+var postcssColorMod = require('postcss-color-mod-function'); //eslint-disable-line node/no-unpublished-require
 
 module.exports = {
   name: require('./package').name,
@@ -7,9 +8,10 @@ module.exports = {
   included(includer) {
     this.options = Object.assign({}, this.options, {
       cssModules: {
-        plugins: [autoprefixer(['last 2 versions', 'ie 11'])],
+        plugins: [autoprefixer(['last 2 versions', 'ie 11']), postcssColorMod()],
         headerModules: [
           '@outdoorsyco/ember-switchback/styles/normalize',
+          '@outdoorsyco/ember-switchback/styles/max-width',
           '@outdoorsyco/ember-switchback/styles/state-errored',
           '@outdoorsyco/ember-switchback/styles/state-focused',
         ],

@@ -1,0 +1,145 @@
+/** @documenter esdoc */
+
+import Component, { tracked } from 'sparkles-component';
+import { guidFor } from '@ember/object/internals';
+import { action } from '@ember-decorators/object';
+import { next, later } from '@ember/runloop';
+import fade from 'ember-animated/transitions/fade';
+import scaleAndFade from '@outdoorsyco/ember-switchback/transitions/scale-and-fade';
+import { REM_MULTIPLIER } from '@outdoorsyco/ember-switchback/modifiers/bind-attribute-to-min-width';
+import { assert } from '@ember/debug';
+
+const ESC = 27;
+
+/**
+ * A modal dialog.
+ *
+ * ```handlebars
+ * <Modal
+ *  @onClose={{action "continue"}}
+ *  @padding="all-1.5" as |m|>
+ *
+ *  <Heading id={{m.labelledbyId}}>
+ *    Sample modal
+ *  </Heading>
+ *  <P>
+ *    Content of the modal
+ *  </P>
+ *  <Button onclick={{m.close}}>
+ *    Close Modal
+ *  </Button>
+ *
+ * </Modal>
+ * ```
+ * @public
+ */
+export default class Modal extends Component {
+  @tracked renderModal;
+
+  fadeTransition = fade;
+  scaleAndFadeTransition = scaleAndFade;
+
+  /**
+   * Stores a reference to the element that had focus before the
+   * modal was shown.
+   */
+  previousFocusElement;
+
+  windowId = `${guidFor(this)}--window`;
+  labelledbyId = `${guidFor(this)}--labelledby`;
+
+  get windowElement() {
+    return document.getElementById(this.windowId);
+  }
+
+  /**
+   * Because we remove the margin around the modal when it is fullscreen we
+   * need to set a higher threshold for the upper bound or it will cause continuous
+   * reflows if the width falls between (lower bound) and (upper bound - margin).
+   */
+  get minWidthUpperBound() {
+    const computedStyles = window.getComputedStyle(this.windowElement);
+    const xMargin = parseInt(computedStyles.marginLeft) + parseInt(computedStyles.marginRight);
+    return this.minWidth + Math.ceil(xMargin / REM_MULTIPLIER);
+  }
+
+  @tracked('args')
+  get minWidth() {
+    return parseInt(this.args.minWidth || 20);
+  }
+
+  @tracked('args')
+  get closeOnEsc() {
+    assert(
+      'closeOnEsc must be a boolean value',
+      this.args.closeOnEsc === undefined || typeof this.args.closeOnEsc === 'boolean',
+    );
+    return this.args.closeOnEsc !== undefined ? this.args.closeOnEsc : true;
+  }
+
+  didInsertElement() {
+    this.show();
+  }
+
+  @action
+  onEsc() {
+    if (this.closeOnEsc) {
+      this.hide({ cancelled: true });
+    }
+  }
+
+  @action
+  onKeyDown(event) {
+    if (event.which === ESC) {
+      this.onEsc();
+    }
+  }
+
+  /**
+   * Shows the modal and manages the focus state.
+   */
+  show() {
+    this.renderModal = true;
+    this.previousFocusElement = document.activeElement;
+
+    // Prevents the page from scrolling behind the modal
+    document.body.style.overflow = 'hidden';
+
+    next(this, () => {
+      this.windowElement.focus();
+    });
+  }
+
+  /**
+   * Hides the modal and ensures that focus is restored
+   * to where it was before the modal was shown.
+   */
+  @action
+  hide(options = { cancelled: false }) {
+    this.renderModal = false;
+
+    // Only make page scrollable if no other modals are visible
+    if (document.getElementById('switchback-modals').children.length === 1) {
+      document.body.style.overflow = '';
+    }
+
+    if (this.previousFocusElement) {
+      this.previousFocusElement.focus();
+    }
+
+    /**
+     * This is scheduled to run later so the animation can have some
+     * time to finish before the onClose is called and potentially
+     * the Modal is removed from the dom.
+     *
+     * The 200ms is equivalent to the duration specified in the template.
+     */
+    later(
+      this,
+      () => {
+        this.args.onClose(options);
+      },
+      200,
+    );
+  }
+}

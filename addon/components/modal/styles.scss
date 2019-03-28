@@ -1,0 +1,58 @@
+@value raisedShadow600 from "@outdoorsyco/ember-switchback/styles/shadow";
+
+/* stylelint-disable selector-pseudo-class-no-unknown */
+:global(#switchback-modals) {
+  position: relative;
+  z-index: 10000 /* Needs to be higher than addon-docs */;
+}
+/* stylelint-enable selector-pseudo-class-no-unknown */
+
+.Modal {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.overlay {
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  width: 100vw;
+  height: 100vh;
+  will-change: opacity;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(2px);
+}
+
+.overlay[data-enabled] {
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.window {
+  position: relative; /* IE11 */
+  pointer-events: all;
+  will-change: opacity, transform;
+  max-height: calc(100vh - 2rem);
+  background: hsl(0, 0, 100);
+  box-shadow: raisedShadow600;
+  border-radius: 0.5rem;
+  outline: none;
+  margin: 1rem;
+  overflow: auto;
+}
+
+.window[data-fullscreen=true] {
+  margin: 0;
+  border-radius: 0px;
+  height: 100vh;
+  width: 100vw;
+  max-height: none;
+}

@@ -26,6 +26,10 @@ Router.map(function() {
       this.route('button');
     });
 
+    this.route('modals', function() {
+      this.route('modal');
+    });
+
     this.route('layout', function() {
       this.route('frame');
       this.route('hr');
