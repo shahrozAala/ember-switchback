@@ -73,8 +73,18 @@ jobs:
       - run:
           name: NPM PUBLISH
           command: npm publish
+
+  deploy_docs:
+    <<: *container_config
+    steps:
+      - *restore_repo
+      - *restore_node_modules
+      - *npm_rc
+      - *git_config
+      - run: mkdir ~/.ssh
+      - *known_hosts
       - run:
-          name: Deploy documentation
+          name: Deploy Documentation
           command: yarn deploy:docs
 
   lint:
@@ -145,6 +155,15 @@ workflows:
           requires:
             - test-default
             - test-release
+          filters:
+            branches:
+              only: master
+
+      - deploy_docs:
+          requires:
+            - test-default
+            - test-release
+            - deploy_master
           filters:
             branches:
               only: master
