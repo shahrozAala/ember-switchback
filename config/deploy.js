@@ -5,8 +5,8 @@ module.exports = function(deployTarget) {
   let ENV = {
     build: {},
     git: {
-      repo: 'git@github.com:outdoorsy/ember-switchback.git'
-    }
+      repo: 'git@github.com:outdoorsy/ember-switchback.git',
+    },
     // include other plugin configuration that applies to all deploy targets here
   };
 
