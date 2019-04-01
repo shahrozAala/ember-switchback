@@ -1,6 +1,7 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
+import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
 module('Integration | Component | Loading', function(hooks) {
@@ -8,10 +9,11 @@ module('Integration | Component | Loading', function(hooks) {
 
   test('It renders', async function(assert) {
     await render(hbs`
-      <Loading data-test-loading />
+      <Loading />
     `);
 
-    assert.dom('[data-test-loading]').exists('It renders');
+    await a11yAudit();
+    assert.ok(true, 'No a11y errors found.');
   });
 
   test('Arguments get applied as data attributes', async function(assert) {

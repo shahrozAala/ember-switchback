@@ -2,12 +2,13 @@ import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
 import { percySnapshot } from 'ember-percy';
+import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
 module('Integration | Component | Button', function(hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy', async function(assert) {
+  test('Percy and a11y', async function(assert) {
     await render(hbs`
       <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
         <symbol id="example-icon" viewBox="0 0 448 512">
@@ -37,23 +38,23 @@ module('Integration | Component | Button', function(hooks) {
           Large
         </Button>
 
-        <Button @disabled="true">
+        <Button @disabled={{true}}>
           Disabled
         </Button>
 
-        <Button @active="true">
+        <Button @active={{true}}>
           Active
         </Button>
 
-        <Button @focused="true">
+        <Button @focused={{true}}>
           Focused
         </Button>
 
-        <Button @errored="true">
+        <Button @errored={{true}}>
           Errored
         </Button>
 
-        <Button @loading="true">
+        <Button @loading={{true}}>
           Loading
         </Button>
 
@@ -80,23 +81,23 @@ module('Integration | Component | Button', function(hooks) {
           Large
         </Button>
 
-        <Button @variant="primary" @disabled="true">
+        <Button @variant="primary" @disabled={{true}}>
           Disabled
         </Button>
 
-        <Button @variant="primary" @active="true">
+        <Button @variant="primary" @active={{true}}>
           Active
         </Button>
 
-        <Button @variant="primary" @focused="true">
+        <Button @variant="primary" @focused={{true}}>
           Focused
         </Button>
 
-        <Button @variant="primary" @errored="true">
+        <Button @variant="primary" @errored={{true}}>
           Errored
         </Button>
 
-        <Button @variant="primary" @loading="true">
+        <Button @variant="primary" @loading={{true}}>
           Loading
         </Button>
 
@@ -123,30 +124,33 @@ module('Integration | Component | Button', function(hooks) {
           Large
         </Button>
 
-        <Button @variant="dangerous" @disabled="true">
+        <Button @variant="dangerous" @disabled={{true}}>
           Disabled
         </Button>
 
-        <Button @variant="dangerous" @active="true">
+        <Button @variant="dangerous" @active={{true}}>
           Active
         </Button>
 
-        <Button @variant="dangerous" @focused="true">
+        <Button @variant="dangerous" @focused={{true}}>
           Focused
         </Button>
 
-        <Button @variant="dangerous" @errored="true">
+        <Button @variant="dangerous" @errored={{true}}>
           Errored
         </Button>
 
-        <Button @variant="dangerous" @loading="true">
+        <Button @variant="dangerous" @loading={{true}}>
           Loading
         </Button>
       </Frame>
     `);
 
-    assert.deepEqual(true, true, 'Percy screenshot taken.');
+    assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
+
+    await a11yAudit();
+    assert.ok(true, 'No a11y errors found.');
   });
 
   test('Content renders', async function(assert) {
@@ -175,10 +179,10 @@ module('Integration | Component | Button', function(hooks) {
         @size="small"
         @width="full"
         @margin="all-1"
-        @disabled="true"
-        @active="true"
-        @focused="true"
-        @errored="true"
+        @disabled={{true}}
+        @active={{true}}
+        @focused={{true}}
+        @errored={{true}}
         type="submit"
         data-test-button>
         Label
@@ -201,7 +205,7 @@ module('Integration | Component | Button', function(hooks) {
 
   test('Loading argument disabled button and shows loading indicator', async function(assert) {
     await render(hbs`
-      <Button @loading="true" data-test-button>
+      <Button @loading={{true}} data-test-button>
         Label
       </Button>
     `);

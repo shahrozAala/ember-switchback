@@ -22,6 +22,17 @@ module.exports = function(environment) {
       // Here you can pass flags/options to your application instance
       // when it is created
     },
+
+    'ember-a11y-testing': {
+      componentOptions: {
+        turnAuditOff: true,
+        axeOptions: {
+          checks: {
+            'color-contrast': { enabled: false },
+          },
+        },
+      },
+    },
   };
 
   if (environment === 'development') {

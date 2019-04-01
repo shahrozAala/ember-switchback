@@ -2,12 +2,13 @@ import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render, click, triggerKeyEvent } from '@ember/test-helpers';
 import { percySnapshot } from 'ember-percy';
+import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
 module('Integration | Component | Frame', function(hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy', async function(assert) {
+  test('Percy and a11y', async function(assert) {
     await render(hbs`
       <Frame>
         default
@@ -81,8 +82,11 @@ module('Integration | Component | Frame', function(hooks) {
       </Frame>
     `);
 
-    assert.deepEqual(true, true, 'Percy screenshot taken.');
+    assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
+
+    await a11yAudit();
+    assert.ok(true, 'No a11y errors found.');
   });
 
   test('Content renders', async function(assert) {

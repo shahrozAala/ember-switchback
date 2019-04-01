@@ -1,17 +1,19 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
+import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
 module('Integration | Component | Hr', function(hooks) {
   setupRenderingTest(hooks);
 
-  test('It renders', async function(assert) {
+  test('A11y', async function(assert) {
     await render(hbs`
       <Hr />
     `);
 
-    assert.dom('hr').exists('It renders');
+    await a11yAudit();
+    assert.ok(true, 'No a11y errors found.');
   });
 
   test('Arguments get applied as data attributes', async function(assert) {

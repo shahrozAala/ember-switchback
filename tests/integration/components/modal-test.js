@@ -2,14 +2,19 @@ import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render, click, triggerKeyEvent } from '@ember/test-helpers';
 import { percySnapshot } from 'ember-percy';
+import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
 module('Integration | Component | Modal', function(hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy', async function(assert) {
+  test('Percy and a11y', async function(assert) {
     await render(hbs`
-      <Modal @padding="all-6" @minWidth="1">
+      <Modal @padding="all-6" @minWidth="1" as |m|>
+        <Heading id={{m.labelledbyId}}>
+          Heading
+        </Heading>
+
         content
       </Modal>
     `);
@@ -19,6 +24,9 @@ module('Integration | Component | Modal', function(hooks) {
 
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
+
+    await a11yAudit();
+    assert.ok(true, 'No a11y errors found.');
   });
 
   test('Can close with ESC, onClose gets called when modal closes', async function(assert) {
@@ -52,7 +60,7 @@ module('Integration | Component | Modal', function(hooks) {
       </Modal>
     `);
 
-    await click('button');
+    await click('[data-test-overlay');
   });
 
   test('Can close via yielded action', async function(assert) {
@@ -84,7 +92,7 @@ module('Integration | Component | Modal', function(hooks) {
       </Modal>
     `);
 
-    assert.dom('button').hasAttribute('disabled');
+    assert.dom('[data-test-overlay]').hasAttribute('data-enabled', 'false');
   });
 
   test('Verify binding of size (fullscreen=false)', async function(assert) {

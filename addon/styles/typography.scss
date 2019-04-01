@@ -1,5 +1,5 @@
 @value fontFamily, brandedFontFamily from "theme";
-@value textColor: hsl(0, 0%, 30%);
+@value gray900 from "@outdoorsyco/ember-switchback/styles/color";
 
 //  style, variant, weight, size/line-height, font-family
 @value font100: normal normal 400 normal 0.94rem/1.5rem fontFamily;
@@ -13,5 +13,6 @@
 body {
   /* stylelint-disable font-family-no-missing-generic-family-keyword */
   font: font200;
+  color: gray900;
 }
 

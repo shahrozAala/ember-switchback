@@ -7,12 +7,12 @@
     data-margin={{@margin}}
     type={{or this.type "button"}}
     role={{or this.role "button"}}
-    aria-disabled={{concat (or @disabled @loading)}}
+    aria-disabled={{to-string (or @disabled @loading false)}}
     disabled={{or @disabled @loading}}
-    data-active={{@active}}
-    data-loading={{@loading}}
-    data-focused={{@focused}}
-    data-errored={{@errored}}
+    data-active={{to-string @active}}
+    data-loading={{to-string @loading}}
+    data-focused={{to-string @focused}}
+    data-errored={{to-string @errored}}
     ...attributes>
     <div local-class="content">
       <div local-class="label">

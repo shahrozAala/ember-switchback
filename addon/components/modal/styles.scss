@@ -37,6 +37,7 @@
 }
 
 .window {
+  contain: content;
   position: relative; /* IE11 */
   pointer-events: all;
   will-change: opacity, transform;
