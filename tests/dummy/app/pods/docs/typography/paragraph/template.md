@@ -21,7 +21,7 @@ Utility argument. Adds margin to the component. See the {{link-to "grid" "docs.s
 
 {{docs/typography/paragraph/argument-margin}}
 
-### variant
+### textStyle
 `{string} '`**`default`**`'`
 
-Sets the aesthetic style of the paragraph.
+Sets the typographic style of the text.

@@ -30,7 +30,7 @@ Utility argument. Adds margin to the component. See the {{link-to "grid" "docs.s
 
 {{docs/typography/heading/argument-margin}}
 
-### variant
-`{string} '`**`default`**`'`
+### textStyle
+`{string} '`**`heading`**`'`
 
-Sets the aesthetic style of the heading.
+Sets the typographic style of the text.

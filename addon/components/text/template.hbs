@@ -1,0 +1,9 @@
+{{#let (element (or @tagName "span")) as |Tag|}}
+  <Tag
+    local-class="Text"
+    data-text-style={{or @textStyle "default"}}
+    data-margin={{@margin}}
+    ...attributes>
+    {{yield}}
+  </Tag>
+{{/let}}

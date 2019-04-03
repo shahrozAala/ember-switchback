@@ -21,14 +21,14 @@ module('Integration | Component | P', function(hooks) {
   test('Arguments get applied as data attributes', async function(assert) {
     await render(hbs`
       <P
-        @variant="no-style"
+        @textStyle="no-style"
         @margin="all-1"
         data-test-p>
         template block text
       </P>
     `);
 
-    assert.dom('[data-test-p').hasAttribute('data-variant', 'no-style', '@variant');
+    assert.dom('[data-test-p').hasAttribute('data-text-style', 'no-style', '@textStyle');
     assert.dom('[data-test-p').hasAttribute('data-margin', 'all-1', '@margin');
   });
 });

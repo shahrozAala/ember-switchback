@@ -1,0 +1,12 @@
+{{#let (element this.computedElement) as |Tag|}}
+  <Tag
+    local-class="List"
+    data-variant={{or @variant "default"}}
+    data-text-style={{or @textStyle "default"}}
+    data-margin={{@margin}}
+    ...attributes>
+    {{yield (hash
+        Item=(component "text" tagName="li")
+      )}}
+  </Tag>
+{{/let}}

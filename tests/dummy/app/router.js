@@ -15,11 +15,14 @@ Router.map(function() {
       this.route('shadows');
       this.route('typography');
       this.route('grid');
+      this.route('text-styles');
     });
 
     this.route('typography', function() {
       this.route('heading');
       this.route('paragraph');
+      this.route('text');
+      this.route('list');
     });
 
     this.route('buttons', function() {

@@ -31,14 +31,14 @@ module('Integration | Component | Heading', function(hooks) {
   test('Arguments get applied as data attributes', async function(assert) {
     await render(hbs`
       <Heading
-        @variant="no-style"
+        @textStyle="no-style"
         @margin="all-1"
         data-test-heading>
         Label
       </Heading>
     `);
 
-    assert.dom('[data-test-heading').hasAttribute('data-variant', 'no-style', '@variant');
+    assert.dom('[data-test-heading').hasAttribute('data-text-style', 'no-style', '@textStyle');
     assert.dom('[data-test-heading').hasAttribute('data-margin', 'all-1', '@margin');
   });
 });
