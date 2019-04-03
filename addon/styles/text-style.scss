@@ -1,3 +1,4 @@
+/* stylelint-disable font-family-no-missing-generic-family-keyword */
 /**
 * default
 */
@@ -12,16 +13,17 @@
 /**
 * subtle
 */
+@value font100 from "@outdoorsyco/ember-switchback/styles/typography";
 @value gray700 from "@outdoorsyco/ember-switchback/styles/color";
 [data-text-style=subtle] {
+  font: font100;
   color: gray700;
 }
 
 /**
  * heading
  */
-@value font400 from "@outdoorsyco/ember-switchback/styles/typography";
+@value font300 from "@outdoorsyco/ember-switchback/styles/typography";
 [data-text-style=heading] {
-  /* stylelint-disable font-family-no-missing-generic-family-keyword */
-  font: font400;
+  font: font300;
 }

@@ -2,13 +2,15 @@
 @value gray900 from "@outdoorsyco/ember-switchback/styles/color";
 
 //  style, variant, weight, size/line-height, font-family
-@value font100: normal normal 400 normal 0.94rem/1.5rem fontFamily;
-@value font200: normal normal 400 normal 16px/1.7rem fontFamily;
-@value font300: normal normal 600 normal 1.1rem/1.9rem fontFamily;
-@value font400: normal normal 600 normal 1.35rem/1.9rem fontFamily;
-@value font500: normal normal 600 normal 1.6rem/2rem fontFamily;
-@value font600: normal normal 700 normal 2.1rem/2.7rem brandedFontFamily;
-@value font700: normal normal 700 normal 3rem/3.5rem brandedFontFamily;
+@value font100: normal normal 400 normal 15px/22px fontFamily;
+@value font200: normal normal 400 normal 16px/26px fontFamily;
+@value font300: normal normal 400 normal 18px/28px fontFamily;
+@value font400: normal normal 500 normal 18px/28px fontFamily;
+@value font500: normal normal 300 normal 22px/30px fontFamily;
+@value font600: normal normal 500 normal 22px/30px fontFamily;
+@value font700: normal normal 500 normal 26px/34px fontFamily;
+@value font800: normal normal 700 normal 30px/40px brandedFontFamily;
+@value font900: normal normal 700 normal 40px/50px brandedFontFamily;
 
 body {
   /* stylelint-disable font-family-no-missing-generic-family-keyword */
