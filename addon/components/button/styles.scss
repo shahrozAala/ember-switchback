@@ -286,10 +286,6 @@ button.Button {
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       box-shadow: raisedShadow200;
-
-      .content {
-        background: gray100;
-      }
     }
   }
 
