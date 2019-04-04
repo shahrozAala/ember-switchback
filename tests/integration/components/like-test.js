@@ -1,0 +1,39 @@
+import { module, test } from 'qunit';
+import { setupRenderingTest } from 'ember-qunit';
+import { render, click } from '@ember/test-helpers';
+import { percySnapshot } from 'ember-percy';
+import a11yAudit from 'ember-a11y-testing/test-support/audit';
+import hbs from 'htmlbars-inline-precompile';
+
+module('Integration | Component | like', function(hooks) {
+  setupRenderingTest(hooks);
+
+  test('Percy and a11y', async function(assert) {
+    await render(hbs`
+      <BackgroundHelper>
+        <Like @value={{true}} />
+        <Like @value={{false}} @count="20" />
+      </BackgroundHelper>
+    `);
+
+    assert.ok(true, 'Percy screenshot taken.');
+    percySnapshot(assert);
+
+    await a11yAudit();
+    assert.ok(true, 'No a11y errors found.');
+  });
+
+  test('onLike works', async function(assert) {
+    assert.expect(1);
+
+    this.set('onLike', function(options) {
+      assert.ok(options === true, 'onLike function called with proper value.');
+    });
+
+    await render(hbs`
+      <Like @onLike={{action onLike}} @value={{false}} data-test-liked />
+    `);
+
+    await click('[data-test-liked] button');
+  });
+});

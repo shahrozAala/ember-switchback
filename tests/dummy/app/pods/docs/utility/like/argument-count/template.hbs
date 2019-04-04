@@ -1,0 +1,11 @@
+{{#docs-demo as |demo|}}
+  <BackgroundHelper>
+    {{#demo.example name="like-argument-count.hbs"}}
+      <Like
+        @value={{true}}
+        @count="20" />
+    {{/demo.example}}
+  </BackgroundHelper>
+
+  {{demo.snippet "like-argument-count.hbs"}}
+{{/docs-demo}}
