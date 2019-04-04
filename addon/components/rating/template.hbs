@@ -1,0 +1,20 @@
+<div
+  local-class="Rating"
+  data-margin={{@margin}}
+  aria-label={{concat @rating " stars."}}
+  ...attributes>
+  <div local-class="stars">
+    <div
+      local-class="fill"
+      style={{html-safe (concat "width:" this.percent "%")}}
+      data-test-fill>
+    </div>
+  </div>
+
+  {{#if @count}}
+    <Text @textStyle="subtle" aria-hidden="true">
+      ({{@count}})
+    </Text>
+  {{/if}}
+</div>
+
