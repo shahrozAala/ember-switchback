@@ -24,6 +24,14 @@ $map: (
   [data-margin~=bottom-#{$attr}]  { margin-bottom: #{$size}rem !important;  }
   [data-margin~=left-#{$attr}]    { margin-left: #{$size}rem !important;    }
 
+  [data-margin~=-all-#{$attr}]     { margin: -#{$size}rem !important;       }
+  [data-margin~=-x-#{$attr}]       { margin: 0 -#{$size}rem !important;     }
+  [data-margin~=-y-#{$attr}]       { margin: -#{$size}rem 0 !important;     }
+  [data-margin~=-top-#{$attr}]     { margin-top: -#{$size}rem !important;   }
+  [data-margin~=-right-#{$attr}]   { margin-right: -#{$size}rem !important; }
+  [data-margin~=-bottom-#{$attr}]  { margin-bottom: -#{$size}rem !important;}
+  [data-margin~=-left-#{$attr}]    { margin-left: -#{$size}rem !important;  }
+
   [data-padding~=all-#{$attr}]    { padding: #{$size}rem !important;        }
   [data-padding~=x-#{$attr}]      { padding: 0 #{$size}rem !important;      }
   [data-padding~=y-#{$attr}]      { padding: #{$size}rem 0 !important;      }
@@ -42,6 +50,14 @@ $map: (
     [data-margin~=md\:right-#{$attr}]   { margin-right: #{$size}rem !important;   }
     [data-margin~=md\:bottom-#{$attr}]  { margin-bottom: #{$size}rem !important;  }
     [data-margin~=md\:left-#{$attr}]    { margin-left: #{$size}rem !important;    }
+
+    [data-margin~=md\:-all-#{$attr}]     { margin: -#{$size}rem !important;       }
+    [data-margin~=md\:-x-#{$attr}]       { margin: 0 -#{$size}rem !important;     }
+    [data-margin~=md\:-y-#{$attr}]       { margin: -#{$size}rem 0 !important;     }
+    [data-margin~=md\:-top-#{$attr}]     { margin-top: -#{$size}rem !important;   }
+    [data-margin~=md\:-right-#{$attr}]   { margin-right: -#{$size}rem !important; }
+    [data-margin~=md\:-bottom-#{$attr}]  { margin-bottom: -#{$size}rem !important;}
+    [data-margin~=md\:-left-#{$attr}]    { margin-left: -#{$size}rem !important;  }
 
     [data-padding~=md\:all-#{$attr}]    { padding: #{$size}rem !important;        }
     [data-padding~=md\:x-#{$attr}]      { padding: 0 #{$size}rem !important;      }
@@ -62,6 +78,14 @@ $map: (
     [data-margin~=sm\:right-#{$attr}]   { margin-right: #{$size}rem !important;   }
     [data-margin~=sm\:bottom-#{$attr}]  { margin-bottom: #{$size}rem !important;  }
     [data-margin~=sm\:left-#{$attr}]    { margin-left: #{$size}rem !important;    }
+
+    [data-margin~=sm\:-all-#{$attr}]     { margin: -#{$size}rem !important;       }
+    [data-margin~=sm\:-x-#{$attr}]       { margin: 0 -#{$size}rem !important;     }
+    [data-margin~=sm\:-y-#{$attr}]       { margin: -#{$size}rem 0 !important;     }
+    [data-margin~=sm\:-top-#{$attr}]     { margin-top: -#{$size}rem !important;   }
+    [data-margin~=sm\:-right-#{$attr}]   { margin-right: -#{$size}rem !important; }
+    [data-margin~=sm\:-bottom-#{$attr}]  { margin-bottom: -#{$size}rem !important;}
+    [data-margin~=sm\:-left-#{$attr}]    { margin-left: -#{$size}rem !important;  }
 
     [data-padding~=sm\:all-#{$attr}]    { padding: #{$size}rem !important;        }
     [data-padding~=sm\:x-#{$attr}]      { padding: 0 #{$size}rem !important;      }

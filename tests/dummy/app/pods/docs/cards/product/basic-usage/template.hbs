@@ -1,0 +1,42 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="card-product-basic-usage.hbs"}}
+    <CardProduct as |c|>
+      <c.Image>
+        TODO
+      </c.Image>
+
+      <c.A @params={{array "index"}}>
+        <c.Title>
+          2011 Fleetwood Discovery
+        </c.Title>
+
+        <c.List as |l|>
+          <l.Item>
+            Camper Van
+          </l.Item>
+          <l.Item>
+            Sleeps 5
+          </l.Item>
+          <l.Item>
+            15'
+          </l.Item>
+        </c.List>
+
+        <c.List as |l|>
+          <l.Item>
+            $149 per night
+          </l.Item>
+          <l.Item>
+            Toronto
+          </l.Item>
+        </c.List>
+
+        <c.Rating
+          @rating={{4.4}}
+          @count={{14}} />
+      </c.A>
+    </CardProduct>
+  {{/demo.example}}
+
+  {{demo.snippet "card-product-basic-usage.hbs"}}
+{{/docs-demo}}

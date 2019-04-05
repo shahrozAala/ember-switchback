@@ -8,9 +8,19 @@
 
 .button {
   color: inherit;
-  height: 2rem;
   outline: none !important;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+
+  /** Overrides for outdoorsy-search */
+  background: none;
+  border: none;
+  padding: 0;
 }
+
+  .button[data-value=true] {
+    opacity: 1;
+  }
 
   .button[disabled] {
     pointer-events: none;
@@ -22,13 +32,20 @@
 }
 
   @media (hover: hover) and (pointer: fine) {
+    .button:hover {
+      opacity: 1;
+    }
+
     .heart:hover {
       animation: pulse 0.83s infinite;
     }
   }
 
   .outline {
-    fill: currentColor
+    fill: currentColor;
+
+    /** Overrides for outdoorsy-search */
+    fill: hsl(0, 0%, 100%) !important;
   }
 
   .inside {
@@ -39,17 +56,23 @@
     .inside[data-value=false] {
       transform: scale(0.1);
       opacity: 0;
+
+      /** overrides for outdoorsy-search */
+      fill: hsl(0, 0%, 100%) !important;
     }
 
     .inside[data-value=true] {
       transform: scale(1);
       opacity: 1;
-      fill: red600;
       animation: color 0.5s 1;
+
+      /** !important overrides for outdoorsy-search */
+      fill: red600 !important;
     }
 
   .overlay {
-    fill: rgba(0, 0, 0, 0.20);
+    /** !important overrides for outdoorsy-search */
+    fill: rgba(0, 0, 0, 0.20) !important;
   }
 
 .count {

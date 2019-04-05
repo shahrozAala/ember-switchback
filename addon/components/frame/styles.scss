@@ -4,8 +4,9 @@
 
 .Frame {
   contain: content;
-  border-radius: 0.2rem;
+  border-radius: 0.5rem;
   outline: none;
+  list-style: none;
 }
 
 .Frame[data-clickable] {
