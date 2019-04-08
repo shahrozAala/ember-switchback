@@ -4,6 +4,8 @@
 
 .Frame {
   contain: content;
+  overflow: hidden;
+  position: relative;
   border-radius: 0.5rem;
   outline: none;
   list-style: none;
