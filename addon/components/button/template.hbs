@@ -5,8 +5,8 @@
     data-size={{or @size "medium"}}
     data-width={{or @width "auto"}}
     data-margin={{@margin}}
-    type={{or this.type "button"}}
-    role={{or this.role "button"}}
+    type={{or @type "button"}}
+    role={{or @role "button"}}
     aria-disabled={{to-string (or @disabled @loading false)}}
     disabled={{or @disabled @loading}}
     data-active={{to-string @active}}

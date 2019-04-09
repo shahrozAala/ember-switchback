@@ -183,7 +183,7 @@ module('Integration | Component | Button', function(hooks) {
         @active={{true}}
         @focused={{true}}
         @errored={{true}}
-        type="submit"
+        @type="submit"
         data-test-button>
         Label
       </Button>
@@ -198,9 +198,7 @@ module('Integration | Component | Button', function(hooks) {
     assert.dom('button').hasAttribute('data-active', 'true', '@active');
     assert.dom('button').hasAttribute('data-focused', 'true', '@focused');
     assert.dom('button').hasAttribute('data-errored', 'true', '@errored');
-    assert
-      .dom('button')
-      .hasAttribute('type', 'submit', '...attributes works and overrides default attributes');
+    assert.dom('button').hasAttribute('type', 'submit', '@type');
   });
 
   test('Loading argument disabled button and shows loading indicator', async function(assert) {

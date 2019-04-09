@@ -1,0 +1,13 @@
+/** @documenter esdoc */
+
+import Component from 'sparkles-component';
+
+/**
+ * A X button that is meant to close things.
+ *
+ * ```handlebars
+ * <Close onclick={{m.close}} />
+ * ```
+ * @public
+ */
+export default class Close extends Component {}

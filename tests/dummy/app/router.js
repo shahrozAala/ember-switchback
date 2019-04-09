@@ -43,6 +43,7 @@ Router.map(function() {
     });
 
     this.route('utility', function() {
+      this.route('close');
       this.route('like');
       this.route('loading');
       this.route('rating');
