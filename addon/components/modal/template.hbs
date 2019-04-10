@@ -13,6 +13,7 @@
 
     {{#animated-if this.renderModal use=this.scaleAndFadeTransition duration=200}}
       <div
+        data-test-modal
         id={{this.windowId}}
         local-class="window"
         role="dialog"

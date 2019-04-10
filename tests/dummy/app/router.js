@@ -35,6 +35,7 @@ Router.map(function() {
 
     this.route('modals', function() {
       this.route('modal');
+      this.route('prompts');
     });
 
     this.route('layout', function() {

@@ -37,7 +37,7 @@ module('Integration | Component | Modal', function(hooks) {
     });
 
     await render(hbs`
-      <Modal @onClose={{action onClose}} data-test-modal>
+      <Modal @onClose={{action onClose}}>
         content
       </Modal>
 
@@ -71,7 +71,7 @@ module('Integration | Component | Modal', function(hooks) {
     });
 
     await render(hbs`
-      <Modal @onClose={{action onClose}} data-test-modal as |m|>
+      <Modal @onClose={{action onClose}} as |m|>
         content
         <button onclick={{m.close}} data-test-button>Close</button>
       </Modal>
@@ -87,7 +87,7 @@ module('Integration | Component | Modal', function(hooks) {
 
   test('closeOnEsc disables closing modal via clicking on overlay', async function(assert) {
     await render(hbs`
-      <Modal @closeOnEsc={{false}} data-test-modal>
+      <Modal @closeOnEsc={{false}}>
         content
       </Modal>
     `);
@@ -97,7 +97,7 @@ module('Integration | Component | Modal', function(hooks) {
 
   test('Verify binding of size (fullscreen=false)', async function(assert) {
     await render(hbs`
-      <Modal @minWidth={{1}} data-test-modal>
+      <Modal @minWidth={{1}}>
         content
       </Modal>
     `);
@@ -107,7 +107,7 @@ module('Integration | Component | Modal', function(hooks) {
 
   test('Verify binding of size (fullscreen=true)', async function(assert) {
     await render(hbs`
-      <Modal @minWidth={{200}} @maxWidth={{200}} data-test-modal>
+      <Modal @minWidth={{200}} @maxWidth={{200}}>
         <div style="width: 2000px">
           test
         </div>
@@ -119,7 +119,7 @@ module('Integration | Component | Modal', function(hooks) {
 
   test('Verify tabbing wraps around', async function(assert) {
     await render(hbs`
-      <Modal data-test-modal>
+      <Modal>
         <button data-test-button>test</button>
         <input data-test-input />
       </Modal>

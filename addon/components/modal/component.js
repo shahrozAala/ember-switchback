@@ -106,7 +106,9 @@ export default class Modal extends Component {
     document.body.style.overflow = 'hidden';
 
     next(this, () => {
-      this.windowElement.focus();
+      if (this.windowElement) {
+        this.windowElement.focus();
+      }
     });
   }
 

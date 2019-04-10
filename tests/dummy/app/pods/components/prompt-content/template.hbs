@@ -1,0 +1,22 @@
+{{!-- BEGIN-SNIPPET prompts-content.hbs --}}
+<div data-margin="bottom-1.5" style="width: 300px">
+  Content
+</div>
+
+<Hr />
+
+<div data-margin="top-1">
+  <Button
+    @variant="primary"
+    onclick={{action @accept "accepted"}}
+    data-test-accept>
+    Accept
+  </Button>
+
+  <Button
+    onclick={{action @cancel "cancelled"}}
+    data-test-cancel>
+    Cancel
+  </Button>
+</div>
+{{!-- END-SNIPPET --}}

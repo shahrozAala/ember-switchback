@@ -1,0 +1,14 @@
+{{#each promptService.registry as |p|}}
+  <Modal
+    @minWidth={{p.options.minWidth}}
+    @maxWidth={{p.options.maxWidth}}
+    @padding={{or p.options.padding "all-1.5"}}
+    @onClose={{action this.onClose p}} as |m|>
+
+    {{component p.component
+      data=p.data
+      accept=(action this.accept p m)
+      cancel=(action this.cancel p m)}}
+
+  </Modal>
+{{/each}}
