@@ -1,8 +1,8 @@
 # Typography
 
-There are five possible font size/weight combinations you can use. The 200 font style is used for body text while 600 and higher should only be used very selectively for high impact headings.
+There are nine possible font size/line height combinations you can use. 200 is used for body text while 800 and higher should only be used very selectively for high impact headings.
 
-These type samples only concerns themselves with font, size, and line-height. Decorations, colours, etc. will get implemented via the `<Heading>` and `<Paragraph>` components.
+These type samples only concerns themselves with font, size, and line-height. Font weight, colours, etc. will get implemented via the `<Heading>`, `<Paragraph>`, and `<Text>` components.
 
 ## Type Scale
 
@@ -21,14 +21,14 @@ To make use of these font presets in your code simply import them in your css mo
 @value font300 from "@outdoorsyco/ember-switchback/styles/typography";
 
 .className {
-  shadow: font300;
+  font: font300;
 }
 ```
 
 
 ## Font Stacks
 
-The font stack for levels 100 to 500 makes use of system fonts:
+The font stack for levels 100 to 700 makes use of system fonts:
 
 `-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;`
 
@@ -43,7 +43,7 @@ cssModules: {
   }
 ```
 
-The font stack for levels 600 to 700 makes use of a custom font called Sentinel:
+The font stack for levels 800 to 900 makes use of a custom font called Sentinel:
 
 `Sentinel, Georgia, Cambria, Times New Roman, Times, serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;`
 

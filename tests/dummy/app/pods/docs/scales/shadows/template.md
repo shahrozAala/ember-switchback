@@ -31,6 +31,6 @@ To make use of these shadows in your code simply import them in your css files. 
 @value raisedShadow200 from "utdoorsyco/ember-switchback/styles/shadow";
 
 .className {
-  shadow: raisedShadow200;
+  box-shadow: raisedShadow200;
 }
 ```

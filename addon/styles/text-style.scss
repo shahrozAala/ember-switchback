@@ -28,3 +28,21 @@
 [data-text-style=heading] {
   font: font300;
 }
+
+/**
+ * frame-title
+ */
+@value font700 from "@outdoorsyco/ember-switchback/styles/typography";
+[data-text-style=frame-title] {
+  font: font700;
+  font-weight: 600;
+}
+
+/**
+ * frame-intro
+ */
+ @value font300 from "@outdoorsyco/ember-switchback/styles/typography";
+ [data-text-style=frame-intro] {
+   font: font300;
+   color: gray700;
+ }
