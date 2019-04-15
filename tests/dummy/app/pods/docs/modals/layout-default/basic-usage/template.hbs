@@ -1,0 +1,26 @@
+{{#docs-demo as |demo|}}
+  <ModalFrameStub>
+    {{#demo.example name="modal-layout-default-basic-usage.hbs"}}
+      <Layout::Modal::Default @modal={{hash labelledbyId="labelId"}} as |l|>
+        <l.Heading>
+          Add an additional driver to your rental
+        </l.Heading>
+        <l.P @margin="bottom-1.5">
+          Additional drivers are allowed to drive the rental with full Outdoorsy protection coverage.
+        </l.P>
+        [form]
+        <l.ActionBar>
+          <Button @variant="primary">
+            Add Driver
+          </Button>
+          <Button>
+            Cancel
+          </Button>
+        </l.ActionBar>
+        <l.Close />
+      </Layout::Modal::Default>
+    {{/demo.example}}
+  </ModalFrameStub>
+
+  {{demo.snippet "modal-layout-default-basic-usage.hbs"}}
+{{/docs-demo}}

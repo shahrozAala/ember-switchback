@@ -1,0 +1,10 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="prompts-method-show.hbs"}}
+    <Button onclick={{action this.showPrompt}}>
+      Show Prompt
+    </Button>
+  {{/demo.example}}
+
+  {{demo.snippet "prompts-method-show.js" label="component.js"}}
+  {{demo.snippet "prompt-content.hbs" label="prompt-content.hbs"}}
+{{/docs-demo}}

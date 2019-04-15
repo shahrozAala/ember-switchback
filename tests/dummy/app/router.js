@@ -36,6 +36,9 @@ Router.map(function() {
     this.route('modals', function() {
       this.route('modal');
       this.route('prompts');
+      this.route('layout-default');
+      this.route('layout-inform');
+      this.route('layout-question');
     });
 
     this.route('layout', function() {

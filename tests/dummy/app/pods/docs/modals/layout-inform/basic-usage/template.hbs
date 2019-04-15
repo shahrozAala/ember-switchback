@@ -1,0 +1,18 @@
+{{#docs-demo as |demo|}}
+  <ModalFrameStub>
+    {{#demo.example name="modal-layout-inform-basic-usage.hbs"}}
+      <Layout::Modal::Inform
+        @modal={{hash labelledbyId="labelId"}}
+        @data={{hash
+          title="Please remind Tom Dale to check his email to finish the driver setup."
+          description="Only once he completes this step will he be insured."
+          close=(hash
+            label="Close"
+            variant="default"
+          )
+        }} />
+    {{/demo.example}}
+  </ModalFrameStub>
+
+  {{demo.snippet "modal-layout-inform-basic-usage.hbs"}}
+{{/docs-demo}}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+    <polygon fill="#c1d7b8" stroke="#c1d7b8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="57.92 48.33 51.31 54.93 44.75 49.47 40.38 52.75 37.12 49.91 36.55 50.79 25.06 68.52 48.03 68.52 71 68.52 59.52 50.79 57.92 48.33"/>
+    <polyline fill="#c1d7b8" stroke="#c1d7b8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="34.17 40.35 34.12 40.41 30.53 44 25.06 40.72 20.69 44 16.55 41.51 14.4 45.87 3.19 68.52 25.06 68.52 36.55 50.79 37.12 49.91 38.08 48.41 36.82 45.87 34.12 40.41"/>
+    <polygon fill="none" stroke="#424242" stroke-linejoin="round" stroke-width="2" points="55.73 46.14 49.13 52.75 42.56 47.28 38.19 50.56 34.93 47.73 45.84 30.88 55.73 46.14"/>
+    <polygon fill="none" stroke="#424242" stroke-linejoin="round" stroke-width="2" points="55.73 46.14 49.13 52.75 42.56 47.28 38.19 50.56 34.93 47.73 34.36 48.6 22.88 66.33 45.84 66.33 68.81 66.33 57.33 48.6 55.73 46.14"/>
+    <polyline fill="none" stroke="#424242" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="31.93 38.22 23.42 21.03 14.37 39.33 18.5 41.81 22.88 38.53 28.34 41.81 31.93 38.22 31.99 38.17"/>
+    <polyline fill="none" stroke="#424242" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="31.99 38.17 31.93 38.22 28.34 41.81 22.88 38.53 18.5 41.81 14.37 39.33 12.21 43.68 1 66.33 22.88 66.33 34.36 48.6 34.93 47.73 35.89 46.23 34.63 43.68 31.93 38.22"/>
+    <polyline fill="none" stroke="#424242" stroke-linejoin="round" stroke-width="2" points="23.42 3.48 23.42 5.75 23.42 17.57 23.42 21.03"/>
+    <polyline fill="none" stroke="#424242" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="37.65 16.94 23.42 16.94 23.42 6.38 37.65 6.38"/>
+    <polyline fill="none" stroke="#424242" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="37.65 16.94 37.51 16.8 32.37 11.66 37.51 6.52 37.65 6.38"/>
+    <rect width="72" height="72" fill="none"/>
+</svg>

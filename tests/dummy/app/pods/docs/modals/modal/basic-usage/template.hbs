@@ -7,17 +7,23 @@
     {{#if showModal}}
       <Modal
         @onClose={{action (mut this.showModal) false}}
+        @maxWidth="40"
         @padding="all-1.5" as |m|>
 
-        <Heading id={{m.labelledbyId}}>
-          Modal title
-        </Heading>
-        <P @margin="bottom-1.5">
-          Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
-        </P>
-        <Button onclick={{m.close}}>
-          Close
-        </Button>
+        <Layout::Modal::Default @modal={{m}} as |l|>
+          <l.Heading>
+            Modal title
+          </l.Heading>
+          <P @margin="bottom-1.5">
+            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+          </P>
+          <l.ActionBar>
+            <Button onclick={{m.close}}>
+              Close
+            </Button>
+          </l.ActionBar>
+          <l.Close />
+        </Layout::Modal::Default>
       </Modal>
     {{/if}}
   {{/demo.example}}

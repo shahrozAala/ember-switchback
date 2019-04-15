@@ -3,7 +3,7 @@
 import Component, { tracked } from 'sparkles-component';
 import { guidFor } from '@ember/object/internals';
 import { action } from '@ember-decorators/object';
-import { next, later } from '@ember/runloop';
+import { next } from '@ember/runloop';
 import fade from 'ember-animated/transitions/fade';
 import scaleAndFade from '@outdoorsyco/ember-switchback/transitions/scale-and-fade';
 import { REM_MULTIPLIER } from '@outdoorsyco/ember-switchback/modifiers/bind-attribute-to-min-width';
@@ -117,7 +117,7 @@ export default class Modal extends Component {
    * to where it was before the modal was shown.
    */
   @action
-  hide(options = { cancelled: false }) {
+  async hide(options = { cancelled: false }) {
     this.renderModal = false;
 
     // Only make page scrollable if no other modals are visible
@@ -130,18 +130,12 @@ export default class Modal extends Component {
     }
 
     /**
-     * This is scheduled to run later so the animation can have some
-     * time to finish before the onClose is called and potentially
-     * the Modal is removed from the dom.
+     * We delay until after the animation had time to finish before the
+     * onClose is called and the Modal is removed from the dom.
      *
      * The 200ms is equivalent to the duration specified in the template.
      */
-    later(
-      this,
-      () => {
-        this.args.onClose(options);
-      },
-      200,
-    );
+    await new Promise(resolve => setTimeout(resolve, 200));
+    this.args.onClose(options);
   }
 }

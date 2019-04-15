@@ -10,17 +10,28 @@ module('Integration | Component | Modal', function(hooks) {
 
   test('Percy and a11y', async function(assert) {
     await render(hbs`
-      <Modal @padding="all-6" @minWidth="1" as |m|>
-        <Heading id={{m.labelledbyId}}>
-          Heading
-        </Heading>
-
-        content
+      <Modal @padding="all-1.5" @maxWidth="30" as |m|>
+        <Layout::Modal::Default @modal={{m}} as |l|>
+          <l.Heading>
+            Add an additional driver to your rental
+          </l.Heading>
+          <l.P>
+            Additional drivers are allowed to drive the rental with full Outdoorsy protection coverage.
+          </l.P>
+          <div>
+            [form goes here]
+          </div>
+          <l.ActionBar>
+            <Button @variant="primary">Add Driver</Button>
+            <Button>Cancel</Button>
+          </l.ActionBar>
+          <l.Close />
+        </Layout::Modal::Default>
       </Modal>
     `);
 
     // Ensures modal is done animating in when we take screenshot
-    await new Promise(resolve => setTimeout(resolve, 200));
+    await new Promise(resolve => setTimeout(resolve, 210));
 
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
@@ -45,6 +56,7 @@ module('Integration | Component | Modal', function(hooks) {
     `);
 
     await triggerKeyEvent('[data-test-modal]', 'keydown', 27 /* ESC */);
+    await new Promise(resolve => setTimeout(resolve, 210));
   });
 
   test('Can close with click on overlay', async function(assert) {
@@ -61,6 +73,7 @@ module('Integration | Component | Modal', function(hooks) {
     `);
 
     await click('[data-test-overlay');
+    await new Promise(resolve => setTimeout(resolve, 210));
   });
 
   test('Can close via yielded action', async function(assert) {
@@ -80,7 +93,7 @@ module('Integration | Component | Modal', function(hooks) {
     await click('[data-test-button]');
 
     // Ensures modal is done animating in when we take screenshot
-    await new Promise(resolve => setTimeout(resolve, 300));
+    await new Promise(resolve => setTimeout(resolve, 210));
 
     assert.dom('[data-test-modal').doesNotExist();
   });

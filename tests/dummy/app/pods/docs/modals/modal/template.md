@@ -8,9 +8,11 @@ When you invoke the `Modal` any content inside of it will appear inside the moda
 
 {{docs/modals/modal/basic-usage}}
 
+Notice that we place the `<Close>` component at the very end. This is to ensure it is the last object in the tab order.
+
 ## Accessibility
 
-You MUST have a heading inside the modal with the yielded `labelledbyId` assigned to its `id` attribute. The heading does not need to be visible, but it must exist. For screen readers the content of the heading will get read out loud as soon as the modal opens so they understand what just happened.
+If you are not using any of the prebuilt modal layouts, then you MUST have a heading inside the modal with the yielded `labelledbyId` assigned to its `id` attribute. The heading does not need to be visible, but it must exist. For screen readers the content of the heading will get read out loud as soon as the modal opens so they understand what just happened.
 
 ## Arguments
 

@@ -14,6 +14,11 @@ Inherits the text styling from the parent element. Useful when yielding `<Text /
 
 ## Arguments
 
+### align
+`{string} 'left | right | center'`
+
+Utility Argument. Controls the alignment of the text.
+
 ### margin
 `{string} '{device?}:{side}-{size}'`
 

@@ -14,6 +14,11 @@ The body text style.
 
 ## Arguments
 
+### align
+`{string} 'left | right | center'`
+
+Utility Argument. Controls the alignment of the text.
+
 ### margin
 `{string} '{device?}:{side}-{size}'`
 

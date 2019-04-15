@@ -16,6 +16,11 @@ Basic heading.
 
 ## Arguments
 
+### align
+`{string} 'left | right | center'`
+
+Utility Argument. Controls the alignment of the text.
+
 ### level
 `{number|string} '1 |`**`2`**`| 3 | 4 | 5 | 6'`
 

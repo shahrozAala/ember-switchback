@@ -30,6 +30,15 @@
 }
 
 /**
+ * modal-heading
+ */
+ @value font300 from "@outdoorsyco/ember-switchback/styles/typography";
+ [data-text-style=modal-heading] {
+   font: font300;
+   font-weight: 500;
+ }
+
+/**
  * frame-title
  */
 @value font700 from "@outdoorsyco/ember-switchback/styles/typography";

@@ -1,0 +1,36 @@
+<Layout::Modal::Default @modal={{@modal}} as |l|>
+  <div
+    local-class="icon"
+    aria-hidden="true"
+    data-align="center">
+    <img
+      src="/@outdoorsyco/ember-switchback/images/mountain.svg"
+      alt=""
+      width="64px"
+      height="64px">
+  </div>
+
+  <l.Heading
+    @align="center"
+    @margin="top-1 bottom-0.5">
+    {{@data.title}}
+  </l.Heading>
+
+  {{#if @data.description}}
+    <P @align="center">
+      {{@data.description}}
+    </P>
+  {{/if}}
+
+  <l.ActionBar
+    @align="center"
+    @margin="top-2">
+    <Button
+      data-test-accept
+      @variant={{or @data.close.variant "default"}}
+      @width="sm:full"
+      onclick={{@accept}}>
+      {{@data.close.label}}
+    </Button>
+  </l.ActionBar>
+</Layout::Modal::Default>

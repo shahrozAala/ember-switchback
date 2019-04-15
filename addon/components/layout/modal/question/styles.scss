@@ -1,0 +1,24 @@
+.layout {
+  position: relative;
+  padding: 0 0 0 5.5rem;
+}
+
+.icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4rem;
+  height: 4rem;
+  text-align: center;
+}
+
+@value sm from "@outdoorsyco/ember-switchback/styles/breakpoints";
+@media (max-width: sm) {
+  .layout {
+    padding: 6rem 0 0 0;
+  }
+
+  .icon {
+    width: 100%;
+  }
+}

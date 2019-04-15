@@ -1,22 +1,35 @@
-{{!-- BEGIN-SNIPPET prompts-content.hbs --}}
-<div data-margin="bottom-1.5" style="width: 300px">
-  Content
-</div>
+{{!-- BEGIN-SNIPPET prompt-content.hbs --}}
+<Layout::Modal::Default @modal={{modal}} as |l|>
+  <l.Heading>
+    Add an additional driver to your rental
+  </l.Heading>
 
-<Hr />
+  <l.P>
+    Additional drivers are allowed to drive the rental with full Outdoorsy protection coverage.
+  </l.P>
 
-<div data-margin="top-1">
-  <Button
-    @variant="primary"
-    onclick={{action @accept "accepted"}}
-    data-test-accept>
-    Accept
-  </Button>
+  <div>
+    [form goes here]
+  </div>
 
-  <Button
-    onclick={{action @cancel "cancelled"}}
-    data-test-cancel>
-    Cancel
-  </Button>
-</div>
+  <l.ActionBar>
+    <Button
+      @variant="primary"
+      @width="sm:full"
+      onclick={{action @accept "accepted"}}
+      data-test-accept>
+      Add Driver
+    </Button>
+
+    <Button
+      onclick={{action @cancel "cancelled"}}
+      @width="sm:full"
+      @margin="sm:top-0.5"
+      data-test-cancel>
+      Cancel
+    </Button>
+  </l.ActionBar>
+
+  <l.Close />
+</Layout::Modal::Default>
 {{!-- END-SNIPPET --}}
