@@ -15,8 +15,16 @@ Text styles build on the typography scale to add in colour, font-weight, and oth
 
 ## Headings
 
-<Heading @class="type-sample" @textStyle="heading">
-  heading: Default heading style.
+<Heading @class="type-sample" @textStyle="heading200">
+  heading200
+</Heading>
+
+<Heading @class="type-sample" @textStyle="heading300">
+  heading300: Default heading style
+</Heading>
+
+<Heading @class="type-sample" @textStyle="heading400">
+  heading400
 </Heading>
 
 

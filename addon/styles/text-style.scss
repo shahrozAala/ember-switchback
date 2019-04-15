@@ -22,21 +22,30 @@
 }
 
 /**
- * heading
+ * headings
  */
 @value font300 from "@outdoorsyco/ember-switchback/styles/typography";
 [data-text-style=heading] {
   font: font300;
 }
 
-/**
- * modal-heading
- */
- @value font300 from "@outdoorsyco/ember-switchback/styles/typography";
- [data-text-style=modal-heading] {
-   font: font300;
-   font-weight: 500;
- }
+@value font200 from "@outdoorsyco/ember-switchback/styles/typography";
+[data-text-style=heading200] {
+  font: font200;
+  font-weight: 600;
+}
+
+@value font400 from "@outdoorsyco/ember-switchback/styles/typography";
+[data-text-style=heading300] {
+  font: font400;
+  font-weight: 600;
+}
+
+@value font600 from "@outdoorsyco/ember-switchback/styles/typography";
+[data-text-style=heading400] {
+  font: font600;
+  font-weight: 600;
+}
 
 /**
  * frame-title
