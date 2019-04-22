@@ -8,6 +8,7 @@ import fade from 'ember-animated/transitions/fade';
 import scaleAndFade from '@outdoorsyco/ember-switchback/transitions/scale-and-fade';
 import { REM_MULTIPLIER } from '@outdoorsyco/ember-switchback/modifiers/bind-attribute-to-min-width';
 import { assert } from '@ember/debug';
+import { getOwner } from '@ember/application';
 
 const ESC = 27;
 
@@ -50,6 +51,11 @@ export default class Modal extends Component {
 
   get windowElement() {
     return document.getElementById(this.windowId);
+  }
+
+  get animationDuration() {
+    const { environment } = getOwner(this).resolveRegistration('config:environment');
+    return environment === 'test' ? 0 : 200;
   }
 
   /**
@@ -132,10 +138,8 @@ export default class Modal extends Component {
     /**
      * We delay until after the animation had time to finish before the
      * onClose is called and the Modal is removed from the dom.
-     *
-     * The 200ms is equivalent to the duration specified in the template.
      */
-    await new Promise(resolve => setTimeout(resolve, 200));
+    await new Promise(resolve => setTimeout(resolve, this.animationDuration));
     this.args.onClose(options);
   }
 }

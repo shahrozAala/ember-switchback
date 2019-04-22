@@ -53,9 +53,6 @@ module('Integration | Component | rating', function(hooks) {
       </Frame>
     `);
 
-    // Ensures modal is done animating in when we take screenshot
-    await new Promise(resolve => setTimeout(resolve, 200));
-
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 

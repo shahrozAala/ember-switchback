@@ -1,5 +1,5 @@
 import { module, test } from 'qunit';
-import { render, click } from '@ember/test-helpers';
+import { render, click, settled } from '@ember/test-helpers';
 import { setupRenderingTest } from 'ember-qunit';
 import hbs from 'htmlbars-inline-precompile';
 import { percySnapshot } from 'ember-percy';
@@ -21,13 +21,13 @@ module('Unit | Service | prompt', function(hooks) {
      * Ensures modal are in the dom. We can't await the prompt.show because
      * it won't resolve until the user accepts or cancels it.
      */
-    await new Promise(resolve => setTimeout(resolve, 10));
+    await settled();
 
     assert.ok(prompt.registry.length === 1);
     assert.dom('[data-test-modal]').exists({ count: 1 });
 
     prompt.show('prompt-content');
-    await new Promise(resolve => setTimeout(resolve, 10));
+    await settled();
 
     assert.ok(prompt.registry.length === 2);
     assert.dom('[data-test-modal]').exists({ count: 2 });
@@ -49,12 +49,11 @@ module('Unit | Service | prompt', function(hooks) {
         value = response;
       })
       .catch(() => {
-        assert.ok(false, 'Prompt is not suppose to return cancelled');
+        assert.ok(false, 'Prompt is not supposed to return cancelled');
       });
 
-    await new Promise(resolve => setTimeout(resolve, 10));
+    await settled();
     await click('[data-test-accept]');
-    await new Promise(resolve => setTimeout(resolve, 210));
 
     assert.ok(value === 'accepted');
   });
@@ -71,15 +70,14 @@ module('Unit | Service | prompt', function(hooks) {
     prompt
       .show('prompt-content', undefined, {})
       .then(() => {
-        assert.ok(false, 'Prompt is not suppose to return accepted');
+        assert.ok(false, 'Prompt is not supposed to return accepted');
       })
       .catch(error => {
         assert.ok(error === 'cancelled', 'Prompt was cancelled');
       });
 
-    await new Promise(resolve => setTimeout(resolve, 10));
+    await settled();
     await click('[data-test-cancel]');
-    await new Promise(resolve => setTimeout(resolve, 210));
   });
 
   test('Question prompt a11y and percy', async function(assert) {
@@ -110,23 +108,20 @@ module('Unit | Service | prompt', function(hooks) {
         },
       )
       .then(() => {
-        assert.ok(true, 'Prompt is not suppose to return accepted');
+        assert.ok(true, 'Prompt is not supposed to return accepted');
       })
       .catch(error => {
         assert.ok(error === 'cancelled', 'Prompt was cancelled');
       });
 
-    await new Promise(resolve => setTimeout(resolve, 210));
-
+    await settled();
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
     await a11yAudit();
     assert.ok(true, 'No a11y errors found.');
 
-    await new Promise(resolve => setTimeout(resolve, 10));
     await click('[data-test-cancel]');
-    await new Promise(resolve => setTimeout(resolve, 210));
   });
 
   test('Inform prompt a11y and percy', async function(assert) {
@@ -156,16 +151,13 @@ module('Unit | Service | prompt', function(hooks) {
         assert.ok(true, 'Prompt has been closed');
       });
 
-    await new Promise(resolve => setTimeout(resolve, 210));
-
+    await settled();
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
     await a11yAudit();
     assert.ok(true, 'No a11y errors found.');
 
-    await new Promise(resolve => setTimeout(resolve, 10));
     await click('[data-test-accept]');
-    await new Promise(resolve => setTimeout(resolve, 210));
   });
 });

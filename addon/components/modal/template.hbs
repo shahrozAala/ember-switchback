@@ -1,6 +1,6 @@
 {{#ember-wormhole to="switchback-modals"}}
   <div local-class="Modal">
-    {{#animated-if this.renderModal use=this.fadeTransition duration=200}}
+    {{#animated-if this.renderModal use=this.fadeTransition duration=animationDuration}}
       {{! template-lint-disable no-invalid-interactive }}
       {{! This has to be a div for accessibility reasons}}
       <div
@@ -11,7 +11,7 @@
       {{! template-lint-enable no-invalid-interactive }}
     {{/animated-if}}
 
-    {{#animated-if this.renderModal use=this.scaleAndFadeTransition duration=200}}
+    {{#animated-if this.renderModal use=this.scaleAndFadeTransition duration=animationDuration}}
       <div
         data-test-modal
         id={{this.windowId}}

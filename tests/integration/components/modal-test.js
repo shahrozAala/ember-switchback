@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { render, click, triggerKeyEvent } from '@ember/test-helpers';
+import { render, click, triggerKeyEvent, settled, waitUntil } from '@ember/test-helpers';
 import { percySnapshot } from 'ember-percy';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
@@ -29,9 +29,8 @@ module('Integration | Component | Modal', function(hooks) {
         </Layout::Modal::Default>
       </Modal>
     `);
-
-    // Ensures modal is done animating in when we take screenshot
-    await new Promise(resolve => setTimeout(resolve, 210));
+    // wait for any resize listeners to be done
+    await settled();
 
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
@@ -54,9 +53,10 @@ module('Integration | Component | Modal', function(hooks) {
 
       <button></button>
     `);
+    // wait for any resize listeners to be done
+    await settled();
 
     await triggerKeyEvent('[data-test-modal]', 'keydown', 27 /* ESC */);
-    await new Promise(resolve => setTimeout(resolve, 210));
   });
 
   test('Can close with click on overlay', async function(assert) {
@@ -71,9 +71,10 @@ module('Integration | Component | Modal', function(hooks) {
         content
       </Modal>
     `);
+    // wait for any resize listeners to be done
+    await settled();
 
     await click('[data-test-overlay');
-    await new Promise(resolve => setTimeout(resolve, 210));
   });
 
   test('Can close via yielded action', async function(assert) {
@@ -89,13 +90,13 @@ module('Integration | Component | Modal', function(hooks) {
         <button onclick={{m.close}} data-test-button>Close</button>
       </Modal>
     `);
+    // wait for any resize listeners to be done
+    await settled();
 
     await click('[data-test-button]');
+    await waitUntil(() => !document.querySelectorAll('[data-test-modal]').length);
 
-    // Ensures modal is done animating in when we take screenshot
-    await new Promise(resolve => setTimeout(resolve, 210));
-
-    assert.dom('[data-test-modal').doesNotExist();
+    assert.dom('[data-test-modal]').doesNotExist();
   });
 
   test('closeOnEsc disables closing modal via clicking on overlay', async function(assert) {
@@ -104,6 +105,8 @@ module('Integration | Component | Modal', function(hooks) {
         content
       </Modal>
     `);
+    // wait for any resize listeners to be done
+    await settled();
 
     assert.dom('[data-test-overlay]').hasAttribute('data-enabled', 'false');
   });
@@ -114,6 +117,8 @@ module('Integration | Component | Modal', function(hooks) {
         content
       </Modal>
     `);
+    // wait for any resize listeners to be done
+    await settled();
 
     assert.dom('[data-test-modal]').hasAttribute('data-fullscreen', 'false');
   });
@@ -126,6 +131,8 @@ module('Integration | Component | Modal', function(hooks) {
         </div>
       </Modal>
     `);
+    // wait for any resize listeners to be done
+    await settled();
 
     assert.dom('[data-test-modal]').hasAttribute('data-fullscreen', 'true');
   });
@@ -139,6 +146,8 @@ module('Integration | Component | Modal', function(hooks) {
 
       <input />
     `);
+    // wait for any resize listeners to be done
+    await settled();
 
     document.querySelector('[data-test-input]').focus();
 
