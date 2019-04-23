@@ -10,7 +10,10 @@
   outline: none !important;
   transition: color 0.3s;
   cursor: pointer;
+
+  /* outdoorsy-search overrides */
   border: none;
+  background: none;
 
   &:hover,
   &:focus {
