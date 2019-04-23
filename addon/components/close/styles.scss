@@ -1,4 +1,4 @@
-@value gray300, green500 from "@outdoorsyco/ember-switchback/styles/color";
+@value gray900, green500 from "@outdoorsyco/ember-switchback/styles/color";
 
 .Close {
   width: 2rem;
@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: gray300;
+  color: color-mod(gray900 a(30%));
   outline: none !important;
   transition: color 0.3s;
   cursor: pointer;
