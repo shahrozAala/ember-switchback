@@ -1,6 +1,6 @@
 {
   "name": "@outdoorsyco/ember-switchback",
-  "version": "1.9.4",
+  "version": "1.9.5",
   "description": "The Outdoorsy design system and component library.",
   "keywords": [
     "ember-addon"
