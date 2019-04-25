@@ -12,6 +12,10 @@ Text styles build on the typography scale to add in colour, font-weight, and oth
   subtle: This is generally paired with the default text style to style text that is slightly less important and needs to be presented in a more subtle way.
 </P>
 
+<P @class="type-sample" @textStyle="link">
+  link: Make text look like a link.
+</P>
+
 
 ## Headings
 

@@ -28,6 +28,7 @@
 [data-text-style=link] {
   color: brand600;
   transition: color 0.3s;
+  cursor: pointer;
 
   &:hover {
     color: brand700;
