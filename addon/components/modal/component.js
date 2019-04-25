@@ -3,11 +3,12 @@
 import Component, { tracked } from 'sparkles-component';
 import { guidFor } from '@ember/object/internals';
 import { action } from '@ember-decorators/object';
+import { task } from 'ember-concurrency-decorators';
 import { next } from '@ember/runloop';
 import fade from 'ember-animated/transitions/fade';
 import scaleAndFade from '@outdoorsyco/ember-switchback/transitions/scale-and-fade';
 import { REM_MULTIPLIER } from '@outdoorsyco/ember-switchback/modifiers/bind-attribute-to-min-width';
-import { assert } from '@ember/debug';
+import { assert, warn } from '@ember/debug';
 import { getOwner } from '@ember/application';
 
 const ESC = 27;
@@ -90,7 +91,7 @@ export default class Modal extends Component {
   @action
   onEsc() {
     if (this.closeOnEsc) {
-      this.hide({ cancelled: true });
+      this.hide.perform({ cancelled: true });
     }
   }
 
@@ -122,14 +123,9 @@ export default class Modal extends Component {
    * Hides the modal and ensures that focus is restored
    * to where it was before the modal was shown.
    */
-  @action
-  async hide(options = { cancelled: false }) {
+  @task
+  hide = function*(options = { cancelled: false }) {
     this.renderModal = false;
-
-    // Only make page scrollable if no other modals are visible
-    if (document.getElementById('switchback-modals').children.length === 1) {
-      document.body.style.overflow = '';
-    }
 
     if (this.previousFocusElement) {
       this.previousFocusElement.focus();
@@ -139,7 +135,22 @@ export default class Modal extends Component {
      * We delay until after the animation had time to finish before the
      * onClose is called and the Modal is removed from the dom.
      */
-    await new Promise(resolve => setTimeout(resolve, this.animationDuration));
+    yield new Promise(resolve => setTimeout(resolve, this.animationDuration));
     this.args.onClose(options);
+  };
+
+  destroy() {
+    warn(
+      'You must close <Modal> using the yielded `close` method. You most likely used an {{if}} statement to remove the modal.',
+      this.hide.performCount > 0,
+      {
+        id: 1,
+      },
+    );
+
+    // Only make page scrollable if no other modals are visible
+    if (document.getElementById('switchback-modals').children.length === 1) {
+      document.body.style.overflow = '';
+    }
   }
 }

@@ -28,7 +28,7 @@
         ...attributes>
 
         {{yield (hash
-          close=(action this.hide)
+          close=(perform this.hide)
           labelledbyId=this.labelledbyId
         )}}
 
