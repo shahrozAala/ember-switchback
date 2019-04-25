@@ -22,6 +22,19 @@
 }
 
 /**
+* link
+*/
+@value brand600, brand700 from "theme";
+[data-text-style=link] {
+  color: brand600;
+  transition: color 0.3s;
+
+  &:hover {
+    color: brand700;
+  }
+}
+
+/**
  * headings
  */
 @value font300 from "@outdoorsyco/ember-switchback/styles/typography";
