@@ -164,7 +164,7 @@ button.Button {
   * Variant: default
   */
 @value brand600 from "theme";
-@value gray200, gray300 from "@outdoorsyco/ember-switchback/styles/color";
+@value gray200, gray300, gray500 from "@outdoorsyco/ember-switchback/styles/color";
 @value contentBackground from "theme";
 @value insetShadow100, raisedShadow100, raisedShadow200 from "@outdoorsyco/ember-switchback/styles/shadow";
 
@@ -175,6 +175,10 @@ button.Button {
 
   .content {
     background: contentBackground;
+  }
+
+  svg {
+    fill: gray500;
   }
 
   /* Hover */
