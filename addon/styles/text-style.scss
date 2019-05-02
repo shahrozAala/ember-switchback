@@ -49,14 +49,20 @@
   font-weight: 600;
 }
 
-@value font400 from "@outdoorsyco/ember-switchback/styles/typography";
+@value font300 from "@outdoorsyco/ember-switchback/styles/typography";
 [data-text-style=heading300] {
+  font: font300;
+  font-weight: 600;
+}
+
+@value font400 from "@outdoorsyco/ember-switchback/styles/typography";
+[data-text-style=heading400] {
   font: font400;
   font-weight: 600;
 }
 
 @value font600 from "@outdoorsyco/ember-switchback/styles/typography";
-[data-text-style=heading400] {
+[data-text-style=heading500] {
   font: font600;
   font-weight: 600;
 }

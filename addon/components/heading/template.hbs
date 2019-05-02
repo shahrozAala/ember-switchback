@@ -1,9 +1,10 @@
 {{#let (element this.computedElement) as |Tag|}}
   <Tag
     id={{@id}}
-    data-text-style={{or @textStyle "heading300"}}
+    data-text-style={{or @textStyle "heading400"}}
     data-margin={{@margin}}
     data-align={{@align}}
+    data-max-width={{@maxWidth}}
     ...attributes>
     {{yield}}
   </Tag>
