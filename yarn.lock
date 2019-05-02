@@ -5152,23 +5152,16 @@ ember-angle-bracket-invocation-polyfill@^1.3.0:
     ember-cli-version-checker "^2.1.2"
     ember-compatibility-helpers "^1.0.2"
 
-"ember-angle-bracket-invocation-polyfill@git+https://github.com/rwjblue/ember-angle-bracket-invocation-polyfill#f7771dc1d84764a642c769d794293d3e55dd3a6d":
-  version "1.2.4"
-  resolved "git+https://github.com/rwjblue/ember-angle-bracket-invocation-polyfill#f7771dc1d84764a642c769d794293d3e55dd3a6d"
+ember-animated@^0.5.4:
+  version "0.5.4"
+  resolved "https://registry.yarnpkg.com/ember-animated/-/ember-animated-0.5.4.tgz#0265c95a9dd70d19ccd6026238412367e99ec8f2"
+  integrity sha512-AL4eXGMY+lM/DkpAMBj8DhKvFjNJ7EXADDkDFz1A34uAHpnXpFLEoyfIxYWR2dI07Zd2XEn7aePtidu69+okhw==
   dependencies:
-    ember-cli-babel "^6.17.0"
-    ember-cli-version-checker "^2.1.2"
-    ember-compatibility-helpers "^1.0.2"
-
-ember-animated@^0.5.0:
-  version "0.5.0"
-  resolved "https://registry.yarnpkg.com/ember-animated/-/ember-animated-0.5.0.tgz#1bd37dc67cf2ba7d38bb1a3bcd8ab232b85c96a9"
-  integrity sha512-qrOhbF4o9xCprXXnlWyxQvoPbnRiawfTft2wKkty/auIdX16GZrPPsZOXkhcCDOHMxaLjeyRTcMN973zW6ahww==
-  dependencies:
-    ember-angle-bracket-invocation-polyfill "git+https://github.com/rwjblue/ember-angle-bracket-invocation-polyfill#f7771dc1d84764a642c769d794293d3e55dd3a6d"
+    ember-angle-bracket-invocation-polyfill "^1.3.0"
     ember-cli-babel "^7.1.2"
     ember-cli-htmlbars "^3.0.0"
     ember-cli-version-checker "^2.1.2"
+    ember-compatibility-helpers "^1.2.0"
     ember-maybe-import-regenerator "^0.1.5"
     ember-named-arguments-polyfill "^1.0.0"
 
