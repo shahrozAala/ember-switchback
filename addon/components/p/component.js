@@ -1,6 +1,5 @@
-/** @documenter esdoc */
-
-import Component from 'sparkles-component';
+import Text from '../text/component';
+import { tracked } from 'sparkles-component';
 
 /**
  * A typographic paragraph
@@ -13,4 +12,7 @@ import Component from 'sparkles-component';
  *
  * @public
  */
-export default class P extends Component {}
+export default class P extends Text {
+  @tracked tagName = 'p';
+  @tracked textStyle = 'default';
+}

@@ -33,6 +33,13 @@ Router.map(function() {
       this.route('button');
     });
 
+    this.route('forms', function() {
+      this.route('form');
+      this.route('fieldset');
+      this.route('input');
+      this.route('textarea');
+    });
+
     this.route('modals', function() {
       this.route('modal');
       this.route('prompts');

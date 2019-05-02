@@ -9,7 +9,7 @@ import { assert } from '@ember/debug';
  *
  * @public
  */
-export default class LayoutModalQuestion extends Component {
+export default class LayoutModalInform extends Component {
   didInsertElement() {
     assert('You must pass in the modal object to <Layout::Modal::Default>', this.args.modal);
   }

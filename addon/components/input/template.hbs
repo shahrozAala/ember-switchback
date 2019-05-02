@@ -1,0 +1,56 @@
+<div
+  class={{@class}}
+  local-class="Input"
+  data-input="true"
+  data-margin={{@margin}}
+  data-size={{or @size "medium"}}
+  data-max-width={{@maxWidth}}
+  data-textarea={{to-string this.textarea}}
+  data-focused={{to-string this.inputHasFocus}}
+  data-errored={{to-string this.isErrored}}
+  data-disabled={{@disabled}}>
+  {{#if this.textarea}}
+    <textarea
+      id={{or @id @inputId}}
+      aria-errormessage={{if this.errorId this.errorId}}
+      aria-invalid={{to-string this.isErrored}}
+      aria-required={{if @requirements.required "true" "false"}}
+      aria-label={{@label}}
+      rows="5"
+      oninput={{action (mut @value) value="target.value"}}
+      ...attributes
+      onfocus={{action this.focusIn}}
+      onblur={{action this.focusOut}} />
+  {{else}}
+    <input
+      id={{or @id @inputId}}
+      list={{if hasBlock this.datalistId}}
+      aria-errormessage={{if this.errorId this.errorId}}
+      aria-invalid={{to-string this.isErrored}}
+      aria-required={{if @requirements.required "true" "false"}}
+      aria-label={{@label}}
+      oninput={{action (mut @value) value="target.value"}}
+      ...attributes
+      value={{@value}}
+      onfocus={{action this.focusIn}}
+      onblur={{action this.focusOut}} >
+  {{/if}}
+
+  {{#if (and @unit (not this.textarea))}}
+    <div local-class="unit">
+      {{@unit}}
+    </div>
+  {{/if}}
+
+  <InputError
+    @showWhen={{this.showValidationErrors}}
+    id={{this.errorId}}>
+    {{this.validationErrors.firstObject.message}}
+  </InputError>
+
+  {{#if this.hasBlock}}
+    <datalist id={{this.datalistId}}>
+      {{yield}}
+    </datalist>
+  {{/if}}
+</div>

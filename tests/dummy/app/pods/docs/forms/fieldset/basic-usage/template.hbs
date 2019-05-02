@@ -1,0 +1,48 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="fieldset-basic-usage.hbs"}}
+    <Form @onSubmit={{perform this.onSubmit}} as |f|>
+      <Label for="cardnumber">Credit card</Label>
+      <Fieldset @margin="bottom-1" as |g|>
+        <g.Row>
+          <Input
+            @id="cardnumber"
+            @value={{this.number}}
+            @form={{f}}
+            @group={{g}}
+            @requirements={{hash required=true}}
+            @errorMessages={{hash required="Please enter a card number"}}
+            @label="Card number"
+            placeholder="1234 1234 1234 1234" />
+        </g.Row>
+        <g.Row>
+          <Input
+            @value={{this.expiry}}
+            @form={{f}}
+            @group={{g}}
+            @requirements={{hash required=true}}
+            @errorMessages={{hash required="Please enter an expiry date"}}
+            @label="Expiry"
+            placeholder="MM / YY" />
+          <Input
+            @value={{this.vcc}}
+            @form={{f}}
+            @group={{g}}
+            @requirements={{hash required=true}}
+            @errorMessages={{hash required="Please enter the card cvv"}}
+            @label="CVV"
+            placeholder="CVV" />
+        </g.Row>
+      </Fieldset>
+
+      <Button
+        @variant="primary"
+        @loading={{f.isLoading}}
+        type="submit">
+        Save Changes
+      </Button>
+    </Form>
+  {{/demo.example}}
+
+  {{demo.snippet "fieldset-basic-usage.hbs"}}
+  {{demo.snippet "fieldset-basic-usage.js" label="component.js"}}
+{{/docs-demo}}

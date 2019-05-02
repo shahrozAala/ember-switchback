@@ -8,10 +8,20 @@ $map: (
   1: 1,
   1.5: 1\.5,
   2: 2,
+  2.5: 2\.5,
   3: 3,
   4: 4,
   5: 5,
-  6: 6
+  6: 6,
+  7: 7,
+  8: 8,
+  9: 9,
+  10: 10,
+  11: 11,
+  12: 12,
+  13: 13,
+  14: 14,
+  15: 15
 );
 /* stylelint-enable */
 
@@ -25,16 +35,16 @@ $map: (
   [data-margin~=left-#{$attr}]    { margin-left: #{$size}rem !important;    }
 
   [data-margin~=-all-#{$attr}]     { margin: -#{$size}rem !important;       }
-  [data-margin~=-x-#{$attr}]       { margin: 0 -#{$size}rem !important;     }
-  [data-margin~=-y-#{$attr}]       { margin: -#{$size}rem 0 !important;     }
+  [data-margin~=-x-#{$attr}]       { margin-left: #{$size}rem !important; margin-right: #{$size}rem !important;  }
+  [data-margin~=-y-#{$attr}]       { margin-top: #{$size}rem !important;  margin-bottom: #{$size}rem !important; }
   [data-margin~=-top-#{$attr}]     { margin-top: -#{$size}rem !important;   }
   [data-margin~=-right-#{$attr}]   { margin-right: -#{$size}rem !important; }
   [data-margin~=-bottom-#{$attr}]  { margin-bottom: -#{$size}rem !important;}
   [data-margin~=-left-#{$attr}]    { margin-left: -#{$size}rem !important;  }
 
   [data-padding~=all-#{$attr}]    { padding: #{$size}rem !important;        }
-  [data-padding~=x-#{$attr}]      { padding: 0 #{$size}rem !important;      }
-  [data-padding~=y-#{$attr}]      { padding: #{$size}rem 0 !important;      }
+  [data-padding~=x-#{$attr}]      { padding-left: #{$size}rem !important; padding-right: #{$size}rem !important;  }
+  [data-padding~=y-#{$attr}]      { padding-top: #{$size}rem !important;  padding-bottom: #{$size}rem !important; }
   [data-padding~=top-#{$attr}]    { padding-top: #{$size}rem !important;    }
   [data-padding~=right-#{$attr}]  { padding-right: #{$size}rem !important;  }
   [data-padding~=bottom-#{$attr}] { padding-bottom: #{$size}rem !important; }

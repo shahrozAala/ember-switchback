@@ -1,0 +1,38 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="form-basic-usage.hbs"}}
+    <Form @onSubmit={{perform this.onSubmit}} as |f|>
+      <Field>
+        <Label for="name">Name</Label>
+        <Input
+          @id="name"
+          @value={{this.name}}
+          @form={{f}}
+          @requirements={{hash required=true}}
+          @margin="bottom-1" />
+      </Field>
+
+      <Field>
+        <Label for="email">Email</Label>
+        <Instructions>We will never spam you, we promise.</Instructions>
+        <Input
+          @id="email"
+          @value={{this.email}}
+          @form={{f}}
+          @requirements={{hash
+            required=true
+            email=true}}
+          @margin="bottom-1" />
+      </Field>
+
+      <Button
+        @variant="primary"
+        @loading={{f.isLoading}}
+        type="submit">
+        Save Changes
+      </Button>
+    </Form>
+  {{/demo.example}}
+
+  {{demo.snippet "form-basic-usage.hbs"}}
+  {{demo.snippet "form-basic-usage.js" label="component.js"}}
+{{/docs-demo}}

@@ -1,0 +1,63 @@
+/* stylelint-disable font-family-no-missing-generic-family-keyword */
+
+@value raisedShadow300 from "@outdoorsyco/ember-switchback/styles/shadow";
+@value font100 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray200 from "@outdoorsyco/ember-switchback/styles/color";
+
+.InputError {
+  position: absolute;
+  z-index: 3;
+  right: 0px;
+  top: 0px;
+  background: hsl(0, 100%, 100%);
+  transform: translateY(calc(-100% - 0.5rem));
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.4rem;
+  box-shadow: raisedShadow300;
+  font: font100;
+  border: solid 1px gray200;
+  max-width: 100%;
+  display: flex;
+  animation: show 0.4s 1;
+
+  &:before,
+  &:after {
+    content: "";
+    position: absolute;
+    display: block;
+    bottom: -8px;
+    width: 0;
+    right: 1rem;
+    border-top: solid 8px hsl(0, 100%, 100%);
+    border-right: solid 8px transparent;
+    border-left: solid 8px transparent;
+  }
+
+  &:before {
+    bottom: -9px;
+    border-top: solid 8px gray200;
+  }
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  margin: 0.2rem 0.4rem 0 0;
+}
+
+.text {
+  height: 100%;
+  overflow: hidden;
+  flex: 1;
+}
+
+@keyframes show {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(calc(-100%));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(calc(-100% - 0.5rem));
+  }
+}

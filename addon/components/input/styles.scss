@@ -1,0 +1,89 @@
+/* stylelint-disable font-family-no-missing-generic-family-keyword */
+
+@value gray200, gray600, gray800, gray900, red400 from "@outdoorsyco/ember-switchback/styles/color";
+@value raisedShadow100, focusedShadow100, erroredShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
+@value font300 from "@outdoorsyco/ember-switchback/styles/typography";
+@value brand200, brand400 from "theme";
+
+.Input {
+  position: relative;
+  display: flex;
+  flex: 1;
+  border: solid 1px gray200;
+  border-radius: 0.4rem;
+  box-shadow: raisedShadow100;
+  color: gray900;
+  background: hsl(0, 100%, 100%);
+  padding: 0.25rem 0.65rem;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+
+  input,
+  textarea {
+    width: 100%;
+    border: none;
+    padding: 0;
+    outline: none;
+    background: none;
+    display: block;
+
+    &::placeholder {
+      color: gray600;
+      opacity: 1;
+    }
+
+    &:-webkit-autofill {
+      box-shadow: 0 0 0 3rem rgba(255, 255, 255, 1) inset !important;
+    }
+  }
+
+  &[textarea=true] {
+    padding: 0.25rem 0;
+  }
+
+  /* Sizes */
+  &[data-size=medium] input {
+    height: calc(2.5rem - 2px); // Removes height of border
+  }
+
+  &[data-size=large] input {
+    height: calc(3rem - 2px); // Removes height of border
+    font: font300;
+  }
+
+  &[data-size=medium] textarea {
+    padding: 0.6rem 0.65rem;
+    min-height: 5rem;
+  }
+
+  &[data-size=large] textarea {
+    padding: 0.4rem 0.65rem;
+    min-height: 8rem;
+    font: font300;
+  }
+
+  /* Errored */
+  &[data-errored=true] {
+    border-color: red400;
+    box-shadow: erroredShadow100;
+    z-index: 1;
+  }
+
+   /* Focused */
+   &[data-focused=true] {
+    border-color: brand400;
+    box-shadow: focusedShadow100;
+    z-index: 2 !important;
+  }
+}
+
+.unit {
+  white-space: nowrap;
+  text-transform: capitalize;
+  align-self: center;
+  border-left: solid 1px gray200;
+  padding-left: 0.5rem;
+  margin-left: 0.5rem;
+  color: gray800;
+}

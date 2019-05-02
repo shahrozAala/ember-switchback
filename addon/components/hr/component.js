@@ -11,4 +11,4 @@ import Component from 'sparkles-component';
  *
  * @public
  */
-export default class P extends Component {}
+export default class Hr extends Component {}

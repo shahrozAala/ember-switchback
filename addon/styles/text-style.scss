@@ -36,6 +36,29 @@
 }
 
 /**
+* Label
+*/
+@value font200 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray900 from "@outdoorsyco/ember-switchback/styles/color";
+[data-text-style=label] {
+  font: font200;
+  color: gray900;
+  font-weight: 500;
+  cursor: pointer;
+  display: block;
+}
+
+/**
+* Instructions
+*/
+@value font200 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray700 from "@outdoorsyco/ember-switchback/styles/color";
+[data-text-style=instructions] {
+  font: font200;
+  color: gray700;
+}
+
+/**
  * headings
  */
 @value font300 from "@outdoorsyco/ember-switchback/styles/typography";

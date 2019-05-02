@@ -1,6 +1,4 @@
-/** @documenter esdoc */
-
-import Component from 'sparkles-component';
+import Component, { tracked } from 'sparkles-component';
 
 /**
  * Displays a piece of inline text.
@@ -10,4 +8,6 @@ import Component from 'sparkles-component';
  * ```
  * @public
  */
-export default class Text extends Component {}
+export default class Text extends Component {
+  @tracked textStyle = 'default';
+}

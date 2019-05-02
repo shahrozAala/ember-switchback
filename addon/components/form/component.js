@@ -1,0 +1,72 @@
+import Component, { tracked } from 'sparkles-component';
+import { A } from '@ember/array';
+import { get } from '@ember/object';
+import { next } from '@ember/runloop';
+import { task } from 'ember-concurrency-decorators';
+import fade from 'ember-animated/transitions/fade';
+
+/**
+ * A form that handles validation.
+ *
+ * ```handlebars
+ * TODO
+ * ```
+ * @public
+ */
+export default class Form extends Component {
+  fadeTransition = fade;
+
+  /**
+   * Hold the error returned from the onSubmit action
+   */
+  @tracked onSubmitError;
+
+  /**
+   * A registry of all child input components.
+   */
+  @tracked inputRegistry = [];
+
+  /**
+   * Adds a child input component to the registry.
+   *
+   * @param {component} child - A child input component to register
+   */
+  registerInput(child) {
+    next(() => {
+      this.inputRegistry = [...this.inputRegistry, child];
+    });
+  }
+
+  /**
+     Removes a child input component from the registry
+    @param {component} child A child input component to unregister
+  */
+  unregisterInput(child) {
+    this.inputRegistry = A([...this.inputRegistry]).removeObject(child);
+  }
+
+  /**
+   * Action that is called when the form is submitted. If none of the child components have any errors then it calls the onSubmit action.
+   *
+   * @param {event} event The event that triggered the form submission
+   */
+  @task()
+  onSubmit = function*(event) {
+    event.preventDefault();
+    let invalidInput = A(this.inputRegistry).findBy('isInvalid', true);
+
+    if (invalidInput) {
+      yield this.inputRegistry.setEach('isTouched', true);
+      invalidInput.focus();
+      return;
+    }
+
+    this.onSubmitError = null;
+
+    try {
+      yield this.args.onSubmit();
+    } catch (error) {
+      this.onSubmitError = get(error, 'message');
+    }
+  };
+}

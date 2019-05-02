@@ -1,0 +1,17 @@
+<div
+  local-class="Fieldset"
+  data-margin={{@margin}}
+  ...attributes>
+  {{yield (hash
+    group=this
+    registerInput=(action this.registerInput)
+    unregisterInput=(action this.unregisterInput)
+    Row=(component "fieldset/row")
+  )}}
+
+  <InputError
+    @showWhen={{this.validationError}}>
+    {{!-- TODO id={{this.errorId}}> --}}
+    {{this.validationError.message}}
+  </InputError>
+</div>
