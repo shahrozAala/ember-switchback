@@ -2,7 +2,7 @@
   Close=(component "close"
     padding="all-1"
     class=(local-class "close")
-    onclick=@modal.close)
+    onclick=(action @modal.close (hash cancelled=true)))
   Heading=(component "heading"
     textStyle="heading400"
     margin="bottom-0.5 right-2"
