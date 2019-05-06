@@ -1,0 +1,11 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="radioset-basic-usage.hbs"}}
+    <Radioset @value={{this.value}} as |r|>
+      <r.Option @value="one">One</r.Option>
+      <r.Option @value="two">Two</r.Option>
+      <r.Option @value="three">Three</r.Option>
+    </Radioset>
+  {{/demo.example}}
+
+  {{demo.snippet "radioset-basic-usage.hbs"}}
+{{/docs-demo}}

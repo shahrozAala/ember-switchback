@@ -1,0 +1,83 @@
+.Option {
+  display: grid;
+  grid-template-columns: 1.8rem auto;
+  cursor: pointer;
+  box-sizing: border-box;
+  outline: none;
+  user-select: text;
+  margin-right: 2rem;
+  transition: color 0.3s;
+}
+
+@value gray300 from "@outdoorsyco/ember-switchback/styles/color";
+@value raisedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
+.radio {
+  display: flex;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 100%;
+  background: hsl(0, 0%, 100%);
+  box-shadow: raisedShadow100;
+  border: solid 1px gray300;
+  transition: border 0.3s, box-shadow 0.3s;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-1px);
+
+  &:before {
+    content: "";
+    display: block;
+    width: 40%;
+    height: 40%;
+    border-radius: 100%;
+    background: brand400;
+    transform: scale(0.1);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+}
+
+/* Hover */
+@value raisedShadow200 from "@outdoorsyco/ember-switchback/styles/shadow";
+@media (hover: hover) and (pointer: fine) {
+  .Option:hover .radio {
+    box-shadow: raisedShadow200;
+  }
+}
+
+/* Focused */
+@value focusedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
+@value brand400 from theme;
+.Option:focus .radio {
+  border-color: brand400;
+  box-shadow: focusedShadow100;
+}
+
+/* Errored */
+@value erroredShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
+@value red400 from "@outdoorsyco/ember-switchback/styles/color";
+.Option[data-errored=true] .radio {
+  border-color: red400;
+  box-shadow: erroredShadow100;
+}
+
+/* Selected */
+@value brand400 from theme;
+.Option[aria-checked=true] {
+  .radio {
+    border-color: brand400;
+
+    &:before {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Disabled */
+.Option[aria-disabled=true] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+

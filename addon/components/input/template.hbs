@@ -19,8 +19,8 @@
       rows="5"
       oninput={{action (mut @value) value="target.value"}}
       ...attributes
-      onfocus={{action this.focusIn}}
-      onblur={{action this.focusOut}} />
+      onfocus={{perform this.focusIn}}
+      onblur={{perform this.focusOut}} />
   {{else}}
     <input
       id={{or @id @inputId}}
@@ -32,8 +32,8 @@
       oninput={{action (mut @value) value="target.value"}}
       ...attributes
       value={{@value}}
-      onfocus={{action this.focusIn}}
-      onblur={{action this.focusOut}} >
+      onfocus={{perform this.focusIn}}
+      onblur={{perform this.focusOut}} >
   {{/if}}
 
   {{#if (and @unit (not this.textarea))}}

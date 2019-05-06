@@ -5,6 +5,8 @@ import { warn } from '@ember/debug';
 import { loc } from '@ember/string';
 import { get } from '@ember/object';
 import { inject as service } from '@ember-decorators/service';
+import { task } from 'ember-concurrency-decorators';
+import { timeout } from 'ember-concurrency';
 
 import emailValidator from '@outdoorsyco/ember-switchback/validators/email';
 import maxValidator from '@outdoorsyco/ember-switchback/validators/max';
@@ -171,13 +173,22 @@ export default class FormInput extends Component {
    * </div>
    * ```
    */
-  focusIn() {
+  @task
+  focusIn = function*() {
+    /**
+     * We want to make sure we don't trigger a focus out if we are also focusing in.
+     * This allows for tabbing through compound inputs such as Radioset without
+     * showing the error message until you leave the Radioset as a wholoe.
+     */
+    this.focusOut.cancelAll();
+    yield timeout(8);
+
     this.inputHasFocus = true;
 
     if (!this.isErrored) {
       this.isTouched = false;
     }
-  }
+  };
 
   /**
    * See focusReceived for usage.
@@ -185,7 +196,15 @@ export default class FormInput extends Component {
    * @method focusOut
    * @param {boolean} selectorIsVisible If there is a selector, is it being shown or not?
    */
-  focusOut() {
+  @task
+  focusOut = function*() {
+    /**
+     * Having a timeout ensures that compound fields such as Radioset can be tabbed
+     * through without triggering the error message to show up until the Radioset as
+     * a whole looses focus.
+     */
+    yield timeout(8);
+
     let selectorIsVisible = arguments.length > 1 ? arguments[0] : false;
 
     // If it is a compound component with a selector popover we should pretend
@@ -196,7 +215,7 @@ export default class FormInput extends Component {
 
     this.isTouched = true;
     this.inputHasFocus = false;
-  }
+  };
 
   /**
    * Sets focus to the first focusable element found within the template.

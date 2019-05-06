@@ -1,0 +1,18 @@
+<div
+  id={{this.id}}
+  local-class="Option"
+  role="radio"
+  tabindex={{this.tabindex}}
+  aria-checked={{to-string this.isSelected}}
+  aria-disabled={{to-string (or @disabled @radiosetDisabled)}}
+  data-errored={{to-string @errored}}
+  onClick={{action this.select}}
+  data-margin={{@margin}}
+  data-max-width={{@maxWidth}}
+  onkeyDown={{action this.onKeyDown}}
+  ...attributes>
+  <div local-class="radio" role="presentation"></div>
+  <div>
+    {{yield}}
+  </div>
+</div>
