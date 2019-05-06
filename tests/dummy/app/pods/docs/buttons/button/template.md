@@ -35,6 +35,12 @@ Used when clicking the button performs a destructive action.
 
 {{docs/buttons/button/variant-dangerous}}
 
+### red
+
+Used for sharing.
+
+{{docs/buttons/button/variant-red}}
+
 
 ## Arguments
 

@@ -321,3 +321,58 @@ button.Button {
     background: contentBackground;
   }
 }
+
+/**
+  * Variant: red
+  */
+@value red100, red400, red500, red600 from "@outdoorsyco/ember-switchback/styles/color";
+.Button[data-variant=red] {
+  color: hsl(0, 0%, 100%);
+  background: red500;
+  box-shadow: shadowRaised100;
+  text-shadow: 0px 1px 1px hsla(0, 0%, 0%, 0.3);
+
+  .content {
+    background: red500;
+  }
+
+  /* Hover */
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      box-shadow: shadowRaised200;
+
+      .content {
+        background: red600;
+      }
+    }
+  }
+
+  /* Errored */
+  @include state-errored();
+
+  /* Focused */
+  @include state-focused();
+
+  /* Active */
+  &:active,
+  &[data-active] {
+    background: red500;
+    box-shadow: none;
+
+    .content {
+      box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.10);
+    }
+  }
+
+  /* Disabled */
+  &[disabled] .content {
+    color: red100;
+    background: red400;
+    box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Loading */
+  &[data-loading=true] .loading {
+    background: red400;
+  }
+}

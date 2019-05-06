@@ -143,6 +143,49 @@ module('Integration | Component | Button', function(hooks) {
         <Button @variant="dangerous" @loading={{true}}>
           Loading
         </Button>
+
+        <br><br>
+
+        <Button @variant="red" @size="small">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Small
+        </Button>
+
+        <Button @variant="red">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Medium
+        </Button>
+
+        <Button @variant="red" @size="large">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Large
+        </Button>
+
+        <Button @variant="red" @disabled={{true}}>
+          Disabled
+        </Button>
+
+        <Button @variant="red" @active={{true}}>
+          Active
+        </Button>
+
+        <Button @variant="red" @focused={{true}}>
+          Focused
+        </Button>
+
+        <Button @variant="red" @errored={{true}}>
+          Errored
+        </Button>
+
+        <Button @variant="red" @loading={{true}}>
+          Loading
+        </Button>
       </Frame>
     `);
 
