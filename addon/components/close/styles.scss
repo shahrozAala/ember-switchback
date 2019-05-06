@@ -27,3 +27,13 @@
     fill: currentColor;
   }
 }
+
+.Close[data-position] {
+  position: absolute;
+  z-index: 1;
+}
+
+.Close[data-position=top-right] {
+  top: 0.5rem;
+  right: 0.5rem;
+}

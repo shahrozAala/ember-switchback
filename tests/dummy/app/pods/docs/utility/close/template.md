@@ -16,6 +16,10 @@ The most basic invocation looks like this:
 
 Utility argument. Adds margin to the component. See the {{link-to "grid" "docs.scales.grid"}} docs.
 
+### position
+`{string} 'top-right'`
+
+Positions the Close button absolutely.
 
 ## Accessibility
 
