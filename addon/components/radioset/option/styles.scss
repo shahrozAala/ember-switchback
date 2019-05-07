@@ -1,6 +1,6 @@
 .Option {
   display: grid;
-  grid-template-columns: 1.8rem auto;
+  grid-template-columns: 2rem auto;
   cursor: pointer;
   box-sizing: border-box;
   outline: none;
@@ -13,8 +13,8 @@
 @value raisedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 .radio {
   display: flex;
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 1.375rem;
+  height: 1.375rem;
   border-radius: 100%;
   background: hsl(0, 0%, 100%);
   box-shadow: raisedShadow100;

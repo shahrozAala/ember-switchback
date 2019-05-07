@@ -1,0 +1,56 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="radioset-block-usage.hbs"}}
+    <Radioset @value={{this.value}} as |r|>
+      <r.Option @value="email">
+        Email address
+        <P @textStyle="subtle">
+          Mauris auctor tellus et urna dignissim mollis. Quisque accumsan, eros
+          ac eleifend condimentum, justo nisl porta lorem, a accumsan dolor orci
+          vitae massa.
+        </P>
+      </r.Option>
+
+      {{#animated-container}}
+        {{#animated-if (eq this.value "email") duration=300}}
+          <P @margin="left-2 bottom-2">
+            <Input @value={{this.email}} placeholder="Email address" />
+          </P>
+        {{/animated-if}}
+      {{/animated-container}}
+
+      <r.Option @value="text">
+        Text message
+        <P @textStyle="subtle">
+          Mauris auctor tellus et urna dignissim mollis. Nulla tempor porttitor
+          tortor in elementum.
+        </P>
+      </r.Option>
+
+      {{#animated-container}}
+        {{#animated-if (eq this.value "text") duration=300}}
+          <P @margin="left-2 bottom-2">
+            <Input @value={{this.phone}} placeholder="Phone number" />
+          </P>
+        {{/animated-if}}
+      {{/animated-container}}
+
+      <r.Option @value="phone">
+        Phone
+        <P @textStyle="subtle">
+          Quisque accumsan, eros ac eleifend condimentum, justo nisl porta lorem,
+          a accumsan dolor orci vitae massa.
+        </P>
+      </r.Option>
+
+      {{#animated-container}}
+        {{#animated-if (eq this.value "phone") duration=300}}
+          <P @margin="left-2 bottom-2">
+            <Input @value={{this.phone}} placeholder="Phone number" />
+          </P>
+        {{/animated-if}}
+      {{/animated-container}}
+    </Radioset>
+  {{/demo.example}}
+
+  {{demo.snippet "radioset-block-usage.hbs"}}
+{{/docs-demo}}

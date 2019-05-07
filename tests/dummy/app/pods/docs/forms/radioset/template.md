@@ -6,6 +6,13 @@ Renders a list of radio options.
 
 {{docs/forms/radioset/basic-usage}}
 
+## Block Usage
+
+Compose radios with additional text and revealing elements for more complex interactions.
+
+{{docs/forms/radioset/block-usage}}
+
+
 ## Arguments
 
 ### disabled
