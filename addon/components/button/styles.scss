@@ -6,7 +6,12 @@
   * turn includes normalize.css which should always be the first css file.
   */
 button.Button {
+  border-radius: 0.25rem;
+}
+
+.Button {
   contain: content;
+  appearance: none;
   display: inline-block;
   position: relative;
   user-select: none;
@@ -22,6 +27,11 @@ button.Button {
   align-self: start;
   justify-self: left;
   vertical-align: middle;
+
+  /* Override for outdoorsy-dashboard */
+  &:hover {
+    text-decoration: none;
+  }
 }
 
 .content {
