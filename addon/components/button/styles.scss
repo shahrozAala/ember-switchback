@@ -71,9 +71,9 @@ button.Button {
 /* Sizes */
 .Button[data-size=small] .label {
   font-size: 0.9em;
-  height: calc(2.5rem - 2px);
+  height: calc(2.25rem - 2px);
   line-height: 2rem;
-  padding: 0 0.9rem;
+  padding: 0 0.75rem;
   grid-gap: 0.45rem;
 }
 
