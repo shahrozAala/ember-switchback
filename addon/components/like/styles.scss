@@ -1,4 +1,4 @@
-@value gray100, red600 from "@outdoorsyco/ember-switchback/styles/color";
+@value gray100, red500 from "@outdoorsyco/ember-switchback/styles/color";
 
 .Like {
   display: inline-flex;
@@ -67,7 +67,7 @@
       animation: color 0.5s 1;
 
       /** !important overrides for outdoorsy-search */
-      fill: red600 !important;
+      fill: red500 !important;
     }
 
   .overlay {
@@ -98,7 +98,7 @@
     fill: hsl(0, 0, 100);
   }
   100% {
-    fill: red600;
+    fill: red500;
     transform: scale(1);
   }
 }
