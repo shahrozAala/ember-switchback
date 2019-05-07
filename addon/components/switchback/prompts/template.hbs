@@ -6,7 +6,10 @@
     @onClose={{action this.onClose p}} as |m|>
 
     {{component p.component
-      modal=m
+      modal=(hash
+        labelledbyId=m.labelledbyId
+        close=(action this.accept p m)
+      )
       data=p.data
       accept=(action this.accept p m)
       cancel=(action this.cancel p m)}}
