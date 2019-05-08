@@ -24,6 +24,8 @@ export default class Prompts extends Component {
   onClose(prompt, options) {
     if (options.cancelled) {
       prompt.cancel();
+    } else {
+      prompt.accept();
     }
   }
 
