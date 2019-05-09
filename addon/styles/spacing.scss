@@ -36,8 +36,8 @@ $map: (
   [data-margin~=left-#{$attr}]    { margin-left: #{$size}rem !important;    }
 
   [data-margin~=-all-#{$attr}]     { margin: -#{$size}rem !important;       }
-  [data-margin~=-x-#{$attr}]       { margin-left: #{$size}rem !important; margin-right: #{$size}rem !important;  }
-  [data-margin~=-y-#{$attr}]       { margin-top: #{$size}rem !important;  margin-bottom: #{$size}rem !important; }
+  [data-margin~=-x-#{$attr}]       { margin-left: -#{$size}rem !important; margin-right: -#{$size}rem !important;  }
+  [data-margin~=-y-#{$attr}]       { margin-top: -#{$size}rem !important;  margin-bottom: -#{$size}rem !important; }
   [data-margin~=-top-#{$attr}]     { margin-top: -#{$size}rem !important;   }
   [data-margin~=-right-#{$attr}]   { margin-right: -#{$size}rem !important; }
   [data-margin~=-bottom-#{$attr}]  { margin-bottom: -#{$size}rem !important;}
