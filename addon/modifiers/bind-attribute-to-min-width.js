@@ -29,6 +29,12 @@ export default makeFunctionalModifier(
     });
 
     resizeObserver.observe(element);
+
+    /**
+     * teardown the ResizeObserver
+     * https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/unobserve
+     */
+    return () => resizeObserver.unobserve(element);
   },
 );
 

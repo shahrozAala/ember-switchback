@@ -3,6 +3,7 @@
 import Component from 'sparkles-component';
 import { action } from '@ember-decorators/object';
 import { inject as service } from '@ember-decorators/service';
+import { task } from 'ember-concurrency-decorators';
 
 /**
  * A private component that implements the dom part of the prompt service.
@@ -22,6 +23,14 @@ export default class Prompts extends Component {
    */
   @action
   onClose(prompt, options) {
+    /**
+     * If the user accept or cancels the prompt the onClose method still gets
+     * called so we want to ignore it in those circumstances.
+     */
+    if (this.accept.isRunning || this.cancel.isRunning) {
+      return;
+    }
+
     if (options.cancelled) {
       prompt.cancel();
     } else {
@@ -35,11 +44,11 @@ export default class Prompts extends Component {
    * @param {object} modal The modal instance that is being shown
    * @param {object} options Any data that the user may want to pass through
    */
-  @action
-  async accept(prompt, modal, ...options) {
-    await modal.close();
+  @task
+  accept = function*(prompt, modal, ...options) {
+    yield modal.close();
     prompt.accept(...options);
-  }
+  };
 
   /**
    * Cancels the prompt and closes the modal.
@@ -47,9 +56,9 @@ export default class Prompts extends Component {
    * @param {object} modal The modal instance that is being shown
    * @param {object} options Any data that the user may want to pass through
    */
-  @action
-  async cancel(prompt, modal, ...options) {
-    await modal.close();
+  @task
+  cancel = function*(prompt, modal, ...options) {
+    yield modal.close();
     prompt.cancel(...options);
-  }
+  };
 }

@@ -8,8 +8,8 @@
     {{component p.component
       modal=m
       data=p.data
-      accept=(action this.accept p m)
-      cancel=(action this.cancel p m)}}
+      accept=(perform this.accept p m)
+      cancel=(perform this.cancel p m)}}
 
   </Modal>
 {{/each}}

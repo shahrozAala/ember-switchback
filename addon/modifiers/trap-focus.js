@@ -12,7 +12,7 @@ const TAB = 9;
 export default makeFunctionalModifier(element => {
   element.setAttribute('tabindex', '0');
 
-  element.addEventListener('keydown', event => {
+  let eventListener = element.addEventListener('keydown', event => {
     if (event.which === TAB) {
       const tabbables = getTabableElements(element);
       const activeElementPosition = tabbables.indexOf(document.activeElement) + 1;
@@ -38,4 +38,6 @@ export default makeFunctionalModifier(element => {
       }
     }
   });
+
+  return () => element.removeEventListener('keydown', eventListener);
 });
