@@ -14,13 +14,13 @@ export default makeFunctionalModifier(element => {
 
   let eventListener = element.addEventListener('keydown', event => {
     if (event.which === TAB) {
-      const tabbables = getTabableElements(element);
-      const activeElementPosition = tabbables.indexOf(document.activeElement) + 1;
+      const tabables = getTabableElements(element);
+      const activeElementPosition = tabables.indexOf(document.activeElement) + 1;
 
       // Handle Tab at end of element
-      if (activeElementPosition === tabbables.length) {
+      if (activeElementPosition === tabables.length) {
         event.preventDefault();
-        const element = tabbables[0];
+        const element = tabables[0];
 
         if (element) {
           element.focus();
@@ -30,7 +30,7 @@ export default makeFunctionalModifier(element => {
       // Handle Shift + Tab at start of element
       if (activeElementPosition === 1 && event.shiftKey) {
         event.preventDefault();
-        const element = tabbables.pop();
+        const element = tabables.pop();
 
         if (element) {
           element.focus();

@@ -24,8 +24,8 @@ module('Integration | Component | Button', function(hooks) {
     `);
 
     const element = document.querySelectorAll('[data-test-element')[0];
-    const tabbables = getTabableElements(element);
+    const tabables = getTabableElements(element);
 
-    assert.ok(tabbables.length === 5, 'Correct amount of tabbables found');
+    assert.ok(tabables.length === 5, 'Correct amount of tabables found');
   });
 });
