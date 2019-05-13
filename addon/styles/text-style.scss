@@ -67,6 +67,17 @@
 }
 
 @value font200 from "@outdoorsyco/ember-switchback/styles/typography";
+@value brand400 from theme;
+[data-text-style=heading100] {
+  font: font200;
+  text-transform: uppercase;
+  letter-spacing: 0.025rem;
+  font-weight: 600;
+  color: brand400;
+  transition: color 0.3s;
+}
+
+@value font200 from "@outdoorsyco/ember-switchback/styles/typography";
 [data-text-style=heading200] {
   font: font200;
   font-weight: 600;
@@ -84,10 +95,53 @@
   font-weight: 600;
 }
 
-@value font600 from "@outdoorsyco/ember-switchback/styles/typography";
+@value font500 from "@outdoorsyco/ember-switchback/styles/typography";
 [data-text-style=heading500] {
-  font: font600;
+  font: font500;
   font-weight: 600;
+}
+
+/**
+* Thin
+*/
+
+@value font300 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray700, gray800 from "@outdoorsyco/ember-switchback/styles/color";
+[data-text-style=thin-sm] {
+  font: font300;
+  font-weight: 300;
+  color: gray700;
+
+  strong {
+    font-weight: 500;
+    color: gray800;
+  }
+}
+
+@value font400 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray700, gray800 from "@outdoorsyco/ember-switchback/styles/color";
+[data-text-style=thin-md] {
+  font: font400;
+  font-weight: 300;
+  color: gray700;
+
+  strong {
+    font-weight: 500;
+    color: gray800;
+  }
+}
+
+@value font500 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray700, gray800 from "@outdoorsyco/ember-switchback/styles/color";
+[data-text-style=thin-lg] {
+  font: font500;
+  font-weight: 300;
+  color: gray700;
+
+  strong {
+    font-weight: 500;
+    color: gray800;
+  }
 }
 
 /**

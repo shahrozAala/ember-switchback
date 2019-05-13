@@ -2,7 +2,7 @@
   <ModalFrameStub>
     {{#demo.example name="modal-layout-question-basic-usage.hbs"}}
       <Layout::Modal::Question
-        @modal={{hash labelledbyId="labelId"}}
+        @modal={{this.modalStub}}
         @data={{hash
           title="Are you sure you want to cancel your vehicle booking?"
           description="You won’t be able to undo this."

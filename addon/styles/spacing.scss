@@ -28,8 +28,8 @@ $map: (
 
 @each $size, $attr in $map {
   [data-margin~=all-#{$attr}]     { margin: #{$size}rem !important;         }
-  [data-margin~=x-#{$attr}]       { margin: 0 #{$size}rem !important;       }
-  [data-margin~=y-#{$attr}]       { margin: #{$size}rem 0 !important;       }
+  [data-margin~=x-#{$attr}]       { margin-left: #{$size}rem !important; margin-right: #{$size}rem !important;  }
+  [data-margin~=y-#{$attr}]       { margin-top: #{$size}rem !important;  margin-bottom: #{$size}rem !important; }
   [data-margin~=top-#{$attr}]     { margin-top: #{$size}rem !important;     }
   [data-margin~=right-#{$attr}]   { margin-right: #{$size}rem !important;   }
   [data-margin~=bottom-#{$attr}]  { margin-bottom: #{$size}rem !important;  }
@@ -52,58 +52,82 @@ $map: (
   [data-padding~=left-#{$attr}]   { padding-left: #{$size}rem !important;   }
 }
 
+[data-margin~=all-auto]     { margin: auto !important;         }
+[data-margin~=x-auto]       { margin-left: auto !important; margin-right: auto !important; }
+[data-margin~=y-auto]       { margin: auto 0 !important;       }
+[data-margin~=top-auto]     { margin-top: auto !important;     }
+[data-margin~=right-auto]   { margin-right: auto !important;   }
+[data-margin~=bottom-auto]  { margin-bottom: auto !important;  }
+[data-margin~=left-auto]    { margin-left: auto !important;    }
+
 @media (max-width: md) {
   @each $size, $attr in $map {
     [data-margin~=md\:all-#{$attr}]     { margin: #{$size}rem !important;         }
-    [data-margin~=md\:x-#{$attr}]       { margin: 0 #{$size}rem !important;       }
-    [data-margin~=md\:y-#{$attr}]       { margin: #{$size}rem 0 !important;       }
+    [data-margin~=md\:x-#{$attr}]       { margin-left: #{$size}rem !important; margin-right: #{$size}rem !important;  }
+    [data-margin~=md\:y-#{$attr}]       { margin-top: #{$size}rem !important;  margin-bottom: #{$size}rem !important; }
     [data-margin~=md\:top-#{$attr}]     { margin-top: #{$size}rem !important;     }
     [data-margin~=md\:right-#{$attr}]   { margin-right: #{$size}rem !important;   }
     [data-margin~=md\:bottom-#{$attr}]  { margin-bottom: #{$size}rem !important;  }
     [data-margin~=md\:left-#{$attr}]    { margin-left: #{$size}rem !important;    }
 
     [data-margin~=md\:-all-#{$attr}]     { margin: -#{$size}rem !important;       }
-    [data-margin~=md\:-x-#{$attr}]       { margin: 0 -#{$size}rem !important;     }
-    [data-margin~=md\:-y-#{$attr}]       { margin: -#{$size}rem 0 !important;     }
+    [data-margin~=md\:-x-#{$attr}]       { margin-left: -#{$size}rem !important; margin-right: -#{$size}rem !important;  }
+    [data-margin~=md\:-y-#{$attr}]       { margin-top: -#{$size}rem !important;  margin-bottom: -#{$size}rem !important; }
     [data-margin~=md\:-top-#{$attr}]     { margin-top: -#{$size}rem !important;   }
     [data-margin~=md\:-right-#{$attr}]   { margin-right: -#{$size}rem !important; }
     [data-margin~=md\:-bottom-#{$attr}]  { margin-bottom: -#{$size}rem !important;}
     [data-margin~=md\:-left-#{$attr}]    { margin-left: -#{$size}rem !important;  }
 
     [data-padding~=md\:all-#{$attr}]    { padding: #{$size}rem !important;        }
-    [data-padding~=md\:x-#{$attr}]      { padding: 0 #{$size}rem !important;      }
-    [data-padding~=md\:y-#{$attr}]      { padding: #{$size}rem 0 !important;      }
+    [data-padding~=md\:x-#{$attr}]      { padding-left: #{$size}rem !important; padding-right: #{$size}rem !important;  }
+    [data-padding~=md\:y-#{$attr}]      { padding-top: #{$size}rem !important;  padding-bottom: #{$size}rem !important; }
     [data-padding~=md\:top-#{$attr}]    { padding-top: #{$size}rem !important;    }
     [data-padding~=md\:right-#{$attr}]  { padding-right: #{$size}rem !important;  }
     [data-padding~=md\:bottom-#{$attr}] { padding-bottom: #{$size}rem !important; }
     [data-padding~=md\:left-#{$attr}]   { padding-left: #{$size}rem !important;   }
   }
+
+  [data-margin~=md\:all-auto]     { margin: auto !important;         }
+  [data-margin~=md\:x-auto]       { margin-left: auto !important; margin-right: auto !important; }
+  [data-margin~=md\:y-auto]       { margin-top: auto !important; margin-bottom: auto !important; }
+  [data-margin~=md\:top-auto]     { margin-top: auto !important;     }
+  [data-margin~=md\:right-auto]   { margin-right: auto !important;   }
+  [data-margin~=md\:bottom-auto]  { margin-bottom: auto !important;  }
+  [data-margin~=md\:left-auto]    { margin-left: auto !important;    }
 }
 
 @media (max-width: sm) {
   @each $size, $attr in $map {
     [data-margin~=sm\:all-#{$attr}]     { margin: #{$size}rem !important;         }
-    [data-margin~=sm\:x-#{$attr}]       { margin: 0 #{$size}rem !important;       }
-    [data-margin~=sm\:y-#{$attr}]       { margin: #{$size}rem 0 !important;       }
+    [data-margin~=sm\:x-#{$attr}]       { margin-left: #{$size}rem !important; margin-right: #{$size}rem !important;  }
+    [data-margin~=sm\:y-#{$attr}]       { margin-top: #{$size}rem !important;  margin-bottom: #{$size}rem !important; }
     [data-margin~=sm\:top-#{$attr}]     { margin-top: #{$size}rem !important;     }
     [data-margin~=sm\:right-#{$attr}]   { margin-right: #{$size}rem !important;   }
     [data-margin~=sm\:bottom-#{$attr}]  { margin-bottom: #{$size}rem !important;  }
     [data-margin~=sm\:left-#{$attr}]    { margin-left: #{$size}rem !important;    }
 
     [data-margin~=sm\:-all-#{$attr}]     { margin: -#{$size}rem !important;       }
-    [data-margin~=sm\:-x-#{$attr}]       { margin: 0 -#{$size}rem !important;     }
-    [data-margin~=sm\:-y-#{$attr}]       { margin: -#{$size}rem 0 !important;     }
+    [data-margin~=sm\:-x-#{$attr}]       { margin-left: -#{$size}rem !important; margin-right: -#{$size}rem !important;  }
+    [data-margin~=sm\:-y-#{$attr}]       { margin-top: -#{$size}rem !important;  margin-bottom: -#{$size}rem !important; }
     [data-margin~=sm\:-top-#{$attr}]     { margin-top: -#{$size}rem !important;   }
     [data-margin~=sm\:-right-#{$attr}]   { margin-right: -#{$size}rem !important; }
     [data-margin~=sm\:-bottom-#{$attr}]  { margin-bottom: -#{$size}rem !important;}
     [data-margin~=sm\:-left-#{$attr}]    { margin-left: -#{$size}rem !important;  }
 
     [data-padding~=sm\:all-#{$attr}]    { padding: #{$size}rem !important;        }
-    [data-padding~=sm\:x-#{$attr}]      { padding: 0 #{$size}rem !important;      }
-    [data-padding~=sm\:y-#{$attr}]      { padding: #{$size}rem 0 !important;      }
+    [data-padding~=sm\:x-#{$attr}]      { padding-left: #{$size}rem !important; padding-right: #{$size}rem !important;  }
+    [data-padding~=sm\:y-#{$attr}]      { padding-top: #{$size}rem !important;  padding-bottom: #{$size}rem !important; }
     [data-padding~=sm\:top-#{$attr}]    { padding-top: #{$size}rem !important;    }
     [data-padding~=sm\:right-#{$attr}]  { padding-right: #{$size}rem !important;  }
     [data-padding~=sm\:bottom-#{$attr}] { padding-bottom: #{$size}rem !important; }
     [data-padding~=sm\:left-#{$attr}]   { padding-left: #{$size}rem !important;   }
   }
+
+  [data-margin~=sm\:all-auto]     { margin: auto !important;         }
+  [data-margin~=sm\:x-auto]       { margin-left: auto !important; margin-right: auto !important; }
+  [data-margin~=sm\:y-auto]       { margin-top: auto !important; margin-bottom: auto !important; }
+  [data-margin~=sm\:top-auto]     { margin-top: auto !important;     }
+  [data-margin~=sm\:right-auto]   { margin-right: auto !important;   }
+  [data-margin~=sm\:bottom-auto]  { margin-bottom: auto !important;  }
+  [data-margin~=sm\:left-auto]    { margin-left: auto !important;    }
 }

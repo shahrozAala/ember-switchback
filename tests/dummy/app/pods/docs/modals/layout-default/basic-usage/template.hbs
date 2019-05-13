@@ -1,7 +1,8 @@
 {{#docs-demo as |demo|}}
   <ModalFrameStub>
     {{#demo.example name="modal-layout-default-basic-usage.hbs"}}
-      <Layout::Modal::Default @modal={{hash labelledbyId="labelId"}} as |l|>
+      <Layout::Modal::Default
+        @modal={{this.modalStub}} as |l|>
         <l.Heading>
           Add an additional driver to your rental
         </l.Heading>
