@@ -38,6 +38,7 @@ Router.map(function() {
       this.route('fieldset');
       this.route('input');
       this.route('textarea');
+      this.route('checkbox');
       this.route('radioset');
     });
 

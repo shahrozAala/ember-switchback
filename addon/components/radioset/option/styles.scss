@@ -9,6 +9,7 @@
   transition: color 0.3s;
 }
 
+@value brand400 from theme;
 @value gray300 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 .radio {
@@ -78,6 +79,6 @@
 /* Disabled */
 .Option[aria-disabled=true] {
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 

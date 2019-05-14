@@ -1,0 +1,96 @@
+import { module, test } from 'qunit';
+import { setupRenderingTest } from 'ember-qunit';
+import { render, settled, click, triggerKeyEvent } from '@ember/test-helpers';
+import { percySnapshot } from 'ember-percy';
+import a11yAudit from 'ember-a11y-testing/test-support/audit';
+import hbs from 'htmlbars-inline-precompile';
+
+module('Integration | Component | Checkbox', function(hooks) {
+  setupRenderingTest(hooks);
+
+  test('Percy and a11y', async function(assert) {
+    this.set('trueValue', true);
+    this.set('falseValue', false);
+    this.set('mixedValue', 'mixed');
+
+    await render(hbs`
+      <Frame @padding="all-1" @margin="all-1">
+        <Checkbox @value={{this.trueValue}}>True</Checkbox>
+        <Checkbox @value={{this.falseValue}}>False</Checkbox>
+        <Checkbox @value={{this.mixedValue}}>Mixed</Checkbox>
+
+        <br><br><br>
+
+        <Checkbox
+          @value={{this.falseValue}}
+          @requirements={{hash required=true}}
+          data-test-checkbox-errored>
+          Errored
+        </Checkbox>
+      </Frame>
+    `);
+
+    document.querySelectorAll('[data-test-checkbox-errored')[0].focus();
+    document.querySelectorAll('[data-test-checkbox-errored')[0].blur();
+
+    await settled();
+
+    assert.ok(true, 'Percy screenshot taken.');
+    percySnapshot(assert);
+
+    await a11yAudit();
+    assert.ok(true, 'No a11y errors found.');
+  });
+
+  test('Can update value via click', async function(assert) {
+    this.set('value', 'mixed');
+
+    await render(hbs`
+      <Frame @padding="all-1">
+        <Checkbox
+          @value={{this.value}}
+          data-test-checkbox>
+          Label
+        </Checkbox>
+      </Frame>
+    `);
+
+    await click('[data-test-checkbox]');
+
+    assert.ok(this.value === true, 'Mixed value goes to true.');
+
+    await click('[data-test-checkbox]');
+
+    assert.ok(this.value === false, 'True goes to false.');
+
+    await click('[data-test-checkbox]');
+
+    assert.ok(this.value === true, 'False goes toto true.');
+  });
+
+  test('Can update value via space', async function(assert) {
+    this.set('value', 'mixed');
+
+    await render(hbs`
+      <Frame @padding="all-1">
+        <Checkbox
+          @value={{this.value}}
+          data-test-checkbox>
+          Label
+        </Checkbox>
+      </Frame>
+    `);
+
+    await triggerKeyEvent('[data-test-checkbox]', 'keydown', 32);
+
+    assert.ok(this.value === true, 'Mixed value goes to true.');
+
+    await triggerKeyEvent('[data-test-checkbox]', 'keydown', 32);
+
+    assert.ok(this.value === false, 'True goes to false.');
+
+    await triggerKeyEvent('[data-test-checkbox]', 'keydown', 32);
+
+    assert.ok(this.value === true, 'False goes toto true.');
+  });
+});

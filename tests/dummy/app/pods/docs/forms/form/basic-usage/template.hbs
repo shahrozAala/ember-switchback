@@ -24,6 +24,15 @@
           @margin="bottom-1" />
       </Field>
 
+      <Field>
+        <Checkbox
+          @value={{this.terms}}
+          @form={{f}}
+          @requirements={{hash required=true}}>
+          I agree to the terms
+        </Checkbox>
+      </Field>
+
       <Button
         @variant="primary"
         @loading={{f.isLoading}}

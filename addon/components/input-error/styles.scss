@@ -7,7 +7,6 @@
 .InputError {
   position: absolute;
   z-index: 3;
-  right: 0px;
   top: 0px;
   background: hsl(0, 100%, 100%);
   transform: translateY(calc(-100% - 0.5rem));
@@ -27,7 +26,7 @@
     display: block;
     bottom: -8px;
     width: 0;
-    right: 1rem;
+
     border-top: solid 8px hsl(0, 100%, 100%);
     border-right: solid 8px transparent;
     border-left: solid 8px transparent;
@@ -36,6 +35,24 @@
   &:before {
     bottom: -9px;
     border-top: solid 8px gray200;
+  }
+}
+
+.InputError[data-align=right] {
+  right: -0.3rem;
+
+  &:before,
+  &:after {
+    right: 1rem;
+  }
+}
+
+.InputError[data-align=left] {
+  left: -0.3rem;
+
+  &:before,
+  &:after {
+    left: 0.5rem;
   }
 }
 
