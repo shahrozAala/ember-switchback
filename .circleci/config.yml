@@ -147,14 +147,9 @@ workflows:
           requires:
             - lint
 
-      - test-release:
-          requires:
-            - lint
-
       - deploy_master:
           requires:
             - test-default
-            - test-release
           filters:
             branches:
               only: master
@@ -162,7 +157,6 @@ workflows:
       - deploy_docs:
           requires:
             - test-default
-            - test-release
             - deploy_master
           filters:
             branches:
@@ -175,6 +169,10 @@ workflows:
       - lint:
           requires:
             - checkout_code
+
+      - test-release:
+          requires:
+            - lint
 
       - test-beta:
           requires:
