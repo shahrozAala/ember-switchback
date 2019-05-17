@@ -50,6 +50,10 @@ export default class RadiosetOption extends Component {
    * @param {event} event - The key press event
    */
   onKeyDown(event) {
+    if (event.target !== document.getElementById(this.id)) {
+      return;
+    }
+
     /* Space */
     if (event.keyCode === 32) {
       event.preventDefault();

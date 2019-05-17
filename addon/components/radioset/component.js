@@ -50,6 +50,11 @@ export default class Radioset extends FormInput {
     this.focusOut.perform();
   }.bind(this);
 
+  get element() {
+    let id = this.args.id || this.fieldsetId;
+    return document.getElementById(id);
+  }
+
   /**
    * Adds a option component to the registry.
    *
@@ -83,6 +88,10 @@ export default class Radioset extends FormInput {
     const currentOption = this.optionRegistry.findBy('tabindex', '0');
     const currentIndex = this.optionRegistry.indexOf(currentOption);
     let nextOption;
+
+    if (event.target.nodeName === 'TEXTAREA' || event.target.nodeName === 'INPUT') {
+      return;
+    }
 
     /* Down arrow */
     if (event.keyCode === 40) {
