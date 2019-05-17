@@ -3,8 +3,6 @@
 @value brand200, brand400, brand600 from "theme";
 
 .Frame {
-  contain: content;
-  overflow: hidden;
   position: relative;
   border-radius: 0.5rem;
   outline: none;
@@ -33,6 +31,7 @@
 .Frame[data-variant=default] {
   border: solid 1px gray200;
   box-shadow: raisedShadow200;
+  background: rgb(255, 255, 255);
 
   &[data-clickable] {
     transition: box-shadow 0.2s;

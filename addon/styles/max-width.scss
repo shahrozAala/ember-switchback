@@ -22,6 +22,9 @@ $map: (
   50: 50rem,
   55: 55rem,
   60: 60rem,
+  65: 65rem,
+  70: 60rem,
+  75: 75rem,
   200: 200rem /* This value only exist for testing purposes */
 );
 /* stylelint-enable */
@@ -29,15 +32,18 @@ $map: (
 @each $attr, $size in $map {
   [data-max-width~="#{$attr}"] { max-width: #{$size}; }
 }
+[data-max-width~=none] { max-width: none; }
 
 @media (max-width: md) {
   @each $attr, $size in $map {
     [data-max-width~=md\:#{$attr}] { max-width: #{$size}; }
   }
+  [data-max-width~=md\:none] { max-width: none; }
 }
 
 @media (max-width: sm) {
   @each $attr, $size in $map {
     [data-max-width~=sm\:#{$attr}] { max-width: #{$size}; }
   }
+  [data-max-width~=sm\:none] { max-width: none; }
 }
