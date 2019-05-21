@@ -2,3 +2,7 @@
 :global(.docs-md ) .Text {
   margin: 0; /* ember-addon-docs override */
 }
+
+.Text {
+  position: relative;
+}
