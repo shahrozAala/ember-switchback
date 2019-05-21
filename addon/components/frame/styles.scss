@@ -1,4 +1,4 @@
-@value gray200, red600, green600, orange600, blue600 from "@outdoorsyco/ember-switchback/styles/color";
+@value gray200, red500, green600, orange600, blue600 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedShadow200, raisedShadow300 from "@outdoorsyco/ember-switchback/styles/shadow";
 @value brand200, brand400, brand600 from "theme";
 
@@ -13,13 +13,13 @@
   cursor: pointer;
 }
 
-.Frame[data-highlight=top-red] { border-top: solid 3px red600 !important; }
+.Frame[data-highlight=top-red] { border-top: solid 3px red500 !important; }
 .Frame[data-highlight=top-green] { border-top: solid 3px green600 !important; }
 .Frame[data-highlight=top-orange] { border-top: solid 3px orange600 !important; }
 .Frame[data-highlight=top-blue] { border-top: solid 3px blue600 !important; }
 .Frame[data-highlight=top-brand] { border-top: solid 3px brand600 !important; }
 
-.Frame[data-highlight=left-red] { border-left: solid 3px red600 !important; }
+.Frame[data-highlight=left-red] { border-left: solid 3px red500 !important; }
 .Frame[data-highlight=left-green] { border-left: solid 3px green600 !important; }
 .Frame[data-highlight=left-orange] { border-left: solid 3px orange600 !important; }
 .Frame[data-highlight=left-blue] { border-left: solid 3px blue600 !important; }

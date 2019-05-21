@@ -2,10 +2,9 @@
   position: relative;
 }
 
-@value red500 from "@outdoorsyco/ember-switchback/styles/color";
-.error {
-  background: red500;
-  color: hsl(0, 0%, 100%);
-  font-weight: 500;
-  border-radius: 0.25rem;
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  position: absolute;
+  left: 1rem;
 }
