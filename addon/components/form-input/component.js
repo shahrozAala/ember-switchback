@@ -76,7 +76,7 @@ export default class FormInput extends Component {
   /**
    * All validators to be used to validate the value.
    */
-  @tracked('customValidators')
+  @tracked('args')
   get validators() {
     return [
       emailValidator,
