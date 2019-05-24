@@ -68,9 +68,6 @@ jobs:
       - run: mkdir ~/.ssh
       - *known_hosts
       - run:
-          name: Deploy Master CI
-          command: yarn deploy:ci
-      - run:
           name: NPM PUBLISH
           command: npm publish
 
@@ -138,42 +135,39 @@ workflows:
   must_pass:
     jobs:
       - checkout_code
-
       - lint:
           requires:
             - checkout_code
-
       - test-default:
           requires:
             - lint
-
       - deploy_master:
           requires:
             - test-default
           filters:
+            tags:
+              only: /^v.*/
             branches:
-              only: master
-
+              ignore: /.*/
       - deploy_docs:
           requires:
             - test-default
             - deploy_master
           filters:
+            tags:
+              only: /^v.*/
             branches:
-              only: master
+              ignore: /.*/
 
   can_fail:
     jobs:
       - checkout_code
-
       - lint:
           requires:
             - checkout_code
-
       - test-release:
           requires:
             - lint
-
       - test-beta:
           requires:
             - lint

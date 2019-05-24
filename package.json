@@ -23,10 +23,7 @@
     "test": "ember test",
     "test:all": "ember try:each",
     "test:coverage": "COVERAGE=true ember test --reporter dot",
-    "deploy:ci": "npm run version:patchCI && npm run push:git",
     "deploy:docs": "ember deploy production",
-    "version:patch": "npm version patch",
-    "version:patchCI": "npm version patch -m 'CI deploy version %s so [skip ci]'",
     "push:git": "git push --tags origin HEAD:master"
   },
   "dependencies": {
