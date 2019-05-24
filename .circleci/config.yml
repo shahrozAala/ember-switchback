@@ -134,7 +134,7 @@ workflows:
 
   must_pass:
     jobs:
-      - checkout_code
+      - checkout_code:
           filters:
             tags:
               only: /^v.*/
