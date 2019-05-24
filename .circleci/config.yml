@@ -135,12 +135,21 @@ workflows:
   must_pass:
     jobs:
       - checkout_code
+          filters:
+            tags:
+              only: /^v.*/
       - lint:
           requires:
             - checkout_code
+          filters:
+            tags:
+              only: /^v.*/
       - test-default:
           requires:
             - lint
+          filters:
+            tags:
+              only: /^v.*/
       - deploy_master:
           requires:
             - test-default
