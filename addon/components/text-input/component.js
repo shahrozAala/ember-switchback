@@ -9,7 +9,7 @@ import { guidFor } from '@ember/object/internals';
  * ```
  * @public
  */
-export default class Input extends FormInput {
+export default class TextInput extends FormInput {
   get datalistId() {
     return `${guidFor(this)}--datalist`;
   }

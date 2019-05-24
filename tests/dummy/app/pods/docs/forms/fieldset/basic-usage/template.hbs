@@ -4,7 +4,7 @@
       <Label for="cardnumber">Credit card</Label>
       <Fieldset @margin="bottom-1" as |g|>
         <g.Row>
-          <Input
+          <TextInput
             @id="cardnumber"
             @value={{this.number}}
             @form={{f}}
@@ -15,7 +15,7 @@
             placeholder="1234 1234 1234 1234" />
         </g.Row>
         <g.Row>
-          <Input
+          <TextInput
             @value={{this.expiry}}
             @form={{f}}
             @group={{g}}
@@ -23,7 +23,7 @@
             @errorMessages={{hash required="Please enter an expiry date"}}
             @label="Expiry"
             placeholder="MM / YY" />
-          <Input
+          <TextInput
             @value={{this.vcc}}
             @form={{f}}
             @group={{g}}

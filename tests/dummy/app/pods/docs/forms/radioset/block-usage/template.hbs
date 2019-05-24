@@ -13,7 +13,7 @@
       {{#animated-container}}
         {{#animated-if (eq this.value "email") duration=300}}
           <P @margin="left-2 bottom-2">
-            <Input @value={{this.email}} placeholder="Email address" />
+            <TextInput @value={{this.email}} placeholder="Email address" />
           </P>
         {{/animated-if}}
       {{/animated-container}}
@@ -29,7 +29,7 @@
       {{#animated-container}}
         {{#animated-if (eq this.value "text") duration=300}}
           <P @margin="left-2 bottom-2">
-            <Input @value={{this.phone}} placeholder="Phone number" />
+            <TextInput @value={{this.phone}} placeholder="Phone number" />
           </P>
         {{/animated-if}}
       {{/animated-container}}
@@ -45,7 +45,7 @@
       {{#animated-container}}
         {{#animated-if (eq this.value "phone") duration=300}}
           <P @margin="left-2 bottom-2">
-            <Input @value={{this.phone}} placeholder="Phone number" />
+            <TextInput @value={{this.phone}} placeholder="Phone number" />
           </P>
         {{/animated-if}}
       {{/animated-container}}

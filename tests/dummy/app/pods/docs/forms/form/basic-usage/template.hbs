@@ -3,7 +3,7 @@
     <Form @onSubmit={{perform this.onSubmit}} as |f|>
       <Field>
         <Label for="name">Name</Label>
-        <Input
+        <TextInput
           @id="name"
           @value={{this.name}}
           @form={{f}}
@@ -14,7 +14,7 @@
       <Field>
         <Label for="email">Email</Label>
         <Instructions>We will never spam you, we promise.</Instructions>
-        <Input
+        <TextInput
           @id="email"
           @value={{this.email}}
           @form={{f}}
