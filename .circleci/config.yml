@@ -45,6 +45,7 @@ jobs:
     steps:
       - *restore_repo
       - checkout
+      - run: git fetch --tags
       - save_cache:
           key: v2-repo-{{ .Branch }}-{{ .Revision }}
           paths:
