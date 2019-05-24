@@ -26,7 +26,7 @@
 
   <l.ActionBar @align="right">
     <Button
-      data-test-accept
+      data-test-cancel
       @variant={{or @data.cancel.variant "default"}}
       @width="sm:full"
       onclick={{@cancel}}>
@@ -34,7 +34,7 @@
     </Button>
 
     <Button
-      data-test-cancel
+      data-test-accept
       @variant={{or @data.accept.variant "default"}}
       @width="sm:full"
       @margin="sm:top-0.5"

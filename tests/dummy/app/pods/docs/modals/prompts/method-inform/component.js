@@ -8,24 +8,20 @@ export default class PromptsMethodInformComponent extends Component {
 
   @action
   async showPrompt() {
-    try {
-      await this.prompt.inform(
-        {
-          title: 'Please remind Tom Dale to check his email to finish the driver setup.',
-          // description: 'A description is optional.',
-          close: {
-            label: 'Close',
-            // variant: 'optional. Defaults to `default`',
-          },
+    await this.prompt.inform(
+      {
+        title: 'Please remind Tom Dale to check his email to finish the driver setup.',
+        // description: 'A description is optional.',
+        close: {
+          label: 'Close',
+          // variant: 'optional. Defaults to `default`',
         },
-        {
-          minWidth: 26,
-          maxWidth: 30,
-        },
-      );
-    } catch (error) {
-      return;
-    }
+      },
+      {
+        minWidth: 26,
+        maxWidth: 30,
+      },
+    );
   }
 }
 // END-SNIPPET

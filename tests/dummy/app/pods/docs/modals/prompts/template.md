@@ -1,6 +1,13 @@
 # Prompt Service
 
-A service that allows you to programmatically prompt the user for information via a modal.
+A service that allows you to programmatically prompt the user for information via a modal. When a prompt is shown it returns a promise.
+
+ Depending on the method used to show the prompt, it will either render a pre-built layout or allow you to specify the component you want to render yourself. Either way, these components will be given `accept` or `cancel` methods which can be used to resolve the promise. Any data passed to these methods will be available on the resolved object:
+
+- status {string} - Either `resolved` or `rejected` based on if the user accept or cancelled.
+- response {any} - The data that was passed to the `accept` or `cancel` methods when they were invoked.
+
+Use the status to take different actions depending on the prompt's outcome.
 
 ## Methods
 
@@ -30,7 +37,7 @@ The `question` method takes two arguments:
 
 ### show (component, data, options)
 
-Shows a component inside a modal and returns a promise. If the promise resolves the user successfully completed the interaction. If you receive a rejection it means they cancelled it.
+Shows a component of your choice inside the modal.
 
 {{docs/modals/prompts/method-show}}
 
@@ -44,5 +51,5 @@ The component that you passed in will receive three arguments:
 
 - data {object} - The data you provided to the show method.
 - modal {object} - The context data yielded by the wrapping `<Modal>`.
-- accept {closure-action} - Closes the modal and resolve the prompt as a success.
-- cancel {closure-action} - Closes the modal and rejects the prompt as unsuccessful.
+- accept {closure-action} - Closes the modal and resolve the prompt with a status of `resolved`.
+- cancel {closure-action} - Closes the modal and rejects the prompt with a status of `rejected`.

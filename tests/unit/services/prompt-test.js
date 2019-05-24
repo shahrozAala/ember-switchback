@@ -33,11 +33,32 @@ module('Unit | Service | prompt', function(hooks) {
     assert.dom('[data-test-modal]').exists({ count: 2 });
   });
 
+  test('Custom data passed through', async function(assert) {
+    assert.expect(3);
+    let prompt = this.owner.lookup('service:prompt');
+
+    await render(hbs`
+      <Switchback />
+    `);
+
+    prompt
+      .show('prompt-content', undefined, {})
+      .then(({ status, response }) => {
+        assert.equal(status, 'resolved', 'Promise is resolved');
+        assert.equal(response[0].value, 'test-data', 'Custom data gets passed through');
+        assert.equal(response[1], 'test-data2', 'Custom data gets passed through');
+      })
+      .catch(() => {
+        assert.ok(false, 'There was an error');
+      });
+
+    await settled();
+    await click('[data-test-accept]');
+  });
+
   test('Prompts accepting works', async function(assert) {
     assert.expect(1);
-
     let prompt = this.owner.lookup('service:prompt');
-    let value;
 
     await render(hbs`
       <Switchback />
@@ -46,16 +67,14 @@ module('Unit | Service | prompt', function(hooks) {
     prompt
       .show('prompt-content', undefined, {})
       .then(response => {
-        value = response;
+        assert.equal(response.status, 'resolved', 'Prompt status is correct');
       })
       .catch(() => {
-        assert.ok(false, 'Prompt is not supposed to return cancelled');
+        assert.ok(false, 'There was an error');
       });
 
     await settled();
     await click('[data-test-accept]');
-
-    assert.ok(value === 'accepted');
   });
 
   test('Prompts cancelling works', async function(assert) {
@@ -69,11 +88,11 @@ module('Unit | Service | prompt', function(hooks) {
 
     prompt
       .show('prompt-content', undefined, {})
-      .then(() => {
-        assert.ok(false, 'Prompt is not supposed to return accepted');
+      .then(response => {
+        assert.equal(response.status, 'rejected', 'Prompt status is correct');
       })
-      .catch(error => {
-        assert.ok(error === 'cancelled', 'Prompt was cancelled');
+      .catch(() => {
+        assert.ok(false, 'There was an error');
       });
 
     await settled();
@@ -107,11 +126,11 @@ module('Unit | Service | prompt', function(hooks) {
           maxWidth: 30,
         },
       )
-      .then(() => {
-        assert.ok(true, 'Prompt is not supposed to return accepted');
+      .then(response => {
+        assert.equal(response.status, 'rejected', 'Prompt status is correct');
       })
-      .catch(error => {
-        assert.ok(error === 'cancelled', 'Prompt was cancelled');
+      .catch(() => {
+        assert.ok(false, 'Prompt has an error');
       });
 
     await settled();
@@ -147,8 +166,11 @@ module('Unit | Service | prompt', function(hooks) {
           maxWidth: 30,
         },
       )
-      .then(() => {
-        assert.ok(true, 'Prompt has been closed');
+      .then(response => {
+        assert.equal(response.status, 'resolved', 'Prompt status is correct');
+      })
+      .catch(() => {
+        assert.ok(false, 'Prompt has an error');
       });
 
     await settled();

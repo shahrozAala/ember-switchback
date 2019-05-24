@@ -8,13 +8,18 @@ export default class PromptsMethodShowComponent extends Component {
 
   @action
   async showPrompt() {
-    try {
-      await this.prompt.show('prompt-content', undefined, {
-        minWidth: 20,
-        maxWidth: 30,
-      });
-    } catch (error) {
-      return;
+    let { status, response } = await this.prompt.show('prompt-content', undefined, {
+      minWidth: 20,
+      maxWidth: 30,
+    });
+
+    if (status === 'resolved') {
+      // User accepted
+      alert(response[0].value);
+    }
+
+    if (status === 'rejected') {
+      // User cancelled
     }
   }
 }

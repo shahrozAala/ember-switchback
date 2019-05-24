@@ -20,15 +20,15 @@ export default class PromptService extends Service {
    **/
   show(component, data, options) {
     let accept, cancel;
-    let promise = new EmberPromise((resolve, reject) => {
-      accept = (...options) => {
+    let promise = new EmberPromise(resolve => {
+      accept = (...response) => {
         this.removeFromRegistry(prompt);
-        resolve(...options);
+        resolve({ status: 'resolved', response: response });
       };
 
-      cancel = (...options) => {
+      cancel = (...response) => {
         this.removeFromRegistry(prompt);
-        reject(...options);
+        resolve({ status: 'rejected', response: response });
       };
     });
 
