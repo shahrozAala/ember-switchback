@@ -2,7 +2,8 @@
   @tagName={{or @tagName "li"}}
   @padding={{or @padding "all-1"}}
   @margin={{@margin}}
-  class={{@class}}>
+  class={{@class}}
+  ...attributes>
 
   {{yield (hash
       Like=(component "like"
