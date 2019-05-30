@@ -1,6 +1,6 @@
 {
   "name": "@outdoorsyco/ember-switchback",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "The Outdoorsy design system and component library.",
   "keywords": [
     "ember-addon"
@@ -15,6 +15,7 @@
   "scripts": {
     "build": "ember build",
     "start": "ember serve",
+    "lint": "yarn lint:js && yarn lint:hbs && yarn lint:css",
     "lint:hbs": "ember-template-lint .",
     "lint:js": "eslint .",
     "lint:js-fix": "yarn lint:js --fix",

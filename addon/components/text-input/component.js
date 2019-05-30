@@ -1,5 +1,4 @@
 import FormInput from '../form-input/component';
-import { guidFor } from '@ember/object/internals';
 
 /**
  * An text input
@@ -9,8 +8,4 @@ import { guidFor } from '@ember/object/internals';
  * ```
  * @public
  */
-export default class TextInput extends FormInput {
-  get datalistId() {
-    return `${guidFor(this)}--datalist`;
-  }
-}
+export default class TextInput extends FormInput {}

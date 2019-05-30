@@ -2,7 +2,7 @@ version: 2.1
 references:
   - &container_config
     docker:
-      - image: circleci/node:10.15.2-browsers
+      - image: circleci/node:10.15-browsers
         environment:
           JOBS: 2
     working_directory: ~/ember-switchback

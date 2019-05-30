@@ -26,3 +26,5 @@
 .DS_Store
 package-lock.json
 jsconfig.json
+
+.vscode/settings.json

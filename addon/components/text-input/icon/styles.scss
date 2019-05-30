@@ -1,0 +1,25 @@
+@value gray400 from "@outdoorsyco/ember-switchback/styles/color";
+
+.Icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  color: gray400;
+  padding-right: 0.65rem;
+
+  svg {
+    fill: currentColor;
+  }
+}
+
+/* Sizes */
+.Icon[data-size=medium] svg {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.Icon[data-size=large] svg {
+  height: 1.75rem;
+  width: 1.75rem;
+}

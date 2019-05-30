@@ -9,10 +9,17 @@
   data-focused={{to-string this.inputHasFocus}}
   data-errored={{to-string this.isErrored}}
   data-disabled={{@disabled}}>
+
+  {{#unless this.textarea}}
+    {{yield (hash
+      Icon=(component "text-input/icon" size=(or @size "medium"))
+    )}}
+  {{/unless}}
+
   {{#if this.textarea}}
     <textarea
       id={{or @id @inputId}}
-      aria-errormessage={{if this.errorId this.errorId}}
+      aria-errormessage={{if this.showValidationErrors this.errorId}}
       aria-invalid={{to-string this.isErrored}}
       aria-required={{if @requirements.required "true" "false"}}
       aria-label={{@label}}
@@ -24,8 +31,7 @@
   {{else}}
     <input
       id={{or @id @inputId}}
-      list={{if hasBlock this.datalistId}}
-      aria-errormessage={{if this.errorId this.errorId}}
+      aria-errormessage={{if this.showValidationErrors this.errorId}}
       aria-invalid={{to-string this.isErrored}}
       aria-required={{if @requirements.required "true" "false"}}
       aria-label={{@label}}
@@ -47,10 +53,4 @@
     id={{this.errorId}}>
     {{this.validationErrors.firstObject.message}}
   </InputError>
-
-  {{#if this.hasBlock}}
-    <datalist id={{this.datalistId}}>
-      {{yield}}
-    </datalist>
-  {{/if}}
 </div>
