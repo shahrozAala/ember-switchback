@@ -79,10 +79,10 @@ jobs:
       - add_ssh_keys:
           fingerprints:
             - "bf:20:c9:88:bc:66:9f:31:10:da:15:47:f3:62:9b:47"
+      - *known_hosts
       - *npm_rc
       - *git_config
       - run: mkdir -p ~/.ssh
-      - *known_hosts
       - run:
           name: Deploy Documentation
           command: yarn deploy:docs
