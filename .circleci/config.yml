@@ -45,8 +45,6 @@ jobs:
     <<: *container_config
     steps:
       - checkout
-      - run: tmp=$(mktemp)
-      - run: echo $CIRCLE_TAG # jq ".[\"version\"]=\"${CIRCLE_TAG/v/''}\"" package.json > "$tmp" && mv "$tmp" package.json
       - save_cache:
           key: v4-repo-{{ .Branch }}-{{ .Revision }}
           paths:
