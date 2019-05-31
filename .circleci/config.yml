@@ -40,10 +40,10 @@ references:
         git config user.name "$BOT_GH_NAME" > /dev/null 2>&1
 
 jobs:
+
   checkout_code:
     <<: *container_config
     steps:
-      - *restore_repo
       - checkout
       - run: git fetch --tags
       - save_cache:
@@ -133,6 +133,19 @@ jobs:
 workflows:
   version: 2
 
+  can_fail:
+    jobs:
+      - checkout_code
+      - lint:
+          requires:
+            - checkout_code
+      - test-release:
+          requires:
+            - lint
+      - test-beta:
+          requires:
+            - lint
+
   must_pass:
     jobs:
       - checkout_code:
@@ -168,16 +181,3 @@ workflows:
               only: /^v.*/
             branches:
               ignore: /.*/
-
-  can_fail:
-    jobs:
-      - checkout_code
-      - lint:
-          requires:
-            - checkout_code
-      - test-release:
-          requires:
-            - lint
-      - test-beta:
-          requires:
-            - lint
