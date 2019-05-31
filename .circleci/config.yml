@@ -45,7 +45,6 @@ jobs:
     <<: *container_config
     steps:
       - checkout
-      - run: git fetch --tags
       - save_cache:
           key: v4-repo-{{ .Branch }}-{{ .Revision }}
           paths:
