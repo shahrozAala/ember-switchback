@@ -45,6 +45,8 @@ jobs:
     <<: *container_config
     steps:
       - checkout
+      - run: tmp=$(mktemp)
+      - run: echo $CIRCLE_TAG # jq ".[\"version\"]=\"${CIRCLE_TAG/v/''}\"" package.json > "$tmp" && mv "$tmp" package.json
       - save_cache:
           key: v4-repo-{{ .Branch }}-{{ .Revision }}
           paths:
@@ -67,8 +69,6 @@ jobs:
       - *git_config
       - run: mkdir -p ~/.ssh
       - *known_hosts
-      - run: tmp=$(mktemp)
-      - run: jq '.["version"]="${CIRCLE_TAG/v/''}"' package.json > "$tmp" && mv "$tmp" package.json
       - run:
           name: NPM PUBLISH
           command: npm publish
@@ -78,7 +78,9 @@ jobs:
     steps:
       - *restore_repo
       - *restore_node_modules
-      - add_ssh_keys
+      - add_ssh_keys:
+          fingerprints:
+            - 	bf:20:c9:88:bc:66:9f:31:10:da:15:47:f3:62:9b:47
       - *npm_rc
       - *git_config
       - run: mkdir -p ~/.ssh
