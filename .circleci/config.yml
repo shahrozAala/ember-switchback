@@ -76,6 +76,7 @@ jobs:
     steps:
       - *restore_repo
       - *restore_node_modules
+      - add_ssh_keys
       - *npm_rc
       - *git_config
       - run: mkdir -p ~/.ssh
