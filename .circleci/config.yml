@@ -4,21 +4,21 @@ references:
     docker:
       - image: circleci/node:10.15-browsers
         environment:
-          JOBS: 2
+          JOBS: "2"
     working_directory: ~/ember-switchback
 
   - &restore_repo
     restore_cache:
       keys:
-        - v3-repo-{{ .Branch }}-{{ .Revision }}
-        - v3-repo-{{ .Branch }}
-        - v3-repo
+        - v4-repo-{{ .Branch }}-{{ .Revision }}
+        - v4-repo-{{ .Branch }}
+        - v4-repo
 
   - &restore_node_modules
     restore_cache:
       keys:
-        - v3-dependencies-{{ checksum "yarn.lock" }}
-        - v3-dependencies
+        - v4-dependencies-{{ checksum "yarn.lock" }}
+        - v4-dependencies
 
   - &npm_rc
     run:
@@ -47,7 +47,7 @@ jobs:
       - checkout
       - run: git fetch --tags
       - save_cache:
-          key: v3-repo-{{ .Branch }}-{{ .Revision }}
+          key: v4-repo-{{ .Branch }}-{{ .Revision }}
           paths:
             - .
       - *npm_rc
@@ -55,7 +55,7 @@ jobs:
       - *known_hosts
       - run: yarn install
       - save_cache:
-          key: v3-dependencies-{{ checksum "yarn.lock" }}
+          key: v4-dependencies-{{ checksum "yarn.lock" }}
           paths:
             - node_modules
 
@@ -66,7 +66,7 @@ jobs:
       - *restore_node_modules
       - *npm_rc
       - *git_config
-      - run: mkdir ~/.ssh
+      - run: mkdir -p ~/.ssh
       - *known_hosts
       - run:
           name: NPM PUBLISH
@@ -79,7 +79,7 @@ jobs:
       - *restore_node_modules
       - *npm_rc
       - *git_config
-      - run: mkdir ~/.ssh
+      - run: mkdir -p ~/.ssh
       - *known_hosts
       - run:
           name: Deploy Documentation
