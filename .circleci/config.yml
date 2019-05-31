@@ -67,6 +67,8 @@ jobs:
       - *git_config
       - run: mkdir -p ~/.ssh
       - *known_hosts
+      - run: tmp=$(mktemp)
+      - run: jq '.["version"]="${CIRCLE_TAG/v/''}"' package.json > "$tmp" && mv "$tmp" package.json
       - run:
           name: NPM PUBLISH
           command: npm publish
@@ -160,12 +162,13 @@ workflows:
               only: /^v.*/
       - test-default:
           requires:
-            - lint
+            - checkout_code
           filters:
             tags:
               only: /^v.*/
       - deploy_master:
           requires:
+            - lint
             - test-default
           filters:
             tags:
@@ -174,8 +177,8 @@ workflows:
               ignore: /.*/
       - deploy_docs:
           requires:
+            - lint
             - test-default
-            - deploy_master
           filters:
             tags:
               only: /^v.*/
