@@ -1,0 +1,14 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="select-basic-usage.hbs"}}
+    <Select
+      @value={{this.value}}
+      @options={{this.options}}
+      @searchField="name"
+      @placeholder="Select a country" as |option|>
+      {{option.name}}
+    </Select>
+  {{/demo.example}}
+
+  {{demo.snippet "select-basic-usage.hbs"}}
+{{/docs-demo}}
+

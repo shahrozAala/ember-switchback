@@ -2,12 +2,14 @@
   local-class="Fieldset"
   data-margin={{@margin}}
   ...attributes>
-  {{yield (hash
-    group=this
-    registerInput=(action this.registerInput)
-    unregisterInput=(action this.unregisterInput)
-    Row=(component "fieldset/row")
-  )}}
+  <div>
+    {{yield (hash
+      group=this
+      registerInput=(action this.registerInput)
+      unregisterInput=(action this.unregisterInput)
+      Row=(component "fieldset/row")
+    )}}
+  </div>
 
   <InputError
     @showWhen={{this.validationError}}>

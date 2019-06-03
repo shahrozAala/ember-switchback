@@ -7,6 +7,9 @@ export default class FieldsetBasicUsageComponent extends Component {
   @tracked email;
   @tracked password;
 
+  @tracked value;
+  @tracked options = ['Canada', 'United Sates', 'Mexico'];
+
   @task
   onSubmit = function*() {
     yield timeout(1000);

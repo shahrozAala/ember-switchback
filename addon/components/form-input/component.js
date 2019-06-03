@@ -48,6 +48,13 @@ export default class FormInput extends Component {
   inputId = `${guidFor(this)}--input`;
 
   /**
+   * If there is a selector window open. Helps to maintain the focus appearance
+   * even if the element does truly have focus as long as the selector window
+   * is open.
+   */
+  selectorIsVisible = false;
+
+  /**
    * If the input should be shown as errored.
    */
   @tracked('isInvalid', 'isTouched')
@@ -194,7 +201,6 @@ export default class FormInput extends Component {
    * See focusReceived for usage.
    *
    * @method focusOut
-   * @param {boolean} selectorIsVisible If there is a selector, is it being shown or not?
    */
   @task
   focusOut = function*() {
@@ -205,11 +211,9 @@ export default class FormInput extends Component {
      */
     yield timeout(8);
 
-    let selectorIsVisible = arguments.length > 1 ? arguments[0] : false;
-
     // If it is a compound component with a selector popover we should pretend
     // focus is maintained while the selector is open
-    if (selectorIsVisible) {
+    if (this.selectorIsVisible) {
       return;
     }
 

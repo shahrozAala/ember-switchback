@@ -32,6 +32,17 @@
             @label="CVV"
             placeholder="CVV" />
         </g.Row>
+        <g.Row>
+          <Select
+            @value={{this.value}}
+            @form={{f}}
+            @group={{g}}
+            @options={{this.options}}
+            @placeholder="Country"
+            @requirements={{hash required=true}} as |option|>
+            {{option}}
+          </Select>
+        </g.Row>
       </Fieldset>
 
       <Button

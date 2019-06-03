@@ -40,6 +40,7 @@ Router.map(function() {
       this.route('textarea');
       this.route('checkbox');
       this.route('radioset');
+      this.route('select');
     });
 
     this.route('modals', function() {

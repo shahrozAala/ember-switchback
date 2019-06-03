@@ -1,0 +1,33 @@
+<div
+  local-class="Select"
+  data-input="true"
+  data-margin={{@margin}}
+  data-size={{or @size "medium"}}
+  data-max-width={{@maxWidth}}
+  data-focused={{to-string this.inputHasFocus}}
+  data-errored={{to-string this.isErrored}}
+  data-disabled={{@disabled}}
+  ...attributes>
+
+  <PowerSelect
+    @selected={{@value}}
+    @options={{@options}}
+    @placeholder={{@placeholder}}
+    @searchField={{@searchField}}
+    @disabled={{@disabled}}
+    @noMatchesMessage={{this.noMatchesMessage}}
+    @destination="switchback-select"
+    @onchange={{or @onChange (action (mut @value))}}
+    @onfocus={{perform this.focusIn}}
+    @onblur={{perform this.focusOut}}
+    @onopen={{action (mut this.selectorIsVisible) true}}
+    @onclose={{action (mut this.selectorIsVisible) false}} as |option|>
+    {{yield option}}
+  </PowerSelect>
+
+  <InputError
+    @showWhen={{this.showValidationErrors}}
+    id={{this.errorId}}>
+    {{this.validationErrors.firstObject.message}}
+  </InputError>
+</div>

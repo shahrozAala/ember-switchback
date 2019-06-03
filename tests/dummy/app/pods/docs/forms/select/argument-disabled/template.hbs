@@ -1,0 +1,14 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="select-argument-disabled.hbs"}}
+    <Select
+      @value={{this.value}}
+      @disabled={{true}}
+      @options={{array "Canada" "United States" "Mexico"}}
+      @placeholder="Select a country" as |option|>
+      {{option}}
+    </Select>
+  {{/demo.example}}
+
+  {{demo.snippet "select-argument-disabled.hbs"}}
+{{/docs-demo}}
+

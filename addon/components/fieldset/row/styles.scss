@@ -2,40 +2,34 @@
   display: flex;
 
     /* First Column */
-  [data-input=true]:not(:last-of-type) {
+  [data-input=true]:not(:last-child) {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
 
   /* Not First Column */
-  [data-input=true]:not(:first-of-type) {
+  [data-input=true]:not(:first-child) {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
     margin-left: -1px;
   }
 
   /* First Row */
-  &:not(:last-of-type) [data-input=true] {
+  &:not(:last-child) [data-input=true] {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
 
   /* Not First Row */
-  &:not(:first-of-type) [data-input=true] {
+  &:not(:first-child) [data-input=true] {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
     margin-top: -1px;
   }
 
-  /**
-    * Fix for a browser bug where the bottom corners are square when
-    * in an errored state.
-    */
-  &:not(:first-of-type) [data-input=true]:first-of-type {
-    border-bottom-left-radius: 0.4rem !important;
-  }
 
-  &:not(:first-of-type) [data-input=true]:last-of-type {
-    border-bottom-right-radius: 0.4rem !important;
+  /* Not first or last row */
+  &:not(:first-child):not(:last-child) [data-input=true] {
+    border-radius: 0px;
   }
 }
