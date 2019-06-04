@@ -1,6 +1,8 @@
+/* autoprefixer grid: autoplace */
 .Option {
   display: grid;
   grid-template-columns: 2rem auto;
+  grid-template-areas: "radio label";
   cursor: pointer;
   box-sizing: border-box;
   outline: none;
@@ -13,6 +15,7 @@
 @value gray300 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 .radio {
+  grid-area: radio;
   display: flex;
   width: 1.375rem;
   height: 1.375rem;
@@ -37,6 +40,10 @@
     opacity: 0;
     transition: transform 0.3s, opacity 0.3s;
   }
+}
+
+.label {
+  grid-area: label;
 }
 
 /* Hover */
