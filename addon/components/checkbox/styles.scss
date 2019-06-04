@@ -1,7 +1,9 @@
+/* autoprefixer grid: autoplace */
 .Checkbox {
   position: relative;
   display: grid;
   grid-template-columns: 2rem auto;
+  grid-template-areas: "box label";
   cursor: pointer;
   box-sizing: border-box;
   outline: none;
@@ -14,7 +16,7 @@
 @value gray300 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 .box {
-  display: flex;
+  grid-area: box;
   width: 1.375rem;
   height: 1.375rem;
   border-radius: 0.25rem;
@@ -23,19 +25,23 @@
   border: solid 1px gray300;
   transition: border 0.3s, box-shadow 0.3s;
   box-sizing: border-box;
-  align-items: center;
-  justify-content: center;
   transform: translateY(-1px);
   color: brand500;
 
   svg {
     width: 65%;
     height: 65%;
+    left: 17.5%;
+    top: 17.5%;
     position: absolute;
     opacity: 0;
     transform: scale(0.1);
     transition: transform 0.3s, opacity 0.3s;
   }
+}
+
+.label {
+  grid-area: label;
 }
 
 /* Hover */
