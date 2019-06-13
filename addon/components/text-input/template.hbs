@@ -26,6 +26,7 @@
       rows="5"
       oninput={{action (mut @value) value="target.value"}}
       ...attributes
+      value={{@value}}
       onfocus={{perform this.focusIn}}
       onblur={{perform this.focusOut}} />
   {{else}}
