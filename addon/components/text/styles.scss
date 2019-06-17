@@ -1,8 +1,9 @@
 /* stylelint-disable selector-pseudo-class-no-unknown */
 :global(.docs-md ) .Text {
-  margin: 0; /* ember-addon-docs override */
+  margin-bottom: 0; /* ember-addon-docs override */
 }
 
 .Text {
   position: relative;
+  margin: 0;
 }

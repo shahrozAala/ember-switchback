@@ -1,0 +1,9 @@
+/* stylelint-disable font-family-no-missing-generic-family-keyword */
+
+@value font400 from "@outdoorsyco/ember-switchback/styles/typography";
+
+.Heading {
+  font: font400;
+  font-weight: 600;
+  margin: 0;
+}

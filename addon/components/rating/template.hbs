@@ -12,7 +12,9 @@
   </div>
 
   {{#if @count}}
-    <Text @textStyle="subtle" aria-hidden="true">
+    <Text
+      @textStyle={{or @textStyle "subtle"}}
+      aria-hidden="true">
       ({{@count}})
     </Text>
   {{/if}}

@@ -1,0 +1,64 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+
+@value sm, md from "@outdoorsyco/ember-switchback/styles/breakpoints";
+
+/* stylelint-disable */
+$map: (
+  0: 0,
+  0.25: 0\.25,
+  0.5: 0\.5,
+  0.75: 0\.75,
+  1: 1,
+  1.5: 1\.5,
+  2: 2,
+  2.5: 2\.5,
+  3: 3,
+  3.5: 3\.5,
+  4: 4,
+  5: 5,
+  6: 6,
+  7: 7,
+  8: 8,
+  9: 9,
+  10: 10,
+  11: 11,
+  12: 12,
+  13: 13,
+  14: 14,
+  15: 15
+);
+/* stylelint-enable */
+
+@each $size, $attr in $map {
+  :global(.padding-all-#{$attr})     { padding: #{$size}rem;         }
+  :global(.padding-x-#{$attr})       { padding-left: #{$size}rem; padding-right: #{$size}rem;  }
+  :global(.padding-y-#{$attr})       { padding-top: #{$size}rem;  padding-bottom: #{$size}rem; }
+  :global(.padding-top-#{$attr})     { padding-top: #{$size}rem;     }
+  :global(.padding-right-#{$attr})   { padding-right: #{$size}rem;   }
+  :global(.padding-bottom-#{$attr})  { padding-bottom: #{$size}rem;  }
+  :global(.padding-left-#{$attr})    { padding-left: #{$size}rem;    }
+}
+
+@media (max-width: md) {
+  @each $size, $attr in $map {
+    :global(.padding-md\:all-#{$attr})     { padding: #{$size}rem;         }
+    :global(.padding-md\:x-#{$attr})       { padding-left: #{$size}rem; padding-right: #{$size}rem;  }
+    :global(.padding-md\:y-#{$attr})       { padding-top: #{$size}rem;  padding-bottom: #{$size}rem; }
+    :global(.padding-md\:top-#{$attr})     { padding-top: #{$size}rem;     }
+    :global(.padding-md\:right-#{$attr})   { padding-right: #{$size}rem;   }
+    :global(.padding-md\:bottom-#{$attr})  { padding-bottom: #{$size}rem;  }
+    :global(.padding-md\:left-#{$attr})    { padding-left: #{$size}rem;    }
+  }
+}
+
+@media (max-width: sm) {
+  @each $size, $attr in $map {
+    :global(.padding-sm\:all-#{$attr})     { padding: #{$size}rem;         }
+    :global(.padding-sm\:x-#{$attr})       { padding-left: #{$size}rem; padding-right: #{$size}rem;  }
+    :global(.padding-sm\:y-#{$attr})       { padding-top: #{$size}rem;  padding-bottom: #{$size}rem; }
+    :global(.padding-sm\:top-#{$attr})     { padding-top: #{$size}rem;     }
+    :global(.padding-sm\:right-#{$attr})   { padding-right: #{$size}rem;   }
+    :global(.padding-sm\:bottom-#{$attr})  { padding-bottom: #{$size}rem;  }
+    :global(.padding-sm\:left-#{$attr})    { padding-left: #{$size}rem;    }
+  }
+}

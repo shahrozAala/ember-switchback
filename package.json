@@ -1,6 +1,6 @@
 {
   "name": "@outdoorsyco/ember-switchback",
-  "version": "3.2.2",
+  "version": "3.2.3-alpha.1",
   "description": "The Outdoorsy design system and component library.",
   "keywords": [
     "ember-addon"
@@ -82,7 +82,7 @@
     "ember-resolver": "^5.1.1",
     "ember-source": "~3.7.3",
     "ember-source-channel-url": "^1.1.0",
-    "ember-template-lint": "^1.1.0",
+    "ember-template-lint": "^1.2.0",
     "ember-try": "^1.0.0",
     "eslint": "^5.15.3",
     "eslint-config-prettier": "^4.1.0",

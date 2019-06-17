@@ -14,5 +14,4 @@ import { tracked } from 'sparkles-component';
  */
 export default class P extends Text {
   @tracked tagName = 'p';
-  @tracked textStyle = 'default';
 }

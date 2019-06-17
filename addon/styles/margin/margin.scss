@@ -1,0 +1,112 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+
+@value sm, md from "@outdoorsyco/ember-switchback/styles/breakpoints";
+
+/* stylelint-disable */
+$map: (
+  0: 0,
+  0.25: 0\.25,
+  0.5: 0\.5,
+  0.75: 0\.75,
+  1: 1,
+  1.5: 1\.5,
+  2: 2,
+  2.5: 2\.5,
+  3: 3,
+  3.5: 3\.5,
+  4: 4,
+  5: 5,
+  6: 6,
+  7: 7,
+  8: 8,
+  9: 9,
+  10: 10,
+  11: 11,
+  12: 12,
+  13: 13,
+  14: 14,
+  15: 15
+);
+/* stylelint-enable */
+
+@each $size, $attr in $map {
+  :global(.margin-all-#{$attr})     { margin: #{$size}rem;         }
+  :global(.margin-x-#{$attr})       { margin-left: #{$size}rem; margin-right: #{$size}rem;  }
+  :global(.margin-y-#{$attr})       { margin-top: #{$size}rem;  margin-bottom: #{$size}rem; }
+  :global(.margin-top-#{$attr})     { margin-top: #{$size}rem;     }
+  :global(.margin-right-#{$attr})   { margin-right: #{$size}rem;   }
+  :global(.margin-bottom-#{$attr})  { margin-bottom: #{$size}rem;  }
+  :global(.margin-left-#{$attr})    { margin-left: #{$size}rem;    }
+
+  :global(.margin--all-#{$attr})     { margin: -#{$size}rem;       }
+  :global(.margin--x-#{$attr})       { margin-left: -#{$size}rem; margin-right: -#{$size}rem;  }
+  :global(.margin--y-#{$attr})       { margin-top: -#{$size}rem;  margin-bottom: -#{$size}rem; }
+  :global(.margin--top-#{$attr})     { margin-top: -#{$size}rem;   }
+  :global(.margin--right-#{$attr})   { margin-right: -#{$size}rem; }
+  :global(.margin--bottom-#{$attr})  { margin-bottom: -#{$size}rem;}
+  :global(.margin--left-#{$attr})    { margin-left: -#{$size}rem;  }
+}
+
+:global(.margin-all-auto)     { margin: auto;         }
+:global(.margin-x-auto)       { margin-left: auto; margin-right: auto; }
+:global(.margin-y-auto)       { margin: auto 0;       }
+:global(.margin-top-auto)     { margin-top: auto;     }
+:global(.margin-right-auto)   { margin-right: auto;   }
+:global(.margin-bottom-auto)  { margin-bottom: auto;  }
+:global(.margin-left-auto)    { margin-left: auto;    }
+
+@media (max-width: md) {
+  @each $size, $attr in $map {
+    :global(.margin-md\:all-#{$attr})     { margin: #{$size}rem;         }
+    :global(.margin-md\:x-#{$attr})       { margin-left: #{$size}rem; margin-right: #{$size}rem;  }
+    :global(.margin-md\:y-#{$attr})       { margin-top: #{$size}rem;  margin-bottom: #{$size}rem; }
+    :global(.margin-md\:top-#{$attr})     { margin-top: #{$size}rem;     }
+    :global(.margin-md\:right-#{$attr})   { margin-right: #{$size}rem;   }
+    :global(.margin-md\:bottom-#{$attr})  { margin-bottom: #{$size}rem;  }
+    :global(.margin-md\:left-#{$attr})    { margin-left: #{$size}rem;    }
+
+    :global(.margin-md\:-all-#{$attr})     { margin: -#{$size}rem;       }
+    :global(.margin-md\:-x-#{$attr})       { margin-left: -#{$size}rem; margin-right: -#{$size}rem;  }
+    :global(.margin-md\:-y-#{$attr})       { margin-top: -#{$size}rem;  margin-bottom: -#{$size}rem; }
+    :global(.margin-md\:-top-#{$attr})     { margin-top: -#{$size}rem;   }
+    :global(.margin-md\:-right-#{$attr})   { margin-right: -#{$size}rem; }
+    :global(.margin-md\:-bottom-#{$attr})  { margin-bottom: -#{$size}rem;}
+    :global(.margin-md\:-left-#{$attr})    { margin-left: -#{$size}rem;  }
+  }
+
+  :global(.margin-md\:all-auto)     { margin: auto;         }
+  :global(.margin-md\:x-auto)       { margin-left: auto; margin-right: auto; }
+  :global(.margin-md\:y-auto)       { margin: auto 0;       }
+  :global(.margin-md\:top-auto)     { margin-top: auto;     }
+  :global(.margin-md\:right-auto)   { margin-right: auto;   }
+  :global(.margin-md\:bottom-auto)  { margin-bottom: auto;  }
+  :global(.margin-md\:left-auto)    { margin-left: auto;    }
+}
+
+@media (max-width: sm) {
+  @each $size, $attr in $map {
+    :global(.margin-sm\:all-#{$attr})     { margin: #{$size}rem;         }
+    :global(.margin-sm\:x-#{$attr})       { margin-left: #{$size}rem; margin-right: #{$size}rem;  }
+    :global(.margin-sm\:y-#{$attr})       { margin-top: #{$size}rem;  margin-bottom: #{$size}rem; }
+    :global(.margin-sm\:top-#{$attr})     { margin-top: #{$size}rem;     }
+    :global(.margin-sm\:right-#{$attr})   { margin-right: #{$size}rem;   }
+    :global(.margin-sm\:bottom-#{$attr})  { margin-bottom: #{$size}rem;  }
+    :global(.margin-sm\:left-#{$attr})    { margin-left: #{$size}rem;    }
+
+    :global(.margin-sm\:-all-#{$attr})     { margin: -#{$size}rem;       }
+    :global(.margin-sm\:-x-#{$attr})       { margin-left: -#{$size}rem; margin-right: -#{$size}rem;  }
+    :global(.margin-sm\:-y-#{$attr})       { margin-top: -#{$size}rem;  margin-bottom: -#{$size}rem; }
+    :global(.margin-sm\:-top-#{$attr})     { margin-top: -#{$size}rem;   }
+    :global(.margin-sm\:-right-#{$attr})   { margin-right: -#{$size}rem; }
+    :global(.margin-sm\:-bottom-#{$attr})  { margin-bottom: -#{$size}rem;}
+    :global(.margin-sm\:-left-#{$attr})    { margin-left: -#{$size}rem;  }
+  }
+
+  :global(.margin-sm\:all-auto)     { margin: auto;         }
+  :global(.margin-sm\:x-auto)       { margin-left: auto; margin-right: auto; }
+  :global(.margin-sm\:y-auto)       { margin: auto 0;       }
+  :global(.margin-sm\:top-auto)     { margin-top: auto;     }
+  :global(.margin-sm\:right-auto)   { margin-right: auto;   }
+  :global(.margin-sm\:bottom-auto)  { margin-bottom: auto;  }
+  :global(.margin-sm\:left-auto)    { margin-left: auto;    }
+}

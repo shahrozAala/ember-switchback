@@ -1,0 +1,18 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+
+
+@value raisedShadow100, raisedShadow200, raisedShadow300, raisedShadow400, raisedShadow500, raisedShadow600 from "@outdoorsyco/ember-switchback/styles/shadow";
+
+:global(.background-shadow100) { box-shadow: raisedShadow100; }
+:global(.background-shadow200) { box-shadow: raisedShadow200; }
+:global(.background-shadow300) { box-shadow: raisedShadow300; }
+:global(.background-shadow400) { box-shadow: raisedShadow400; }
+:global(.background-shadow500) { box-shadow: raisedShadow500; }
+:global(.background-shadow600) { box-shadow: raisedShadow600; }
+
+:global(.background-hover\:shadow100:hover) { box-shadow: raisedShadow100; }
+:global(.background-hover\:shadow200:hover) { box-shadow: raisedShadow200; }
+:global(.background-hover\:shadow300:hover) { box-shadow: raisedShadow300; }
+:global(.background-hover\:shadow400:hover) { box-shadow: raisedShadow400; }
+:global(.background-hover\:shadow500:hover) { box-shadow: raisedShadow500; }
+:global(.background-hover\:shadow600:hover) { box-shadow: raisedShadow600; }

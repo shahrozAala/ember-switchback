@@ -1,0 +1,16 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+
+:global(.text-uppercase)     {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+:global(.text-capitalize)     {
+  text-transform: capitalize;
+}
+
+:global(.text-ellipsis) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

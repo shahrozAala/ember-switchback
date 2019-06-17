@@ -10,6 +10,7 @@ export default class ColorsController extends Controller {
       if (key.slice(-3) > 0 && key.includes('font')) {
         types.push({
           level: key.slice(-3),
+          size: headingScales[key].match(/(\d.[px])\w/g)[0],
           font: headingScales[key],
         });
       }

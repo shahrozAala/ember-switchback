@@ -1,0 +1,167 @@
+/* stylelint-disable font-family-no-missing-generic-family-keyword */
+/* stylelint-disable selector-pseudo-class-no-unknown */
+
+/**
+* subtle
+*/
+@value font100 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray700 from "@outdoorsyco/ember-switchback/styles/color";
+:global(.text-pre-subtle) {
+  font: font100;
+  color: gray700;
+}
+
+/**
+* link
+*/
+@value brand600, brand700 from "theme";
+:global(.text-pre-link) {
+  color: brand600;
+  transition: color 0.3s;
+  cursor: pointer;
+
+  &:hover {
+    color: brand700;
+  }
+}
+
+/**
+* Instructions
+*/
+@value font200 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray700 from "@outdoorsyco/ember-switchback/styles/color";
+:global(.text-pre-instructions) {
+  font: font200;
+  color: gray700;
+}
+
+/**
+ * headings
+ */
+@value font200 from "@outdoorsyco/ember-switchback/styles/typography";
+@value brand400 from theme;
+:global(.text-pre-heading100) {
+  font: font200;
+  text-transform: uppercase;
+  letter-spacing: 0.025rem;
+  font-weight: 600;
+  color: brand400;
+  transition: color 0.3s;
+}
+
+@value font200 from "@outdoorsyco/ember-switchback/styles/typography";
+:global(.text-pre-heading200) {
+  font: font200;
+  font-weight: 600;
+}
+
+@value font300 from "@outdoorsyco/ember-switchback/styles/typography";
+:global(.text-pre-heading300) {
+  font: font300;
+  font-weight: 600;
+}
+
+@value font400 from "@outdoorsyco/ember-switchback/styles/typography";
+:global(.text-pre-heading400) {
+  font: font400;
+  font-weight: 600;
+}
+
+@value font500 from "@outdoorsyco/ember-switchback/styles/typography";
+:global(.text-pre-heading500) {
+  font: font500;
+  font-weight: 600;
+}
+
+@value font700 from "@outdoorsyco/ember-switchback/styles/typography";
+:global(.text-pre-heading600) {
+  font: font700;
+  font-weight: 600;
+}
+
+/**
+* Thin
+*/
+
+@value font100 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray700 from "@outdoorsyco/ember-switchback/styles/color";
+:global(.text-pre-thin-xsm) {
+  font: font100;
+  font-weight: 300;
+  color: gray700;
+}
+
+@value font300 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray700, gray800 from "@outdoorsyco/ember-switchback/styles/color";
+:global(.text-pre-thin-sm) {
+  font: font300;
+  font-weight: 300;
+  color: gray700;
+
+  strong {
+    font-weight: 500;
+    color: gray800;
+  }
+}
+
+@value font400 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray700, gray800 from "@outdoorsyco/ember-switchback/styles/color";
+:global(.text-pre-thin-md) {
+  font: font400;
+  font-weight: 300;
+  color: gray700;
+
+  strong {
+    font-weight: 500;
+    color: gray800;
+  }
+}
+
+@value font500 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray700, gray800 from "@outdoorsyco/ember-switchback/styles/color";
+:global(.text-pre-thin-lg) {
+  font: font500;
+  font-weight: 300;
+  color: gray700;
+
+  strong {
+    font-weight: 500;
+    color: gray800;
+  }
+}
+
+
+/**
+* Body
+*/
+
+@value font300 from "@outdoorsyco/ember-switchback/styles/typography";
+:global(.text-pre-body-sm) {
+  font: font300;
+  font-weight: 300;
+  color: gray700;
+
+  strong {
+    font-weight: 500;
+  }
+}
+
+@value font400 from "@outdoorsyco/ember-switchback/styles/typography";
+:global(.text-pre-body-md) {
+  font: font400;
+  font-weight: 300;
+
+  strong {
+    font-weight: 500;
+  }
+}
+
+@value font500 from "@outdoorsyco/ember-switchback/styles/typography";
+:global(.text-pre-body-lg) {
+  font: font500;
+  font-weight: 300;
+
+  strong {
+    font-weight: 500;
+  }
+}

@@ -1,5 +1,4 @@
-import P from '../p/component';
-import { tracked } from 'sparkles-component';
+import Component from 'sparkles-component';
 
 /**
  * TODO
@@ -9,7 +8,4 @@ import { tracked } from 'sparkles-component';
  * ```
  * @public
  */
-export default class Instructions extends P {
-  @tracked textStyle = 'instructions';
-  @tracked margin = '-top-0.5 bottom-0.5';
-}
+export default class Instructions extends Component {}

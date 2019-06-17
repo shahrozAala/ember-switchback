@@ -1,16 +1,16 @@
-@value fontFamily, brandedFontFamily from "theme";
+@value fontFamily from "theme";
 @value gray900 from "@outdoorsyco/ember-switchback/styles/color";
 
 //  style, variant, weight, size/line-height, font-family
 @value font100: normal normal 400 normal 15px/1.5 fontFamily;
 @value font200: normal normal 400 normal 16px/1.5 fontFamily;
 @value font300: normal normal 400 normal 18px/1.5 fontFamily;
-@value font400: normal normal 400 normal 20px/1.5 fontFamily;
-@value font500: normal normal 400 normal 22px/1.5 fontFamily;
-@value font600: normal normal 400 normal 24px/1.5 fontFamily;
-@value font700: normal normal 400 normal 28px/1.5 fontFamily;
-@value font800: normal normal 400 normal 32px/1.5 brandedFontFamily;
-@value font900: normal normal 400 normal 38px/1.5 brandedFontFamily;
+@value font400: normal normal 400 normal 20px/1.4 fontFamily;
+@value font500: normal normal 400 normal 22px/1.4 fontFamily;
+@value font600: normal normal 400 normal 24px/1.3 fontFamily;
+@value font700: normal normal 400 normal 28px/1.3 fontFamily;
+@value font800: normal normal 400 normal 32px/1.3 fontFamily;
+@value font900: normal normal 400 normal 42px/1.2 fontFamily;
 
 html {
   /* stylelint-disable font-family-no-missing-generic-family-keyword */

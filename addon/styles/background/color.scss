@@ -1,0 +1,57 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+
+@value gray100, gray200, gray300, gray400, gray500, gray600, gray700, gray800, gray900 from "@outdoorsyco/ember-switchback/styles/color";
+@value red100, red200, red300, red400, red500, red600, red700, red800, red900 from "@outdoorsyco/ember-switchback/styles/color";
+@value orange100, orange200, orange300, orange400, orange500, orange600, orange700, orange800, orange900 from "@outdoorsyco/ember-switchback/styles/color";
+@value green100, green200, green300, green400, green500, green600, green700, green800, green900 from "@outdoorsyco/ember-switchback/styles/color";
+@value blue100, blue200, blue300, blue400, blue500, blue600, blue700, blue800, blue900 from "@outdoorsyco/ember-switchback/styles/color";
+
+:global(.background-gray100) { background-color: gray100; }
+:global(.background-gray200) { background-color: gray200; }
+:global(.background-gray300) { background-color: gray300; }
+:global(.background-gray400) { background-color: gray400; }
+:global(.background-gray500) { background-color: gray500; }
+:global(.background-gray600) { background-color: gray600; }
+:global(.background-gray700) { background-color: gray700; }
+:global(.background-gray800) { background-color: gray800; }
+:global(.background-gray900) { background-color: gray900; }
+
+:global(.background-red100) { background-color: red100; }
+:global(.background-red200) { background-color: red200; }
+:global(.background-red300) { background-color: red300; }
+:global(.background-red400) { background-color: red400; }
+:global(.background-red500) { background-color: red500; }
+:global(.background-red600) { background-color: red600; }
+:global(.background-red700) { background-color: red700; }
+:global(.background-red800) { background-color: red800; }
+:global(.background-red900) { background-color: red900; }
+
+:global(.background-orange100) { background-color: orange100; }
+:global(.background-orange200) { background-color: orange200; }
+:global(.background-orange300) { background-color: orange300; }
+:global(.background-orange400) { background-color: orange400; }
+:global(.background-orange500) { background-color: orange500; }
+:global(.background-orange600) { background-color: orange600; }
+:global(.background-orange700) { background-color: orange700; }
+:global(.background-orange800) { background-color: orange800; }
+:global(.background-orange900) { background-color: orange900; }
+
+:global(.background-green100) { background-color: green100; }
+:global(.background-green200) { background-color: green200; }
+:global(.background-green300) { background-color: green300; }
+:global(.background-green400) { background-color: green400; }
+:global(.background-green500) { background-color: green500; }
+:global(.background-green600) { background-color: green600; }
+:global(.background-green700) { background-color: green700; }
+:global(.background-green800) { background-color: green800; }
+:global(.background-green900) { background-color: green900; }
+
+:global(.background-blue100) { background-color: blue100; }
+:global(.background-blue200) { background-color: blue200; }
+:global(.background-blue300) { background-color: blue300; }
+:global(.background-blue400) { background-color: blue400; }
+:global(.background-blue500) { background-color: blue500; }
+:global(.background-blue600) { background-color: blue600; }
+:global(.background-blue700) { background-color: blue700; }
+:global(.background-blue800) { background-color: blue800; }
+:global(.background-blue900) { background-color: blue900; }

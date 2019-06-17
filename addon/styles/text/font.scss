@@ -1,0 +1,18 @@
+/* stylelint-disable font-family-no-missing-generic-family-keyword */
+/* stylelint-disable selector-pseudo-class-no-unknown */
+
+@value font100, font200, font300, font400, font500, font600, font700, font800, font900 from "@outdoorsyco/ember-switchback/styles/typography";
+@value fontFamily, brandedFontFamily from "theme";
+
+:global(.text-font100) { font: font100; }
+:global(.text-font200) { font: font200; }
+:global(.text-font300) { font: font300; }
+:global(.text-font400) { font: font400; }
+:global(.text-font500) { font: font500; }
+:global(.text-font600) { font: font600; }
+:global(.text-font700) { font: font700; }
+:global(.text-font800) { font: font800; }
+:global(.text-font900) { font: font900; }
+
+:global(.text-sans-serif) { font-family: fontFamily; }
+:global(.text-serif) { font-family: brandedFontFamily; }

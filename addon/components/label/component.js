@@ -1,5 +1,4 @@
-import Text from '../text/component';
-import { tracked } from 'sparkles-component';
+import Component from 'sparkles-component';
 
 /**
  * TODO
@@ -9,8 +8,4 @@ import { tracked } from 'sparkles-component';
  * ```
  * @public
  */
-export default class Label extends Text {
-  @tracked tagName = 'label';
-  @tracked textStyle = 'label';
-  @tracked margin = 'bottom-0.5';
-}
+export default class Label extends Component {}

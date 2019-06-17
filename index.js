@@ -12,9 +12,19 @@ module.exports = {
         plugins: [autoprefixer(['last 2 versions', 'ie 11']), postcssColorMod()],
         headerModules: [
           '@outdoorsyco/ember-switchback/styles/normalize',
-          '@outdoorsyco/ember-switchback/styles/max-width',
           '@outdoorsyco/ember-switchback/styles/state-errored',
           '@outdoorsyco/ember-switchback/styles/state-focused',
+        ],
+        footerModules: [
+          '@outdoorsyco/ember-switchback/styles/text/font',
+          '@outdoorsyco/ember-switchback/styles/text/color',
+          '@outdoorsyco/ember-switchback/styles/text/preset',
+          '@outdoorsyco/ember-switchback/styles/text/transform',
+          '@outdoorsyco/ember-switchback/styles/text/decoration',
+          '@outdoorsyco/ember-switchback/styles/text/weight',
+          '@outdoorsyco/ember-switchback/styles/text/align',
+          '@outdoorsyco/ember-switchback/styles/margin/margin',
+          '@outdoorsyco/ember-switchback/styles/padding/padding',
         ],
         virtualModules: defaultOptions.virtualModules,
       },
@@ -37,5 +47,16 @@ module.exports = {
     }
 
     this._super.included.apply(this, arguments);
+  },
+
+  setupPreprocessorRegistry(type, registry) {
+    registry.add('htmlbars-ast-plugin', {
+      name: 'switchback-transform',
+      plugin: require('./lib/transform'),
+
+      baseDir() {
+        return __dirname;
+      },
+    });
   },
 };

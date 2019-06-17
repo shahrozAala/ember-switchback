@@ -1,0 +1,14 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+
+:global(.text-thin)        { font-weight: 100; }
+:global(.text-extra-light) { font-weight: 200; }
+:global(.text-light)       { font-weight: 300; }
+:global(.text-normal)      { font-weight: 400; }
+:global(.text-medium)      { font-weight: 500; }
+:global(.text-semi-bold)   { font-weight: 600; }
+:global(.text-bold)        { font-weight: 700; }
+:global(.text-extra-bold)  { font-weight: 800; }
+:global(.text-black)       { font-weight: 900; }
+
+:global(.text-lighter)     { font-weight: lighter; }
+:global(.text-bolder)      { font-weight: bolder; }

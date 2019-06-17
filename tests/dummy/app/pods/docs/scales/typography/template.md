@@ -8,7 +8,7 @@ These type samples only concerns themselves with font, size, and line-height. Fo
 
 {{#each fontOptions as |type index|}}
   <div local-class="type-sample" style="font: {{type.font}}">
-    {{type.level}}: The quick brown fox jumps over the lazy dog. How vexingly quick daft zebras jump! Jived fox nymph grabs quick waltz.
+    {{type.level}}: ({{type.size}}) The quick brown fox jumps over the lazy dog. How vexingly quick daft zebras jump! Jived fox nymph grabs quick waltz.
   </div>
 {{/each}}
 

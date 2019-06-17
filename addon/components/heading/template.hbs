@@ -1,7 +1,8 @@
 {{#let (element this.computedElement) as |Tag|}}
   <Tag
     id={{@id}}
-    data-text-style={{or @textStyle "heading400"}}
+    class={{local-class "Heading"}}
+    data-text-style={{@textStyle}}
     data-color={{@color}}
     data-margin={{@margin}}
     data-align={{@align}}

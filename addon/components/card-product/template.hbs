@@ -1,6 +1,7 @@
 <Frame
   @tagName={{or @tagName "li"}}
   @padding={{or @padding "all-1"}}
+  @variant={{or @variant "default"}}
   @margin={{@margin}}
   class={{@class}}
   ...attributes>
@@ -9,17 +10,14 @@
       Like=(component "like"
         class=(local-class "like"))
       Image=(component "text"
-        tagName="div"
-        margin="-x-1 -top-1")
+        tagName="div")
       Title=(component "text"
         tagName="p"
-        textStyle="heading"
-        margin="top-1 bottom-0.5")
+        textStyle="heading")
       List=(component "list"
         variant="inline"
         textStyle="subtle")
-      Rating=(component "rating"
-        margin="top-0.5")
+      Rating=(component "rating")
     )}}
 
 </Frame>

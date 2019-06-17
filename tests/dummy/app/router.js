@@ -10,6 +10,13 @@ Router.map(function() {
   docsRoute(this, function() {
     this.route('breakpoints');
 
+    this.route('styles', function() {
+      this.route('background');
+      this.route('margin');
+      this.route('padding');
+      this.route('text');
+    });
+
     this.route('scales', function() {
       this.route('colors');
       this.route('shadows');
