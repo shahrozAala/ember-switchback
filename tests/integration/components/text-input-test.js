@@ -1,0 +1,144 @@
+import { module, test } from 'qunit';
+import { percySnapshot } from 'ember-percy';
+import { render, focus, settled } from '@ember/test-helpers';
+import hbs from 'htmlbars-inline-precompile';
+import { setupRenderingTest } from 'ember-qunit';
+import a11yAudit from 'ember-a11y-testing/test-support/audit';
+
+module('Integration | Component | TextInput + TextareaInput', function(hooks) {
+  setupRenderingTest(hooks);
+
+  test('Percy and a11y', async function(assert) {
+    this.set('emptyValue', '');
+    this.set('value', '20.00');
+
+    await render(hbs`
+      <Frame @padding="all-1" @margin="all-1">
+        <TextInput
+          @value={{this.emptyValue}}
+          @size="small"
+          aria-label="small"
+          placeholder="small" />
+
+        <br />
+
+        <TextInput
+          @value={{this.emptyValue}}
+          @size="medium"
+          aria-label="medium"
+          placeholder="medium"
+          data-focus-input />
+
+        <br />
+
+        <TextInput
+          @value={{this.emptyValue}}
+          @size="large"
+          aria-label="large"
+          placeholder="large" />
+
+        <br />
+
+        <TextInput
+          @value={{this.value}}
+          @size="small"
+          @unit="per day"
+          aria-label="small"
+          placeholder="small" />
+
+        <br />
+
+        <TextInput
+          @value={{this.value}}
+          @size="medium"
+          @unit="per day"
+          aria-label="medium"
+          placeholder="medium" />
+
+        <br />
+
+        <TextInput
+          @value={{this.value}}
+          @size="large"
+          @unit="per day"
+          aria-label="large"
+          placeholder="large" />
+
+        <br />
+
+        <TextInput
+          @value={{this.emptyValue}}
+          @requirements={{hash required=true}}
+          aria-label="large"
+          placeholder="large"
+          data-validation-input />
+
+        <br />
+
+        <TextareaInput
+          @value={{this.emptyValue}}
+          @size="small"
+          aria-label="small"
+          placeholder="small" />
+
+        <br />
+
+        <TextareaInput
+          @value={{this.emptyValue}}
+          @size="medium"
+          aria-label="medium"
+          placeholder="medium" />
+
+        <br />
+
+        <TextareaInput
+          @value={{this.emptyValue}}
+          @size="large"
+          aria-label="large"
+          placeholder="large" />
+
+        <br />
+
+        <TextareaInput
+          @value={{this.emptyValue}}
+          @requirements={{hash required=true}}
+          aria-label="large"
+          placeholder="large"
+          data-validation-textarea />
+      </Frame>
+    `);
+
+    focus('[data-validation-input]');
+    focus('[data-validation-textarea]');
+    focus('[data-focus-input]');
+
+    await settled();
+
+    assert.ok(true, 'Percy screenshot taken.');
+    percySnapshot(assert);
+
+    await a11yAudit();
+    assert.ok(true, 'No a11y errors found.');
+  });
+
+  test('The value binds', async function(assert) {
+    this.set('value', 'some value');
+
+    await render(hbs`
+      <TextInput
+        @value={{this.value}}
+        aria-label="medium" />
+      <TextareaInput
+        @value={{this.value}}
+        aria-label="medium" />
+    `);
+
+    assert.dom('input').hasValue('some value');
+    assert.dom('textarea').hasValue('some value');
+
+    this.set('value', 'some new value');
+
+    assert.dom('input').hasValue('some new value');
+    assert.dom('textarea').hasValue('some new value');
+  });
+});

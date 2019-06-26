@@ -1,5 +1,5 @@
 {{! template-lint-disable no-invalid-interactive }}
-<fieldset
+<div
   id={{or this.args.id this.fieldsetId}}
   local-class="Radioset"
   role="radiogroup"
@@ -27,4 +27,4 @@
     id={{this.errorId}}>
     {{this.validationErrors.firstObject.message}}
   </InputError>
-</fieldset>
+</div>

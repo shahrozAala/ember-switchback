@@ -81,15 +81,15 @@ module('Integration | Component | Checkbox', function(hooks) {
       </Frame>
     `);
 
-    await triggerKeyEvent('[data-test-checkbox]', 'keydown', 32);
+    await triggerKeyEvent('[data-test-checkbox]', 'keydown', 32 /* Space */);
 
     assert.ok(this.value === true, 'Mixed value goes to true.');
 
-    await triggerKeyEvent('[data-test-checkbox]', 'keydown', 32);
+    await triggerKeyEvent('[data-test-checkbox]', 'keydown', 32 /* Space */);
 
     assert.ok(this.value === false, 'True goes to false.');
 
-    await triggerKeyEvent('[data-test-checkbox]', 'keydown', 32);
+    await triggerKeyEvent('[data-test-checkbox]', 'keydown', 32 /* Space */);
 
     assert.ok(this.value === true, 'False goes toto true.');
   });

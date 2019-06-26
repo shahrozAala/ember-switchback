@@ -1,0 +1,109 @@
+import { module, test } from 'qunit';
+import { setupRenderingTest } from 'ember-qunit';
+import { render, focus, blur, triggerKeyEvent, click, settled } from '@ember/test-helpers';
+import { percySnapshot } from 'ember-percy';
+import hbs from 'htmlbars-inline-precompile';
+import a11yAudit from 'ember-a11y-testing/test-support/audit';
+
+module('Integration | Component | Radioset', function(hooks) {
+  setupRenderingTest(hooks);
+
+  test('Percy and a11y', async function(assert) {
+    this.set('value', 'one');
+    this.set('emptyValue', '');
+
+    await render(hbs`
+      <Frame @padding="all-1" @margin="all-1">
+        <Radioset @value={{this.value}} as |r|>
+          <r.Option @value="one">One</r.Option>
+          <r.Option @value="two">Two</r.Option>
+          <r.Option @value="three">Three</r.Option>
+        </Radioset>
+
+        <br>
+
+        <Radioset @value={{this.emptyValue}} as |r|>
+          <r.Option @value="one">One</r.Option>
+          <r.Option @value="two">Two</r.Option>
+          <r.Option @value="three">Three</r.Option>
+        </Radioset>
+
+        <br>
+        <br>
+
+        <Radioset
+          @value={{this.emptyValue}}
+          @requirements={{hash required=true}} as |r|>
+          <r.Option @value="one" data-option>One</r.Option>
+          <r.Option @value="two">Two</r.Option>
+          <r.Option @value="three">Three</r.Option>
+        </Radioset>
+      </Frame>
+    `);
+
+    focus('[data-option]');
+    blur('[data-option]');
+
+    await settled();
+
+    assert.ok(true, 'Percy screenshot taken.');
+    percySnapshot(assert);
+
+    await a11yAudit();
+    assert.ok(true, 'No a11y errors found.');
+  });
+
+  test('Keyboard navigation works', async function(assert) {
+    this.set('value', '');
+
+    await render(hbs`
+      <Frame @padding="all-1" @margin="all-1">
+        <Radioset
+          @value={{this.value}}
+          @requirements={{hash required=true}}
+          data-radioset as |r|>
+          <r.Option @value="one" data-option-one>One</r.Option>
+          <r.Option @value="two" data-option-two>Two</r.Option>
+          <r.Option @value="three" data-option-three>Three</r.Option>
+        </Radioset>
+      </Frame>
+    `);
+
+    focus('[data-option-one]');
+    await triggerKeyEvent('[data-option-one]', 'keydown', 40 /* Down arrow */);
+
+    assert.dom('[data-option-two]').isFocused();
+
+    await triggerKeyEvent('[data-option-two]', 'keydown', 40 /* Down arrow */);
+    await triggerKeyEvent('[data-option-three]', 'keydown', 40 /* Down arrow */);
+
+    assert.dom('[data-option-one]').isFocused();
+
+    await triggerKeyEvent('[data-option-one]', 'keydown', 38 /* Up arrow */);
+
+    assert.dom('[data-option-three]').isFocused();
+  });
+
+  test('Value binds', async function(assert) {
+    this.set('value', '');
+
+    await render(hbs`
+      <Frame @padding="all-1" @margin="all-1">
+        <Radioset
+          @value={{this.value}}
+          @requirements={{hash required=true}}
+          data-radioset as |r|>
+          <r.Option @value="one" data-option-one>One</r.Option>
+          <r.Option @value="two" data-option-two>Two</r.Option>
+          <r.Option @value="three" data-option-three>Three</r.Option>
+        </Radioset>
+      </Frame>
+    `);
+
+    await click('[data-option-one]');
+    assert.equal(this.value, 'one');
+
+    await click('[data-option-two]');
+    assert.equal(this.value, 'two');
+  });
+});

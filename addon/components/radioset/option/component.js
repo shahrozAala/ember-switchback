@@ -49,7 +49,7 @@ export default class RadiosetOption extends Component {
    *
    * @param {event} event - The key press event
    */
-  onKeyDown(event) {
+  onKeyPress(event) {
     if (event.target !== document.getElementById(this.id)) {
       return;
     }

@@ -123,7 +123,7 @@ module('Integration | Component | Frame', function(hooks) {
     assert.dom('[data-test-frame]').hasAttribute('tabindex', '0', 'Frame can be tabbed on to.');
 
     await click('[data-test-frame]');
-    await triggerKeyEvent('[data-test-frame]', 'keydown', 65);
+    await triggerKeyEvent('[data-test-frame]', 'keydown', 65 /* a */);
   });
 
   test('Frame not focusable without onKeyDown action', async function(assert) {
