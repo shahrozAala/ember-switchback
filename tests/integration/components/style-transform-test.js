@@ -39,7 +39,7 @@ module('Integration | Component | style transform', function(hooks) {
       margin: '16px',
     });
 
-    let element = document.querySelector('[data-test-element');
+    let element = document.querySelector('[data-test-element]');
     let classList = element.className.split(' ').filter(item => item);
 
     assert.equal(classList.length, 6);
@@ -71,7 +71,7 @@ module('Integration | Component | style transform', function(hooks) {
     assert.dom('[data-test-element]').hasClass('text-font100');
     assert.dom('[data-test-element]').hasClass('test');
 
-    let element = document.querySelector('[data-test-element');
+    let element = document.querySelector('[data-test-element]');
     let classList = element.className.split(' ').filter(item => item);
 
     assert.equal(classList.length, 9);
@@ -87,7 +87,7 @@ module('Integration | Component | style transform', function(hooks) {
     assert.dom('[data-test-element]').hasClass('text-bold');
     assert.dom('[data-test-element]').hasClass('text-font100');
 
-    let element = document.querySelector('[data-test-element');
+    let element = document.querySelector('[data-test-element]');
     let classList = element.className.split(' ').filter(item => item);
 
     assert.equal(classList.length, 8);
@@ -104,9 +104,24 @@ module('Integration | Component | style transform', function(hooks) {
     assert.dom('[data-test-element]').hasClass('text-font100');
     assert.dom('[data-test-element]').hasClass('test');
 
-    let element = document.querySelector('[data-test-element');
+    let element = document.querySelector('[data-test-element]');
     let classList = element.className.split(' ').filter(item => item);
 
     assert.equal(classList.length, 9);
+  });
+
+  test('local-class helper works with style when no textNode', async function(assert) {
+    await render(hbs`
+      <AstTestHelperFour data-test-element>
+        text
+      </AstTestHelperFour>
+    `);
+
+    assert.dom('[data-test-element]').hasClass('margin-bottom-1');
+
+    let element = document.querySelector('[data-test-element]');
+    let classList = element.className.split(' ').filter(item => item);
+
+    assert.equal(classList.length, 3);
   });
 });
