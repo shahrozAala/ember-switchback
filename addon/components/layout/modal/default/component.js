@@ -22,7 +22,8 @@ import { assert } from '@ember/debug';
  * @public
  */
 export default class LayoutModalDefault extends Component {
-  didInsertElement() {
-    assert('You must pass in the modal object to <Layout::Modal::Default>', this.args.modal);
+  constructor(values) {
+    super();
+    assert('You must pass in the modal object to <Layout::Modal::Default>', values.modal);
   }
 }
