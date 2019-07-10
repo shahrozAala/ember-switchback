@@ -107,6 +107,7 @@
     border: solid 1px gray200;
     box-shadow: raisedShadow500;
     will-change: transform, opacity;
+    z-index: 10001 /* Needs to be higher than modal */;
   }
 
   :global(.ember-basic-dropdown--transitioning-in.ember-basic-dropdown-content--below) {
