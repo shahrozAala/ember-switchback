@@ -12,7 +12,9 @@
 
   {{#unless this.textarea}}
     {{yield (hash
-      Icon=(component "text-input/icon" size=(or @size "medium"))
+      Icon=(component "text-input/icon"
+        size=(or @size "medium")
+        inputId=(or @id this.inputId))
     )}}
   {{/unless}}
 

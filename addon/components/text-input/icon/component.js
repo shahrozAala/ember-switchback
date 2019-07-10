@@ -12,4 +12,12 @@ import Component from 'sparkles-component';
  * ```
  * @public
  */
-export default class TextInputIcon extends Component {}
+export default class TextInputIcon extends Component {
+  focusInput() {
+    let input = document.getElementById(this.args.inputId);
+
+    if (input) {
+      input.focus();
+    }
+  }
+}
