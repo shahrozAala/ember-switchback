@@ -1,6 +1,6 @@
 /* stylelint-disable font-family-no-missing-generic-family-keyword */
 
-@value gray100, gray200, gray600, gray800, gray900, red400 from "@outdoorsyco/ember-switchback/styles/color";
+@value gray200, gray600, gray800, gray900, red400 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedShadow100, focusedShadow100, erroredShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 @value font300 from "@outdoorsyco/ember-switchback/styles/typography";
 @value brand200, brand400 from "theme";
@@ -79,7 +79,7 @@
 
   /* Disabled */
   &[data-disabled=true] {
-    background: gray100;
+    opacity: 0.6;
   }
 }
 
