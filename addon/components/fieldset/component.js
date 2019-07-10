@@ -5,10 +5,40 @@ import { computed } from '@ember-decorators/object';
 import { tagName } from '@ember-decorators/component';
 
 /**
- * Groups a number of fields into one larger field
+ * Fieldset groups together multiple fields into one block of inputs with
+ * a single label. This block will only show one validation error at a time.
  *
  * ```handlebars
- * TODO
+ * <Fieldset @margin="bottom-1" as |g|>
+ *  <g.Row>
+ *    <TextInput
+ *      @value={{this.number}}
+ *      @group={{g}}
+ *      @label="Card number"
+ *      placeholder="1234 1234 1234 1234" />
+ *  </g.Row>
+ *  <g.Row>
+ *    <TextInput
+ *      @value={{this.expiry}}
+ *      @group={{g}}
+ *      @label="Expiry"
+ *      placeholder="MM / YY" />
+ *    <TextInput
+ *      @value={{this.vcc}}
+ *      @group={{g}}
+ *      @label="CVV"
+ *      placeholder="CVV" />
+ *  </g.Row>
+ *  <g.Row>
+ *    <Select
+ *      @value={{this.country}}
+ *      @group={{g}}
+ *      @options={{this.options}}
+ *      @placeholder="Country" as |option|>
+ *      {{option}}
+ *    </Select>
+ *  </g.Row>
+ *  </Fieldset>
  * ```
  * @public
  */
