@@ -23,7 +23,7 @@
       aria-invalid={{to-string this.isErrored}}
       aria-required={{if @requirements.required "true" "false"}}
       aria-label={{@label}}
-      rows="5"
+      rows={{or @rows "5"}}
       oninput={{action (mut @value) value="target.value"}}
       ...attributes
       value={{@value}}
