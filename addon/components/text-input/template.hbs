@@ -18,7 +18,7 @@
 
   {{#if this.textarea}}
     <textarea
-      id={{or @id @inputId}}
+      id={{or @id this.inputId}}
       aria-errormessage={{if this.showValidationErrors this.errorId}}
       aria-invalid={{to-string this.isErrored}}
       aria-required={{if @requirements.required "true" "false"}}
@@ -32,7 +32,7 @@
       onblur={{perform this.focusOut}} />
   {{else}}
     <input
-      id={{or @id @inputId}}
+      id={{or @id this.inputId}}
       aria-errormessage={{if this.showValidationErrors this.errorId}}
       aria-invalid={{to-string this.isErrored}}
       aria-required={{if @requirements.required "true" "false"}}
