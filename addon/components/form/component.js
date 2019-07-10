@@ -6,10 +6,22 @@ import { task } from 'ember-concurrency-decorators';
 import fade from 'ember-animated/transitions/fade';
 
 /**
- * A form that handles validation.
+ * A html form that validates the values of all the inputs inside
+ * of it, and if the validations passes, submits the content.
  *
  * ```handlebars
- * TODO
+ * <Form @onSubmit={{perform this.onSubmit}} as |f|>
+ *  <TextInput
+ *    @value={{this.name}}
+ *    @form={{f}}
+ *    @requirements={{hash required=true}} />
+ *  <Button
+ *    @variant="primary"
+ *    @loading={{f.isLoading}}
+ *    type="submit">
+ *    Save Changes
+ *  </Button>
+ * </Form>
  * ```
  * @public
  */
