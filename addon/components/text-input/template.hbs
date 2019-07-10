@@ -8,7 +8,7 @@
   data-textarea={{to-string this.textarea}}
   data-focused={{to-string this.inputHasFocus}}
   data-errored={{to-string this.isErrored}}
-  data-disabled={{@disabled}}>
+  data-disabled={{to-string @disabled}}>
 
   {{#unless this.textarea}}
     {{yield (hash
@@ -27,6 +27,7 @@
       oninput={{action (mut @value) value="target.value"}}
       ...attributes
       value={{@value}}
+      disabled={{@disabled}}
       onfocus={{perform this.focusIn}}
       onblur={{perform this.focusOut}} />
   {{else}}
@@ -39,6 +40,7 @@
       oninput={{action (mut @value) value="target.value"}}
       ...attributes
       value={{@value}}
+      disabled={{@disabled}}
       onfocus={{perform this.focusIn}}
       onblur={{perform this.focusOut}} >
   {{/if}}
