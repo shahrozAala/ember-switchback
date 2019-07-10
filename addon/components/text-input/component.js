@@ -4,7 +4,7 @@ import FormInput from '../form-input/component';
  * An text input
  *
  * ```handlebars
- * TODO
+ * <TextInput @value={{this.value}} />
  * ```
  * @public
  */

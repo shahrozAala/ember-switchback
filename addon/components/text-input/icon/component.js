@@ -1,3 +1,15 @@
 import Component from 'sparkles-component';
 
-export default class TextInputPrefixComponent extends Component {}
+/**
+ * Adds an icon to TextInput.
+ *
+ * ```handlebars
+ * <TextInput @value={{this.value}} as |i|>
+ *  <i.Icon>
+ *    <svg>
+ *  </i.Icon>
+ * </TextInput>
+ * ```
+ * @public
+ */
+export default class TextInputIcon extends Component {}

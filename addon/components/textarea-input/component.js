@@ -4,7 +4,7 @@ import TextInput from '../text-input/component';
  * An textarea
  *
  * ```handlebars
- * TODO
+ * <TextareaInput @value={{this.value}} />
  * ```
  * @public
  */

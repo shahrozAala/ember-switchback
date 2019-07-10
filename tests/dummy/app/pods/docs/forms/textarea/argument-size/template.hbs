@@ -1,0 +1,16 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="textarea-argument-size.hbs"}}
+    <TextareaInput
+      @value={{this.value}}
+      @size="medium"
+      @margin="bottom-0.5"
+      placeholder="Medium" />
+
+    <TextareaInput
+      @value={{this.value}}
+      @size="large"
+      placeholder="Large" />
+  {{/demo.example}}
+
+  {{demo.snippet "textarea-argument-size.hbs"}}
+{{/docs-demo}}
