@@ -1,0 +1,7 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+
+:global(.text-ellipsis)     {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}

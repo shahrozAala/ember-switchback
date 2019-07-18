@@ -5,6 +5,17 @@
 @value orange100, orange200, orange300, orange400, orange500, orange600, orange700, orange800, orange900 from "@outdoorsyco/ember-switchback/styles/color";
 @value green100, green200, green300, green400, green500, green600, green700, green800, green900 from "@outdoorsyco/ember-switchback/styles/color";
 @value blue100, blue200, blue300, blue400, blue500, blue600, blue700, blue800, blue900 from "@outdoorsyco/ember-switchback/styles/color";
+@value brand100, brand200, brand300, brand400, brand500, brand600, brand700, brand800, brand900 from "theme";
+
+:global(.text-brand100) { color: brand100; }
+:global(.text-brand200) { color: brand200; }
+:global(.text-brand300) { color: brand300; }
+:global(.text-brand400) { color: brand400; }
+:global(.text-brand500) { color: brand500; }
+:global(.text-brand600) { color: brand600; }
+:global(.text-brand700) { color: brand700; }
+:global(.text-brand800) { color: brand800; }
+:global(.text-brand900) { color: brand900; }
 
 :global(.text-gray100) { color: gray100; }
 :global(.text-gray200) { color: gray200; }

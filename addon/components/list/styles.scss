@@ -25,10 +25,8 @@
   li:after {
     content: "•";
     display: inline-block;
-    width: 0.5rem;
+    width: 0.75rem;
     text-align: center;
-    font-size: 0.5em;
-    vertical-align: middle;
   }
 
   li:last-child:after {
