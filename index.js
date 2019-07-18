@@ -3,10 +3,30 @@ var autoprefixer = require('autoprefixer'); //eslint-disable-line node/no-unpubl
 var postcssColorMod = require('postcss-color-mod-function'); //eslint-disable-line node/no-unpublished-require
 var defaultOptions = require('./config/switchback');
 
+/*
+ * Finds the host given an addon's context by climbing
+ * up the parent/app hierarchy.
+ *
+ * @param {EmberAddon|EmberApp} context
+ * @return {EmberApp} app
+ */
+function findHost(context) {
+  var current = context;
+  var app;
+
+  // Keep iterating upward until we don't have a grandparent.
+  // Has to do this grandparent check because at some point we hit the project.
+  do {
+    app = current.app || app;
+  } while (current.parent && current.parent.parent && (current = current.parent));
+
+  return app;
+}
+
 module.exports = {
   name: require('./package').name,
 
-  included(includer) {
+  included() {
     this.options = Object.assign({}, this.options, {
       cssModules: {
         plugins: [autoprefixer(['last 2 versions', 'ie 11']), postcssColorMod()],
@@ -30,7 +50,8 @@ module.exports = {
       },
     });
 
-    let parentOptions = (includer.options && includer.options['ember-switchback']) || {};
+    let hostApp = findHost(this);
+    let parentOptions = (hostApp.options && hostApp.options['ember-switchback']) || {};
 
     if (parentOptions.includeSentinel) {
       this.options.cssModules.headerModules.push(
