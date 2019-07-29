@@ -385,3 +385,44 @@ button.Button {
     background: red400;
   }
 }
+
+/**
+  * Variant: filter-activated
+  */
+  @value brand100, brand300, brand500, brand700 from theme;
+  @value raisedGray100, raisedGray200 from "@outdoorsyco/ember-switchback/styles/shadow";
+
+  .Button[data-variant=filter-activated] {
+    color: brand700;
+    background: brand500;
+    box-shadow: raisedGray100;
+
+    .content {
+      background: brand100;
+    }
+
+    svg {
+      fill: brand500;
+    }
+
+    /* Hover */
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        box-shadow: raisedGray200;
+      }
+    }
+
+    /* Focused */
+    @include state-focused();
+
+    /* Active */
+    &:active,
+    &[data-active] {
+      background: brand300;
+      box-shadow: none;
+
+      .content {
+        box-shadow: insetShadow100;
+      }
+    }
+  }

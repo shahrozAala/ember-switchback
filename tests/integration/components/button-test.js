@@ -186,6 +186,15 @@ module('Integration | Component | Button', function(hooks) {
         <Button @variant="red" @loading={{true}}>
           Loading
         </Button>
+
+        <br><br>
+
+        <Button @variant="filter-activated" @size="small">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Small
+        </Button>
       </Frame>
     `);
 
