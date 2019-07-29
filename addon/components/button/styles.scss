@@ -130,7 +130,7 @@ button.Button {
 
 /* Focus */
 .Button:focus,
-.Button[data-focused] {
+.Button[data-focused=true] {
   z-index: 1;
 }
 

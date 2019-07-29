@@ -1,0 +1,27 @@
+.Counter {
+  display: flex;
+}
+
+.value {
+  flex: 1;
+  min-width: 3rem;
+  text-align: center;
+  outline: none;
+  cursor: default;
+  border: none;
+  padding: 0;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  &[disabled] {
+    background: transparent;
+  }
+}
+
+.icon {
+  margin: 0 -0.2rem;
+}

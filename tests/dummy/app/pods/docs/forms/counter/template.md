@@ -1,0 +1,51 @@
+# Counter
+
+A counter component.
+
+## Basic Usage
+
+{{docs/forms/counter/basic-usage}}
+
+
+## Arguments
+
+### disabled
+`{boolean} true |`**`false`**
+
+Disables the counter.
+
+{{docs/forms/counter/argument-disabled}}
+
+### errorMessages
+`{object}`
+
+Object providing overrides to the default error messages from the requirements.
+
+### max
+`{number}`
+
+Maximum number the counter will increment to.
+
+{{docs/forms/counter/argument-max}}
+
+### min
+`{number}`
+
+Minimum number the counter will decrement to.
+
+{{docs/forms/counter/argument-min}}
+
+### onChange
+`{closure-action}`
+
+Responsible for updating the value.
+
+### requirements
+`{object}`
+
+Object describing the rules this counter must be validated against.
+
+### value
+`{string}`
+
+The value the counter should bind to.

@@ -5,7 +5,7 @@
   * Adds styling to input elements for when they are errored.
   */
 @mixin state-errored() {
-  &[data-errored] {
+  &[data-errored=true] {
     background: red400;
     box-shadow: erroredShadow100;
   }

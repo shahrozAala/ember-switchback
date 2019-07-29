@@ -48,6 +48,7 @@ Router.map(function() {
       this.route('checkbox');
       this.route('radioset');
       this.route('select');
+      this.route('counter');
     });
 
     this.route('modals', function() {

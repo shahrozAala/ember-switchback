@@ -1,0 +1,9 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="counter-argument-disabled.hbs"}}
+    <Counter
+      @value={{this.value}}
+      @disabled={{true}} />
+  {{/demo.example}}
+
+  {{demo.snippet "counter-argument-disabled.hbs"}}
+{{/docs-demo}}

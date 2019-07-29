@@ -1,0 +1,59 @@
+<div
+  class={{@class}}
+  local-class="Counter"
+  data-input="true">
+
+  <Button
+    @size="small"
+    @disabled={{this.subtractIsDisabled}}
+    @focused={{this.hasFocus}}
+    class={{local-class "subtract"}}
+    onclick={{action this.subtract}}
+    aria-hidden="true"
+    tabindex="-1"
+    data-test-subtract-for={{or @id this.inputId}}>
+    <svg local-class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63.95 7.53">
+      <path d="M3.76 7.52a3.76 3.76 0 0 1 0-7.52h56.42a3.76 3.76 0 0 1 0 7.52z"/>
+    </svg>
+  </Button>
+
+  <input
+    id={{or @id this.inputId}}
+    value={{or @value 0}}
+    local-class="value"
+    readonly="true"
+    disabled={{@disabled}}
+    type="number"
+    role="spinbutton"
+    aria-errormessage={{if this.showValidationErrors this.errorId}}
+    aria-invalid={{to-string this.isErrored}}
+    aria-required={{if @requirements.required "true" "false"}}
+    aria-valuenow={{or @value 0}}
+    aria-valuemin={{@min}}
+    aria-valuemax={{@max}}
+    onkeydown={{action this.onKeyDown}}
+    onfocus={{action (mut this.hasFocus) true}}
+    onblur={{action (mut this.hasFocus) false}}
+    data-test-value
+    ...attributes>
+
+  <Button
+    @focused={{this.hasFocus}}
+    @size="small"
+    @disabled={{this.addIsDisabled}}
+    class={{local-class "add"}}
+    onclick={{action this.add}}
+    aria-hidden="true"
+    tabindex="-1"
+    data-test-add-for={{or @id this.inputId}}>
+    <svg local-class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63.95 64">
+      <path d="M60.18 28.24H35.73V3.76a3.76 3.76 0 1 0-7.52 0v24.48H3.76a3.76 3.76 0 0 0 0 7.52h24.45v24.43a3.76 3.76 0 1 0 7.52 0V35.76h24.45a3.76 3.76 0 0 0 0-7.52z"/>
+    </svg>
+  </Button>
+
+  <InputError
+    @showWhen={{this.showValidationErrors}}
+    id={{this.errorId}}>
+    {{this.validationErrors.firstObject.message}}
+  </InputError>
+</div>

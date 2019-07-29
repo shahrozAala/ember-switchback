@@ -1,0 +1,10 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="counter-argument-max.hbs"}}
+    <Counter
+      @value={{this.value}}
+      @onChange={{action (mut this.value)}}
+      @max="5" />
+  {{/demo.example}}
+
+  {{demo.snippet "counter-argument-max.hbs"}}
+{{/docs-demo}}
