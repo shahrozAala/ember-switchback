@@ -3,12 +3,20 @@
 @value insetShadow100: inset 0px 1px 2px rgba(0, 0, 0, 0.1);
 
 /* stylelint-disable max-line-length*/
+/* Deprecated, use shadows with color name in them */
 @value raisedShadow100: 0 1px 1px 0 hsla(0, 0%, 0%, 0.1);
 @value raisedShadow200: 0 4px 9px -2px  hsla(0, 0%, 0%, 0.1), 0 1px 2px -1px hsla(0, 0%, 0%, 0.06);
 @value raisedShadow300: 0 5px 9px -1px  hsla(0, 0%, 0%, 0.1), 0 2px 4px -1px hsla(0, 0%, 0%, 0.06);
 @value raisedShadow400: 0 10px 15px -3px hsla(0, 0%, 0%, 0.1), 0 4px 6px -2px hsla(0, 0%, 0%, 0.05);
 @value raisedShadow500: 0 15px 25px -5px hsla(0, 0%, 0%, 0.1), 0 10px 10px -5px hsla(0, 0%, 0%, 0.04);
 @value raisedShadow600: 0 15px 35px -7px hsla(0, 0%, 0%, 0.25);
+
+@value raisedGray100: 0 1px 1px 0 hsla(207, 6%, 23%, 0.1);
+@value raisedGray200: 0 4px 9px -2px  hsla(207, 6%, 23%, 0.1), 0 1px 2px -1px hsla(207, 6%, 23%, 0.06);
+@value raisedGray300: 0 5px 9px -1px  hsla(207, 6%, 23%, 0.1), 0 2px 4px -1px hsla(207, 6%, 23%, 0.06);
+@value raisedGray400: 0 10px 15px -3px hsla(207, 6%, 23%, 0.1), 0 4px 6px -2px hsla(207, 6%, 23%, 0.05);
+@value raisedGray500: 0 15px 25px -5px hsla(207, 6%, 23%, 0.1), 0 10px 10px -5px hsla(207, 6%, 23%, 0.04);
+@value raisedGray600: 0 15px 35px -7px hsla(207, 6%, 23%, 0.25);
 /* stylelint-enable */
 
 @value focusedShadow100: 0px 0px 0px 2px color-mod(green500 a(20%));
