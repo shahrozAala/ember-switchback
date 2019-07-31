@@ -2,7 +2,8 @@
 <div
   local-class="Icon"
   data-size={{@size}}
-  onclick={{action this.focusInput}}>
+  onclick={{action this.focusInput}}
+  ...attributes>
   {{yield}}
 </div>
 {{! template-lint-enable no-invalid-interactive }}
