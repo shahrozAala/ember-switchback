@@ -50,6 +50,7 @@ Router.map(function() {
       this.route('radioset');
       this.route('select');
       this.route('counter');
+      this.route('range');
     });
 
     this.route('modals', function() {

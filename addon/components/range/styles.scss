@@ -1,0 +1,91 @@
+@value gray100, gray200, gray300, gray500 from "@outdoorsyco/ember-switchback/styles/color";
+@value brand400 from "theme";
+@value raisedGray100, raisedGray200 from "@outdoorsyco/ember-switchback/styles/shadow";
+
+.Range {
+  position: relative;
+
+  &[data-disabled] {
+    pointer-events: none;
+  }
+}
+
+.rail {
+  width: 100%;
+  height: 0.15rem;
+  border-radius: 0.15rem;
+  background: gray200;
+  pointer-events: none;
+}
+
+.rail-active {
+  position: absolute;
+  top: 0;
+  height: 0.15rem;
+  border-radius: 0.15rem;
+  background: brand400;
+  pointer-events: none;
+}
+
+.rail-click-target {
+  position: absolute;
+  width: 100%;
+  height: 1rem;
+  top: -0.5rem;
+  left: 0;
+  cursor: pointer;
+}
+
+.button {
+  position: absolute;
+  top: -0.75rem;
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 1.5rem;
+  user-select: none;
+  cursor: grab;
+  padding: 1px;
+  transition: box-shadow 0.2s, opacity 0.2s;
+  color: gray500;
+  background: gray200;
+  box-shadow: raisedGray100;
+
+  &[data-type=min] {
+    transform: translateX(-0.75rem);
+  }
+
+  &[data-type=max] {
+    transform: translateX(0.75rem);
+  }
+
+  &[disabled] {
+    background: gray100;
+    color: gray300;
+    pointer-events: none;
+  }
+
+  /* Hover */
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      box-shadow: raisedGray200;
+    }
+  }
+
+  /* Focused */
+  @include state-focused();
+}
+
+.content {
+  background: rgb(255, 255, 255);
+  border-radius: inherit;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bars {
+  height: 0.6rem;
+  fill: currentColor;
+  opacity: 0.9;
+}

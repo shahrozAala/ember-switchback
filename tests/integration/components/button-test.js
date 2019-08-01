@@ -17,11 +17,18 @@ module('Integration | Component | Button', function(hooks) {
       </svg>
 
       <Frame @padding="all-1">
+        <Button @size="tiny">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Tiny
+        </Button>
+
         <Button @size="small">
-        <svg>
-          <use xlink:href="#example-icon" />
-        </svg>
-        Small
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Small
         </Button>
 
         <Button>
@@ -59,6 +66,13 @@ module('Integration | Component | Button', function(hooks) {
         </Button>
 
         <br><br>
+
+        <Button @variant="primary" @size="tiny">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Tiny
+        </Button>
 
         <Button @variant="primary" @size="small">
           <svg>
@@ -103,6 +117,13 @@ module('Integration | Component | Button', function(hooks) {
 
         <br><br>
 
+        <Button @variant="dangerous" @size="tiny">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Tiny
+        </Button>
+
         <Button @variant="dangerous" @size="small">
           <svg>
             <use xlink:href="#example-icon" />
@@ -145,6 +166,13 @@ module('Integration | Component | Button', function(hooks) {
         </Button>
 
         <br><br>
+
+        <Button @variant="red" @size="tiny">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Tiny
+        </Button>
 
         <Button @variant="red" @size="small">
           <svg>

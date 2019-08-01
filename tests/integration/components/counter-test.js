@@ -62,7 +62,7 @@ module('Integration | Component | Counter', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('It increments and decements', async function(assert) {
+  test('It increments and decrements', async function(assert) {
     let onChange = async function(value) {
       this.set('value', value);
     };

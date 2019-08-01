@@ -1,0 +1,15 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="range-argument-disabled.hbs"}}
+    <br>
+    <Range
+      @minValue={{this.min}}
+      @maxValue={{this.max}}
+      @min="0"
+      @max="100"
+      @onChange={{action this.updateValues}}
+      @disabled={{true}} />
+    <br>
+  {{/demo.example}}
+
+  {{demo.snippet "range-argument-disabled.hbs"}}
+{{/docs-demo}}

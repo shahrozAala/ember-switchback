@@ -1,0 +1,76 @@
+<div
+  local-class="Range"
+  data-disabled={{@disabled}}
+  id={{this.rangeSliderId}}
+  ...attributes>
+
+  <div local-class="rail"></div>
+  <div local-class="rail-active" style={{this.activeRailStyle}}></div>
+  {{! template-lint-disable no-invalid-interactive }}
+  <div
+    local-class="rail-click-target"
+    onmousedown={{action this.onRailPress}}
+    ontouchstart={{action this.onRailPress}}>
+  </div>
+  {{! template-lint-enable no-invalid-interactive }}
+
+  <div
+    class={{local-class "button"}}
+    style={{this.minKnobStyle}}
+    tabindex="0"
+    disabled={{@disabled}}
+    role="slider"
+    aria-valuemax={{@max}}
+    aria-valuemin={{@min}}
+    aria-valuenow={{or @minValue @min}}
+    aria-disabled={{@disabled}}
+    aria-valuetext={{or @minValueText @min}}
+    aria-label={{or @minLabel "Minimum"}}
+    data-type="min"
+    onkeydown={{action this.onKeyDown "min"}}
+    onmousedown={{action this.startDrag "min"}}
+    ontouchstart={{action this.startDrag "min"}}
+    data-test-min>
+    <div local-class="content">
+      <svg
+        local-class="bars"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 56 64">
+        <path d="M0 0h8v64H0z" />
+        <path d="M24 0h8v64h-8z" />
+        <path d="M48 0h8v64h-8z" />
+      </svg>
+    </div>
+  </div>
+
+  <div
+    class={{local-class "button"}}
+    style={{this.maxKnobStyle}}
+    tabindex="0"
+    disabled={{@disabled}}
+    role="slider"
+    aria-valuemax={{@max}}
+    aria-valuemin={{@min}}
+    aria-valuenow={{or @maxValue @max}}
+    aria-disabled={{@disabled}}
+    aria-valuetext={{or @maxValueText @max}}
+    aria-label={{or @maxLabel "Maximum"}}
+    data-type="max"
+    onkeydown={{action this.onKeyDown "max"}}
+    onmousedown={{action this.startDrag "max"}}
+    ontouchstart={{action this.startDrag "max"}}
+    data-test-max>
+    <div local-class="content">
+      <svg
+        local-class="bars"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 56 64">
+        <path d="M0 0h8v64H0z" />
+        <path d="M24 0h8v64h-8z" />
+        <path d="M48 0h8v64h-8z" />
+      </svg>
+    </div>
+  </div>
+</div>

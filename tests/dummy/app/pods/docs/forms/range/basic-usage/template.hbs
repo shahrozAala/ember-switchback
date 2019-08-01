@@ -1,0 +1,20 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="range-basic-usage.hbs"}}
+    <Fieldset {{style margin="bottom-2"}} as |g|>
+      <g.Row>
+        <TextInput @value={{this.min}} @unit="min" />
+        <TextInput @value={{this.max}} @unit="max" />
+      </g.Row>
+    </Fieldset>
+
+    <Range
+      @minValue={{this.min}}
+      @maxValue={{this.max}}
+      @min="0"
+      @max="100"
+      @onChange={{action this.updateValues}} />
+    <br>
+  {{/demo.example}}
+
+  {{demo.snippet "range-basic-usage.hbs"}}
+{{/docs-demo}}

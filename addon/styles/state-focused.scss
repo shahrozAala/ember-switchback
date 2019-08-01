@@ -7,6 +7,7 @@
 @mixin state-focused() {
   &:focus,
   &[data-focused=true] {
+    outline: solid 5px transparent;
     background: brand400;
     box-shadow: focusedShadow100;
   }
