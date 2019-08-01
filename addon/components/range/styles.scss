@@ -1,6 +1,6 @@
 @value gray100, gray200, gray300, gray500 from "@outdoorsyco/ember-switchback/styles/color";
-@value brand400 from "theme";
-@value raisedGray100, raisedGray200 from "@outdoorsyco/ember-switchback/styles/shadow";
+@value brand200, brand400, brand500 from "theme";
+@value raisedGray100, raisedGray200, focusedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
 .Range {
   position: relative;
@@ -38,10 +38,10 @@
 
 .button {
   position: absolute;
-  top: -0.75rem;
-  height: 1.5rem;
-  width: 1.5rem;
-  border-radius: 1.5rem;
+  top: -1rem;
+  height: 2rem;
+  width: 2rem;
+  border-radius: 1rem;
   user-select: none;
   cursor: grab;
   padding: 1px;
@@ -51,11 +51,11 @@
   box-shadow: raisedGray100;
 
   &[data-type=min] {
-    transform: translateX(-0.75rem);
+    transform: translateX(-1rem);
   }
 
   &[data-type=max] {
-    transform: translateX(0.75rem);
+    transform: translateX(1rem);
   }
 
   &[disabled] {
@@ -72,7 +72,13 @@
   }
 
   /* Focused */
-  @include state-focused();
+  &:focus,
+  &[data-focused=true] {
+    outline: solid 5px transparent;
+    background: brand400;
+    box-shadow: focusedShadow100;
+    color: brand500;
+  }
 }
 
 .content {
