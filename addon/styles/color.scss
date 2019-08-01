@@ -1,3 +1,5 @@
+@value white100: hsl(255, 100%, 100%);
+
 @value gray100: hsl(220, 20%, 97%);
 @value gray200: hsl(204, 14%, 89%);
 @value gray300: hsl(210, 14%, 84%);
@@ -47,6 +49,8 @@
 @value blue700: hsl(210, 78%, 40%);
 @value blue800: hsl(210, 84%, 30%);
 @value blue900: hsl(210, 87%, 18%);
+
+[data-color=white100] { color: white100 !important; }
 
 [data-color=gray100] { color: gray100 !important; }
 [data-color=gray200] { color: gray200 !important; }

@@ -1,0 +1,78 @@
+/* autoprefixer grid: autoplace */
+@value brand400 from theme;
+@value brand500 from theme;
+@value gray300 from "@outdoorsyco/ember-switchback/styles/color";
+@value white100 from "@outdoorsyco/ember-switchback/styles/color";
+@value focusedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
+
+.Toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem auto;
+  grid-template-areas: "toggle label";
+  box-sizing: border-box;
+  user-select: none;
+  align-items: center;
+}
+
+.Toggle.reverse-label {
+  grid-template-columns: auto 4rem;
+  grid-template-areas: "label toggle";
+
+  .toggle-label {
+    text-align: right;
+  }
+}
+
+//unchecked state
+.toggle-element {
+  grid-area: toggle;
+  border: 1px solid transparent;
+  position: relative;
+  display: block;
+  border-radius: 16px;
+  width: 64px;
+  height: 32px;
+  background: gray300;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  margin-bottom: 0;
+
+  .handle {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    border-radius: 12px;
+    height: 24px;
+    width: 24px;
+    transition: all 0.2s ease-in-out;
+    background: white100;
+  }
+}
+
+.toggle-label {
+  grid-area: label;
+}
+
+// checked state
+.toggle-element[aria-checked=true] {
+  background: brand500;
+
+  .handle {
+    left: 36px;
+  }
+}
+
+// focused state
+.toggle-element:focus {
+  border-color: brand400;
+  box-shadow: focusedShadow100;
+  outline: none;
+}
+
+// disabled state
+.toggle-element[aria-disabled=true],
+.toggle-element[aria-disabled=true] + .toggle-label, {
+  pointer-events: none;
+  opacity: 0.6;
+}

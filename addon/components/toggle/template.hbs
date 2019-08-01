@@ -1,0 +1,38 @@
+{{#let (action (mut @value)) as |update|}}
+  <div
+    local-class="Toggle {{if @reverseLayout "reverse-label"}}"
+    ...attributes>
+    <div
+      id={{this.inputId}}
+      class={{@class}}
+      local-class="toggle-element"
+      tabindex="0"
+      role="checkbox"
+      aria-checked={{this.value}}
+      aria-disabled={{to-string @disabled}}
+      data-errored={{to-string this.isErrored}}
+      onclick={{action this.toggleSelect update}}
+      onkeyDown={{action this.onKeyDown update}}
+      onfocus={{perform this.focusIn}}
+      onblur={{perform this.focusOut}}
+      data-test-toggle>
+      <span local-class="handle" role="presentation"></span>
+    </div>
+
+    <Label
+      for={{this.inputId}}
+      local-class="toggle-label"
+      onclick={{action this.toggleSelect update}}
+      {{style margin="x-1 y-0"}}>
+      {{yield}}
+    </Label>
+
+    <InputError
+      @showWhen={{this.showValidationErrors}}
+      @align="left"
+      id={{this.errorId}}
+      data-test-toggle-error>
+      {{this.validationErrors.firstObject.message}}
+    </InputError>
+  </div>
+{{/let}}

@@ -46,6 +46,7 @@ Router.map(function() {
       this.route('input');
       this.route('textarea');
       this.route('checkbox');
+      this.route('toggle');
       this.route('radioset');
       this.route('select');
       this.route('counter');
