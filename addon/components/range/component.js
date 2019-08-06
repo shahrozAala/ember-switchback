@@ -3,6 +3,7 @@ import { guidFor } from '@ember/object/internals';
 import { assert } from '@ember/debug';
 import { htmlSafe } from '@ember/string';
 import { action } from '@ember-decorators/object';
+import { get } from '@ember/object';
 import {
   UP_ARROW,
   DOWN_ARROW,
@@ -234,7 +235,7 @@ export default class Range extends Component {
     }
 
     let rect = this.rangeSliderElement.getBoundingClientRect();
-    let offsetX = (event.clientX || event.targetTouches[0].clientX) - rect.left;
+    let offsetX = (event.clientX || get(event, 'targetTouches.firstObject.clientX')) - rect.left;
     let percent = offsetX / rect.width;
 
     let newValues = {
