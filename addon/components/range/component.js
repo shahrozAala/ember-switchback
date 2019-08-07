@@ -235,7 +235,8 @@ export default class Range extends Component {
     }
 
     let rect = this.rangeSliderElement.getBoundingClientRect();
-    let offsetX = (event.clientX || get(event, 'targetTouches.firstObject.clientX')) - rect.left;
+    let clientX = event.targetTouches ? event.targetTouches[0].clientX : event.clientX;
+    let offsetX = clientX - rect.left;
     let percent = offsetX / rect.width;
 
     let newValues = {
