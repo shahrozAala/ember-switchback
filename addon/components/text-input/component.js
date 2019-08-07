@@ -8,4 +8,14 @@ import FormInput from '../form-input/component';
  * ```
  * @public
  */
-export default class TextInput extends FormInput {}
+export default class TextInput extends FormInput {
+  onChange(update, event) {
+    let value = event.target.value;
+
+    if (this.args.onChange) {
+      this.args.onChange(value);
+    } else {
+      update(value);
+    }
+  }
+}

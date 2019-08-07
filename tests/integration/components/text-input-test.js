@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { percySnapshot } from 'ember-percy';
-import { render, focus, settled } from '@ember/test-helpers';
+import { render, focus, settled, typeIn } from '@ember/test-helpers';
 import hbs from 'htmlbars-inline-precompile';
 import { setupRenderingTest } from 'ember-qunit';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
@@ -140,5 +140,44 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
     assert.dom('input').hasValue('some new value');
     assert.dom('textarea').hasValue('some new value');
+  });
+
+  test('@onChange works', async function(assert) {
+    let onChangeNoAction = function() {
+      return;
+    };
+
+    let onChange = function(value) {
+      this.set('value', value);
+    };
+
+    this.set('value', '');
+    this.set('onChange', onChangeNoAction);
+
+    await render(hbs`
+      <TextInput
+        @value={{this.value}}
+        @onChange={{action this.onChange}}
+        aria-label="medium"
+        data-test-input />
+      <TextareaInput
+        @value={{this.value}}
+        @onChange={{action this.onChange}}
+        aria-label="medium"
+        data-test-textarea />
+    `);
+
+    await typeIn('[data-test-input]', 'd-');
+    await typeIn('[data-test-textarea]', 'd-');
+
+    assert.equal(this.value, '');
+
+    this.set('onChange', onChange);
+
+    await typeIn('[data-test-input]', 'input-');
+    await typeIn('[data-test-textarea]', 'textarea');
+
+    assert.dom('input').hasValue('d-input-textarea');
+    assert.dom('textarea').hasValue('d-input-textarea');
   });
 });

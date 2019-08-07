@@ -1,30 +1,32 @@
-{{! template-lint-disable no-invalid-interactive }}
-<div
-  id={{or this.args.id this.fieldsetId}}
-  local-class="Radioset"
-  role="radiogroup"
-  data-margin={{@margin}}
-  data-max-width={{@maxWidth}}
-  onkeyDown={{action this.onKeyDown}}
-  ...attributes>
-  {{! template-lint-enable no-invalid-interactive }}
-  {{yield (hash
-    Option=(component "radioset/option"
-      radiosetValue=@value
-      radiosetDisabled=@disabled
-      registerOption=(action this.registerOption)
-      unregisterOption=(action this.unregisterOption)
-      onChange=(action (mut @value))
-      errored=this.isErrored
-      margin="bottom-0.75"
-      maxWidth="34"
-    )
-  )}}
+{{#let (action (mut @value)) as |update|}}
+  {{! template-lint-disable no-invalid-interactive }}
+  <div
+    id={{or this.args.id this.fieldsetId}}
+    local-class="Radioset"
+    role="radiogroup"
+    data-margin={{@margin}}
+    data-max-width={{@maxWidth}}
+    onkeyDown={{action this.onKeyDown}}
+    ...attributes>
+    {{! template-lint-enable no-invalid-interactive }}
+    {{yield (hash
+      Option=(component "radioset/option"
+        radiosetValue=@value
+        radiosetDisabled=@disabled
+        registerOption=(action this.registerOption)
+        unregisterOption=(action this.unregisterOption)
+        onChange=(action this.updateValue update)
+        errored=this.isErrored
+        margin="bottom-0.75"
+        maxWidth="34"
+      )
+    )}}
 
-  <InputError
-    @showWhen={{this.showValidationErrors}}
-    @align="left"
-    id={{this.errorId}}>
-    {{this.validationErrors.firstObject.message}}
-  </InputError>
-</div>
+    <InputError
+      @showWhen={{this.showValidationErrors}}
+      @align="left"
+      id={{this.errorId}}>
+      {{this.validationErrors.firstObject.message}}
+    </InputError>
+  </div>
+{{/let}}

@@ -41,10 +41,11 @@ export default class Checkbox extends FormInput {
 
     // This ensures an indeterminate value goes to true on click
     let value = typeof this.args.value === 'boolean' ? !this.args.value : true;
-    update(value);
 
     if (this.args.onChange) {
       this.args.onChange(value);
+    } else {
+      update(value);
     }
   }
 

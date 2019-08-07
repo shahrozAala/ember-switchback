@@ -106,4 +106,41 @@ module('Integration | Component | Radioset', function(hooks) {
     await click('[data-option-two]');
     assert.equal(this.value, 'two');
   });
+
+  test('Can update value via @onChange', async function(assert) {
+    let onChangeNoAction = function() {
+      return;
+    };
+
+    let onChange = function(value) {
+      this.set('value', value);
+    };
+
+    this.set('value', '');
+    this.set('onChange', onChangeNoAction);
+
+    await render(hbs`
+      <Frame @padding="all-1" @margin="all-1">
+        <Radioset
+          @value={{this.value}}
+          @onChange={{action this.onChange}}
+          @requirements={{hash required=true}}
+          data-radioset as |r|>
+          <r.Option @value="one" data-option-one>One</r.Option>
+          <r.Option @value="two" data-option-two>Two</r.Option>
+          <r.Option @value="three" data-option-three>Three</r.Option>
+        </Radioset>
+      </Frame>
+    `);
+
+    await click('[data-option-one]');
+
+    assert.ok(this.value === '', 'Value is not updated');
+
+    this.set('onChange', onChange);
+
+    await click('[data-option-one]');
+
+    assert.ok(this.value === 'one', 'Value updated via @onChange');
+  });
 });

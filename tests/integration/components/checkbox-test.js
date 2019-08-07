@@ -93,4 +93,38 @@ module('Integration | Component | Checkbox', function(hooks) {
 
     assert.ok(this.value === true, 'False goes toto true.');
   });
+
+  test('Can update value via @onChange', async function(assert) {
+    let onChangeNoAction = function() {
+      return;
+    };
+
+    let onChange = function(value) {
+      this.set('value', value);
+    };
+
+    this.set('value', false);
+    this.set('onChange', onChangeNoAction);
+
+    await render(hbs`
+      <Frame @padding="all-1">
+        <Checkbox
+          @value={{this.value}}
+          @onChange={{action this.onChange}}
+          data-test-checkbox>
+          Label
+        </Checkbox>
+      </Frame>
+    `);
+
+    await click('[data-test-checkbox]');
+
+    assert.ok(this.value === false, 'Value is not updated');
+
+    this.set('onChange', onChange);
+
+    await triggerKeyEvent('[data-test-checkbox]', 'keydown', 32 /* Space */);
+
+    assert.ok(this.value === true, 'Value updated via @onChange');
+  });
 });

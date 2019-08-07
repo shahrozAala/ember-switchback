@@ -3,7 +3,6 @@ import { guidFor } from '@ember/object/internals';
 import { assert } from '@ember/debug';
 import { htmlSafe } from '@ember/string';
 import { action } from '@ember-decorators/object';
-import { get } from '@ember/object';
 import {
   UP_ARROW,
   DOWN_ARROW,
