@@ -29,6 +29,10 @@ The primary action of the page. There should generally only be one of these on t
 
 {{docs/buttons/button/variant-primary}}
 
+### text
+
+{{docs/buttons/button/variant-text}}
+
 ### dangerous
 
 Used when clicking the button performs a destructive action.

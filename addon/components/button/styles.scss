@@ -397,40 +397,72 @@ button.Button {
 /**
   * Variant: filter-activated
   */
-  @value brand100, brand300, brand500, brand700 from theme;
-  @value raisedGray100, raisedGray200 from "@outdoorsyco/ember-switchback/styles/shadow";
+@value brand100, brand300, brand500, brand700 from theme;
+@value raisedGray100, raisedGray200 from "@outdoorsyco/ember-switchback/styles/shadow";
 
-  .Button[data-variant=filter-activated] {
-    color: brand700;
-    background: brand500;
-    box-shadow: raisedGray100;
+.Button[data-variant=filter-activated] {
+  color: brand700;
+  background: brand500;
+  box-shadow: raisedGray100;
 
-    .content {
-      background: brand100;
-    }
+  .content {
+    background: brand100;
+  }
 
-    svg {
-      fill: brand500;
-    }
+  svg {
+    fill: brand500;
+  }
 
-    /* Hover */
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        box-shadow: raisedGray200;
-      }
-    }
-
-    /* Focused */
-    @include state-focused();
-
-    /* Active */
-    &:active,
-    &[data-active] {
-      background: brand300;
-      box-shadow: none;
-
-      .content {
-        box-shadow: insetShadow100;
-      }
+  /* Hover */
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      box-shadow: raisedGray200;
     }
   }
+
+  /* Focused */
+  @include state-focused();
+
+  /* Active */
+  &:active,
+  &[data-active] {
+    background: brand300;
+    box-shadow: none;
+
+    .content {
+      box-shadow: insetShadow100;
+    }
+  }
+}
+
+/**
+* Variant: text
+*/
+@value gray200, gray300, gray500, gray700 from "@outdoorsyco/ember-switchback/styles/color";
+@value contentBackground from "theme";
+
+.Button[data-variant=text] {
+  color: gray700;
+  background: contentBackground;
+
+  .content {
+    background: contentBackground;
+  }
+
+  svg {
+    fill: gray500;
+  }
+
+  /* Focused */
+  @include state-focused();
+
+  /* Disabled */
+  &[disabled] .content {
+    color: gray400;
+  }
+
+  /* Loading */
+  &[data-loading] .loading {
+    background: contentBackground;
+  }
+}

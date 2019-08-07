@@ -217,6 +217,56 @@ module('Integration | Component | Button', function(hooks) {
 
         <br><br>
 
+        <Button @variant="text" @size="tiny">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Tiny
+        </Button>
+
+        <Button @variant="text" @size="small">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Small
+        </Button>
+
+        <Button @variant="text">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Medium
+        </Button>
+
+        <Button @variant="text" @size="large">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Large
+        </Button>
+
+        <Button @variant="text" @disabled={{true}}>
+          Disabled
+        </Button>
+
+        <Button @variant="text" @active={{true}}>
+          Active
+        </Button>
+
+        <Button @variant="text" @focused={{true}}>
+          Focused
+        </Button>
+
+        <Button @variant="text" @errored={{true}}>
+          Errored
+        </Button>
+
+        <Button @variant="text" @loading={{true}}>
+          Loading
+        </Button>
+
+        <br><br>
+
         <Button @variant="filter-activated" @size="small">
           <svg>
             <use xlink:href="#example-icon" />
