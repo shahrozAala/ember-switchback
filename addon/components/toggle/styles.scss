@@ -18,10 +18,6 @@
 .Toggle.reverse-label {
   grid-template-columns: auto 4rem;
   grid-template-areas: "label toggle";
-
-  .toggle-label {
-    text-align: right;
-  }
 }
 
 //unchecked state
@@ -52,7 +48,12 @@
 
 .toggle-label {
   grid-area: label;
+  margin: 0 0 0 1rem;
 }
+
+  .reverse-label .toggle-label {
+    margin: 0 1rem 0 0;
+  }
 
 // checked state
 .toggle-element[aria-checked=true] {
