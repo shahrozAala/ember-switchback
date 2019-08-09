@@ -155,8 +155,8 @@ export default class FormInput extends Component {
     }
   }
 
-  willDestroyElement() {
-    super.willDestroyElement(...arguments);
+  destroy() {
+    super.destroy(...arguments);
 
     if (this.args.form) {
       this.args.form.unregisterInput(this);

@@ -268,7 +268,7 @@ module('Integration | Component | Form', function(hooks) {
 
     this.set('onSubmit', onSubmit);
     this.set('showInput', true);
-    this.set('name', 'Dave Laird');
+    this.set('name', '');
 
     await render(hbs`
       <Frame @padding="all-1" @margin="all-1">
@@ -298,7 +298,7 @@ module('Integration | Component | Form', function(hooks) {
 
     this.set('showInput', false);
 
-    click('[data-submit-button]');
+    await click('[data-submit-button]');
     await settled();
 
     assert.dom('[data-test-form-error]').hasText('Error saving form');
