@@ -104,15 +104,14 @@ export default class FormInput extends Component {
     const intl = this.switchback.intl;
     let messages = A();
 
-    if (this.args.disabled) {
+    if (this.args.disabled || !this.args.requirements) {
       return messages;
     }
 
     this.validators.forEach(validator => {
       try {
         let param = validator.param;
-        let paramValue =
-          param && this.args.requirements ? this.args.requirements[param] : undefined;
+        let paramValue = param ? this.args.requirements[param] : undefined;
 
         if (paramValue === undefined) {
           return;
