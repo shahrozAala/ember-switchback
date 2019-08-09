@@ -18,6 +18,7 @@ This component should not be used directly. See the {{link-to "prompt service" "
 
 The data to display gets passed in via an object with the following structure:
 
+- **iconUrl** - Url for a square image to display at the top.
 - **title** - The question that this modal is asking.
 - **description** - Gets displayed directly below the title and should expand on the title with less important but related information.
 - **accept** - Properties used by the accept button.
