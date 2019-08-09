@@ -77,6 +77,13 @@ export default class Form extends Component {
 
     try {
       yield this.args.onSubmit();
+
+      /**
+       * This resets the form so it can be reused without error
+       * messages immediately showing up when all the fields are
+       * reset to empty.
+       */
+      yield this.inputRegistry.setEach('isTouched', false);
     } catch (error) {
       this.onSubmitError = get(error, 'message');
     }
