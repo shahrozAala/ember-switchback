@@ -41,7 +41,7 @@
     "ember-css-modules-sass": "^1.0.1",
     "ember-decorators": "^5.2.0",
     "ember-element-helper": "^0.1.1",
-    "ember-functional-modifiers": "^0.2.0",
+    "ember-functional-modifiers": "^0.4.0",
     "ember-power-select": "^2.3.2",
     "postcss-color-mod-function": "^3.0.3",
     "resize-observer-polyfill": "^1.5.1",
