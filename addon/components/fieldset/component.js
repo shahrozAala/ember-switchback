@@ -1,4 +1,4 @@
-import Component from '@ember/component';
+import Component from 'sparkles-component';
 import { next } from '@ember/runloop';
 import { A } from '@ember/array';
 import { computed } from '@ember-decorators/object';
@@ -47,11 +47,7 @@ export default class Fieldset extends Component {
   /**
    * A registry of all child input components.
    */
-  inputRegistry;
-
-  didInsertElement() {
-    this.set('inputRegistry', A());
-  }
+  inputRegistry = A();
 
   /**
    * Adds a child input component to the registry.
