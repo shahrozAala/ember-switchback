@@ -49,16 +49,6 @@
 }
 
 /**
-* Instructions
-*/
-@value font200 from "@outdoorsyco/ember-switchback/styles/typography";
-@value gray700 from "@outdoorsyco/ember-switchback/styles/color";
-[data-text-style=instructions] {
-  font: font200;
-  color: gray700;
-}
-
-/**
  * headings
  */
 @value font300 from "@outdoorsyco/ember-switchback/styles/typography";

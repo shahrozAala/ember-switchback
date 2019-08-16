@@ -1,3 +1,10 @@
+/* stylelint-disable font-family-no-missing-generic-family-keyword */
+
+@value font200 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray700 from "@outdoorsyco/ember-switchback/styles/color";
+
 .Instructions {
   margin: -0.5rem 0 0.5rem 0;
+  font: font200;
+  color: gray700;
 }
