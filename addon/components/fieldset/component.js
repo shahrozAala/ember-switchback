@@ -70,7 +70,7 @@ export default class Fieldset extends Component {
 
   @computed('inputRegistry.@each.isErrored')
   get validationError() {
-    if (!this.inputRegistry) {
+    if (!this.inputRegistry.length) {
       return null;
     }
 
