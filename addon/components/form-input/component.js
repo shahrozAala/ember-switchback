@@ -48,6 +48,11 @@ export default class FormInput extends Component {
   inputId = `${guidFor(this)}--input`;
 
   /**
+   * Id to connect an input with a label via aria-labelledby
+   */
+  labelId = `${guidFor(this)}--label`;
+
+  /**
    * If there is a selector window open. Helps to maintain the focus appearance
    * even if the element does truly have focus as long as the selector window
    * is open.

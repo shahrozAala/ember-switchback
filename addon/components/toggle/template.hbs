@@ -10,6 +10,7 @@
       role="checkbox"
       aria-checked={{this.value}}
       aria-disabled={{to-string @disabled}}
+      aria-labelledby={{this.labelId}}
       data-errored={{to-string this.isErrored}}
       onclick={{action this.toggleSelect update}}
       onkeyDown={{action this.onKeyDown update}}
@@ -20,6 +21,7 @@
     </div>
 
     <Label
+      id={{this.labelId}}
       for={{this.inputId}}
       local-class="toggle-label"
       onclick={{action this.toggleSelect update}}>
