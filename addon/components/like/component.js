@@ -22,7 +22,7 @@ export default class Like extends Component {
   }
 
   @action
-  onLike(value) {
-    this.args.onLike(value);
+  onLike(value, event) {
+    this.args.onLike(value, event);
   }
 }
