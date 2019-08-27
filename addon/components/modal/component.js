@@ -102,12 +102,6 @@ export default class Modal extends Component {
     }
   }
 
-  @action
-  onResize() {
-    let vh = window.innerHeight * 0.01;
-    document.documentElement.style.setProperty('--vh', `${vh}px`);
-  }
-
   /**
    * Shows the modal and manages the focus state.
    */
@@ -117,9 +111,6 @@ export default class Modal extends Component {
 
     // Prevents the page from scrolling behind the modal
     document.body.style.overflow = 'hidden';
-
-    this.onResize();
-    window.addEventListener('resize', this.onResize);
 
     next(this, () => {
       if (this.windowElement) {
@@ -135,8 +126,6 @@ export default class Modal extends Component {
   @task
   hide = function*(options = { cancelled: false }) {
     this.renderModal = false;
-
-    window.removeEventListener('resize', this.onResize);
 
     if (this.previousFocusElement) {
       this.previousFocusElement.focus();
