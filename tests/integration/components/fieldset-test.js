@@ -13,6 +13,7 @@ module('Integration | Component | Fieldset', function(hooks) {
     this.set('expiry', '');
     this.set('vcc', '');
     this.set('country', '');
+    this.set('onchange', () => {});
     this.set('options', ['Canada', 'United Sates', 'Mexico']);
 
     await render(hbs`
@@ -56,6 +57,7 @@ module('Integration | Component | Fieldset', function(hooks) {
               @form={{f}}
               @group={{g}}
               @options={{this.options}}
+              @onChange={{action this.onchange}}
               @placeholder="Country"
               @requirements={{hash required=true}} as |option|>
               {{option}}

@@ -9,6 +9,7 @@ module('Integration | Component | Select', function(hooks) {
 
   test('Percy and a11y', async function(assert) {
     this.set('novalue', '');
+    this.set('onchange', () => {});
     this.set('value', 'Canada');
     this.set('options', ['Canada', 'United States', 'Mexico']);
 
@@ -18,6 +19,7 @@ module('Integration | Component | Select', function(hooks) {
         <Select
           @value={{this.novalue}}
           @options={{this.options}}
+          @onChange={{action this.onchange}}
           @margin="bottom-1" as |option|>
           {{option}}
         </Select>
@@ -25,6 +27,7 @@ module('Integration | Component | Select', function(hooks) {
         <Select
           @value={{this.novalue}}
           @options={{this.options}}
+          @onChange={{action this.onchange}}
           @placeholder="Please select an option"
           @margin="bottom-1" as |option|>
           {{option}}
@@ -33,6 +36,7 @@ module('Integration | Component | Select', function(hooks) {
         <Select
           @value={{this.value}}
           @options={{this.options}}
+          @onChange={{action this.onchange}}
           @margin="bottom-1" as |option|>
           {{option}}
         </Select>
@@ -40,6 +44,7 @@ module('Integration | Component | Select', function(hooks) {
         <Select
           @value={{this.value}}
           @disabled={{true}}
+          @onChange={{action this.onchange}}
           @options={{this.options}} as |option|>
           {{option}}
         </Select>
@@ -49,6 +54,7 @@ module('Integration | Component | Select', function(hooks) {
         <Select
           @value={{this.value}}
           @options={{this.options}}
+          @onChange={{action this.onchange}}
           data-test-select as |option|>
           {{option}}
         </Select>

@@ -1,3 +1,4 @@
+import { assert } from '@ember/debug';
 import FormInput from '../form-input/component';
 import { inject as service } from '@ember-decorators/service';
 
@@ -17,6 +18,15 @@ import { inject as service } from '@ember-decorators/service';
  */
 export default class Select extends FormInput {
   @service switchback;
+
+  constructor(args) {
+    super(args);
+
+    assert(
+      `You must pass an @onChange action to <Select>, you passed ${args.onChange}`,
+      typeof args.onChange === 'function',
+    );
+  }
 
   get noMatchesMessage() {
     let intl = this.switchback.intl;

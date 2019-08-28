@@ -18,7 +18,7 @@
     @disabled={{@disabled}}
     @noMatchesMessage={{this.noMatchesMessage}}
     @destination="switchback-select"
-    @onchange={{or @onChange (action (mut @value))}}
+    @onchange={{@onChange}}
     @onfocus={{perform this.focusIn}}
     @onblur={{perform this.focusOut}}
     @onopen={{action (mut this.selectorIsVisible) true}}
