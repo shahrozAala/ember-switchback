@@ -85,6 +85,10 @@ export default class Form extends Component {
        */
       yield this.inputRegistry.setEach('isTouched', false);
     } catch (error) {
+      if (error.name === 'TransitionAborted') {
+        return;
+      }
+
       this.onSubmitError = get(error, 'message');
     }
   };
