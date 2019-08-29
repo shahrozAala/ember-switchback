@@ -15,6 +15,7 @@ export default class Switchback extends Component {
   onDidInsert() {
     this.onResize();
     window.addEventListener('resize', this.onResize);
+    window.addEventListener('orientationchange', this.onResize);
   }
 
   @action
