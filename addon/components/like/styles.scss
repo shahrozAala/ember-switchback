@@ -92,14 +92,10 @@
 }
 
 @keyframes color {
-  0% {
-    transform: scale(0);
-  }
   25% {
     fill: hsl(0, 0, 100);
   }
   100% {
     fill: red500;
-    transform: scale(1);
   }
 }
