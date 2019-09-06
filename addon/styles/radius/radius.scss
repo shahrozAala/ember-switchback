@@ -1,0 +1,17 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+
+/* stylelint-disable */
+$radii: (
+  0: 0,
+  0.25: 0\.25,
+  0.5: 0\.5,
+);
+/* stylelint-enable */
+
+@each $size, $attr in $radii {
+  :global(.radius-all-#{$attr})    { border-radius: #{$size}rem; }
+  :global(.radius-top-#{$attr})    { border-top-left-radius: #{$size}rem; border-top-right-radius: #{$size}rem; }
+  :global(.radius-right-#{$attr})  { border-top-right-radius: #{$size}rem; border-bottom-right-radius: #{$size}rem; }
+  :global(.radius-bottom-#{$attr}) { border-bottom-left-radius: #{$size}rem; border-bottom-right-radius: #{$size}rem; }
+  :global(.radius-left-#{$attr})   { border-top-left-radius: #{$size}rem; border-bottom-left-radius: #{$size}rem; }
+}

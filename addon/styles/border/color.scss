@@ -1,0 +1,13 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+
+@value gray100, gray200, gray300, gray400, gray500, gray600, gray700, gray800, gray900 from "@outdoorsyco/ember-switchback/styles/color";
+
+:global(.border-gray100) { border: solid 1px gray100; }
+:global(.border-gray200) { border: solid 1px gray200; }
+:global(.border-gray300) { border: solid 1px gray300; }
+:global(.border-gray400) { border: solid 1px gray400; }
+:global(.border-gray500) { border: solid 1px gray500; }
+:global(.border-gray600) { border: solid 1px gray600; }
+:global(.border-gray700) { border: solid 1px gray700; }
+:global(.border-gray800) { border: solid 1px gray800; }
+:global(.border-gray900) { border: solid 1px gray900; }

@@ -15,6 +15,8 @@ Router.map(function() {
       this.route('margin');
       this.route('padding');
       this.route('text');
+      this.route('border');
+      this.route('radius');
     });
 
     this.route('scales', function() {

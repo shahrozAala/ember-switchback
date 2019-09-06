@@ -1,0 +1,18 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+
+/* stylelint-disable */
+$sizes: (
+  0: 0,
+  1px: 'px',
+);
+/* stylelint-enable */
+
+@each $size, $attr in $sizes {
+  :global(.border-all-#{$attr})     { border-top: #{$size}; border-right: #{$size}; border-bottom: #{$size}; border-left: #{$size}; }
+  :global(.border-x-#{$attr})       { border-left: #{$size}; border-right: #{$size};  }
+  :global(.border-y-#{$attr})       { border-top: #{$size};  border-bottom: #{$size}; }
+  :global(.border-top-#{$attr})     { border-top: #{$size};     }
+  :global(.border-right-#{$attr})   { border-right: #{$size};   }
+  :global(.border-bottom-#{$attr})  { border-bottom: #{$size};  }
+  :global(.border-left-#{$attr})    { border-left: #{$size};    }
+}
