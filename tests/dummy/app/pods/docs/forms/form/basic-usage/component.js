@@ -9,7 +9,9 @@ export default class FormBasicUsageComponent extends Component {
   @task
   onSubmit = function*() {
     yield timeout(1000);
-    throw new Error('Error saving form');
+    let error = new Error('Error saving form');
+    error.name = 'FormSubmit';
+    throw error;
   };
 }
 // END-SNIPPET

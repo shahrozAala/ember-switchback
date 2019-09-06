@@ -10,7 +10,9 @@ module('Integration | Component | Form', function(hooks) {
 
   test('Percy and a11y', async function(assert) {
     let onSubmit = async function() {
-      throw new Error('Error saving form');
+      let error = new Error('Error saving form');
+      error.name = 'FormSubmit';
+      throw error;
     };
 
     this.set('onSubmit', onSubmit);
@@ -160,7 +162,9 @@ module('Integration | Component | Form', function(hooks) {
 
   test('Error returned from onSubmit shows', async function(assert) {
     let onSubmit = async function() {
-      throw new Error('Error saving form');
+      let error = new Error('Error saving form');
+      error.name = 'FormSubmit';
+      throw error;
     };
 
     this.set('onSubmit', onSubmit);
@@ -225,7 +229,9 @@ module('Integration | Component | Form', function(hooks) {
 
   test("Disabled inputs don't stop form from submitting", async function(assert) {
     let onSubmit = async function() {
-      throw new Error('Error saving form');
+      let error = new Error('Error saving form');
+      error.name = 'FormSubmit';
+      throw error;
     };
 
     this.set('onSubmit', onSubmit);
@@ -263,7 +269,9 @@ module('Integration | Component | Form', function(hooks) {
 
   test("Inputs removed after first render don't cause errors", async function(assert) {
     let onSubmit = async function() {
-      throw new Error('Error saving form');
+      let error = new Error('Error saving form');
+      error.name = 'FormSubmit';
+      throw error;
     };
 
     this.set('onSubmit', onSubmit);
