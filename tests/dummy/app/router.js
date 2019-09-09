@@ -14,6 +14,7 @@ Router.map(function() {
       this.route('background');
       this.route('margin');
       this.route('padding');
+      this.route('shadow');
       this.route('text');
       this.route('border');
       this.route('radius');

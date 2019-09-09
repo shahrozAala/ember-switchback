@@ -1,0 +1,23 @@
+<div local-class="shadow-docs">
+  {{#docs-demo as |demo|}}
+    {{#demo.example name="shadow-value-shadow.hbs"}}
+      <div {{style shadow="200 hover:600"}}>
+        Element
+      </div>
+    {{/demo.example}}
+
+    {{demo.snippet "shadow-value-shadow.hbs"}}
+
+  {{/docs-demo}}
+
+  {{#docs-demo as |demo|}}
+    {{#demo.example name="shadow-value-shadow-inner.hbs"}}
+      <div {{style shadow="inner100"}}>
+        Element
+      </div>
+    {{/demo.example}}
+
+    {{demo.snippet "shadow-value-shadow-inner.hbs"}}
+
+  {{/docs-demo}}
+</div>
