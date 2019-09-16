@@ -1,0 +1,76 @@
+
+@value gray200, gray400, orange300, orange500, red400, red500 from "@outdoorsyco/ember-switchback/styles/color";
+@value erroredShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
+@value brand400, brand500 from "theme";
+
+.Star {
+  --stop-color-1: gray200;
+  --stop-color-2: gray400;
+
+  cursor: pointer;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: 2px;
+
+  stop {
+    transition: stop-color 0.3s;
+  }
+}
+
+.state-shadow {
+  opacity: 0;
+  fill: brand500;
+  transition: opacity 0.3s;
+}
+
+.state-border {
+  opacity: 0;
+  fill: brand400;
+  transition: opacity 0.3s;
+}
+
+.fill {
+  transition: transform 0.4s, opacity 0.2s;
+  transform-origin: 50% 50%;
+  transform: scale(0.1);
+  opacity: 0;
+}
+
+/* Selected */
+.Star[data-state=full] {
+  --stop-color-1: orange300;
+  --stop-color-2: orange500;
+
+  .fill {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Errored */
+.Star[data-errored=true] .state-shadow {
+  fill: red500;
+  opacity: 0.2;
+}
+
+.Star[data-errored=true] .state-border {
+  fill: red400;
+  opacity: 1;
+}
+
+/* Focused */
+.Star[data-focused=true] .state-shadow {
+  fill: brand500;
+  opacity: 0.2;
+}
+
+.Star[data-focused=true] .state-border {
+  fill: brand400;
+  opacity: 1;
+}
+
+/* Hover */
+.Star:hover {
+  --stop-color-1: orange300;
+  --stop-color-2: orange500;
+}

@@ -1,0 +1,9 @@
+.RatingInput {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+
+  &:focus {
+    outline: solid 0.25rem transparent;
+  }
+}

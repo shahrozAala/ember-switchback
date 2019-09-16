@@ -1,0 +1,19 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="rating-input-argument-requirements.hbs"}}
+    <Form as |f|>
+      <Field>
+        <RatingInput
+          @form={{f}}
+          @value={{this.value}}
+          @onChange={{action this.updateValue}}
+          @requirements={{hash required=true}} />
+      </Field>
+
+      <Button @size="small" @type="submit">
+        Submit
+      </Button>
+    </Form>
+  {{/demo.example}}
+
+  {{demo.snippet "rating-input-argument-requirements.hbs"}}
+{{/docs-demo}}

@@ -1,0 +1,53 @@
+<div
+  local-class="RatingInput"
+  aria-valuenow={{@value}}
+  aria-valuetext={{or @minValueText 0}}
+  aria-label={{or @ratingInputLabel "Rating"}}
+  aria-errormessage={{if this.showValidationErrors this.errorId}}
+  tabindex="0"
+  onfocus={{perform this.focusIn}}
+  onblur={{perform this.focusOut}}
+  onkeydown={{action this.onKeyDown}}
+  ...attributes
+  data-errored={{to-string this.isErrored}}
+  data-test-rating-input={{true}}>
+
+  <RatingInput::Star
+    @value="1"
+    @currentValue={{@value}}
+    @onChange={{@onChange}}
+    @errored={{this.isErrored}}
+    @focused={{this.inputHasFocus}} />
+  <RatingInput::Star
+    @value="2"
+    @currentValue={{@value}}
+    @onChange={{@onChange}}
+    @errored={{this.isErrored}}
+    @focused={{this.inputHasFocus}} />
+  <RatingInput::Star
+    @value="3"
+    @currentValue={{@value}}
+    @onChange={{@onChange}}
+    @errored={{this.isErrored}}
+    @focused={{this.inputHasFocus}} />
+  <RatingInput::Star
+    @value="4"
+    @currentValue={{@value}}
+    @onChange={{@onChange}}
+    @errored={{this.isErrored}}
+    @focused={{this.inputHasFocus}} />
+  <RatingInput::Star
+    @value="5"
+    @currentValue={{@value}}
+    @onChange={{@onChange}}
+    @errored={{this.isErrored}}
+    @focused={{this.inputHasFocus}} />
+
+  <InputError
+    id={{this.errorId}}
+    @showWhen={{this.showValidationErrors}}
+    @align="left"
+    data-test-rating-input-error={{true}}>
+    {{this.validationErrors.firstObject.message}}
+  </InputError>
+</div>

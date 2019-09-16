@@ -54,6 +54,7 @@ Router.map(function() {
       this.route('select');
       this.route('counter');
       this.route('range');
+      this.route('rating-input');
     });
 
     this.route('modals', function() {
