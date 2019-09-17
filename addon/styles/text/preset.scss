@@ -26,6 +26,18 @@
 }
 
 /**
+* Label
+*/
+@value font200 from "@outdoorsyco/ember-switchback/styles/typography";
+@value gray900 from "@outdoorsyco/ember-switchback/styles/color";
+:global(.text-pre-label) {
+  font: font200;
+  color: gray900;
+  font-weight: 500;
+  margin: 0 0 0.5rem 0;
+}
+
+/**
 * Instructions
 */
 @value font200 from "@outdoorsyco/ember-switchback/styles/typography";
