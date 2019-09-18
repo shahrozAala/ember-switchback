@@ -24,6 +24,14 @@ Disables the select.
 An object providing custom error messages to show when validation fails.
 
 
+### loading
+`{boolean}`
+
+Shows a loading spinner next to placeholder text if set to true and there is no value assigned to the select. Should be used to indicate the options are currently being fetched.
+
+{{docs/forms/select/argument-loading}}
+
+
 ### margin
 `{string} '{device?}:{side}-{size}'`
 

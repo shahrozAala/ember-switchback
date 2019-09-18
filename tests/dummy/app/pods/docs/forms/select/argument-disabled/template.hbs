@@ -2,6 +2,7 @@
   {{#demo.example name="select-argument-disabled.hbs"}}
     <Select
       @value={{this.value}}
+      @onChange={{action (mut this.value)}}
       @disabled={{true}}
       @options={{array "Canada" "United States" "Mexico"}}
       @placeholder="Select a country" as |option|>

@@ -3,6 +3,7 @@
     <Select
       @size="medium"
       @value={{this.value}}
+      @onChange={{action (mut this.value)}}
       @options={{array "" "Canada" "United States" "Mexico"}}
       @placeholder="Medium"
       @margin="bottom-1" as |option|>
@@ -12,6 +13,7 @@
     <Select
       @size="large"
       @value={{this.value}}
+      @onChange={{action (mut this.value)}}
       @options={{array "" "Canada" "United States" "Mexico"}}
       @placeholder="Large" as |option|>
       {{option}}

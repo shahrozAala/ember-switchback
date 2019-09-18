@@ -16,6 +16,19 @@ module('Integration | Component | Select', function(hooks) {
     await render(hbs`
       <Switchback />
       <Frame @padding="all-1" @margin="all-1">
+        <Heading {{style margin="bottom-15"}}>Open Select</Heading>
+
+        <Select
+          @value={{this.value}}
+          @options={{this.options}}
+          @onChange={{action this.onchange}}
+          {{style margin="y-15"}}
+          data-test-select as |option|>
+          {{option}}
+        </Select>
+
+        <Heading {{style margin="bottom-1"}}>Default</Heading>
+
         <Select
           @value={{this.novalue}}
           @options={{this.options}}
@@ -23,6 +36,8 @@ module('Integration | Component | Select', function(hooks) {
           @margin="bottom-1" as |option|>
           {{option}}
         </Select>
+
+        <Heading {{style margin="top-2 bottom-1"}}>Placeholder</Heading>
 
         <Select
           @value={{this.novalue}}
@@ -33,6 +48,19 @@ module('Integration | Component | Select', function(hooks) {
           {{option}}
         </Select>
 
+        <Heading {{style margin="top-2 bottom-1"}}>Placeholder - Loading</Heading>
+
+        <Select
+          @value={{this.novalue}}
+          @loading={{true}}
+          @placeholder="Country"
+          @onChange={{action this.onchange}}
+          @options={{this.options}} as |option|>
+          {{option}}
+        </Select>
+
+        <Heading {{style margin="top-2 bottom-1"}}>Value</Heading>
+
         <Select
           @value={{this.value}}
           @options={{this.options}}
@@ -40,6 +68,8 @@ module('Integration | Component | Select', function(hooks) {
           @margin="bottom-1" as |option|>
           {{option}}
         </Select>
+
+        <Heading {{style margin="top-2 bottom-1"}}>Disabled</Heading>
 
         <Select
           @value={{this.value}}
@@ -50,15 +80,6 @@ module('Integration | Component | Select', function(hooks) {
         </Select>
       </Frame>
 
-      <Frame @padding="all-1" @margin="all-1 y-10">
-        <Select
-          @value={{this.value}}
-          @options={{this.options}}
-          @onChange={{action this.onchange}}
-          data-test-select as |option|>
-          {{option}}
-        </Select>
-      </Frame>
     `);
 
     await click('[data-test-select] [role="button"]');

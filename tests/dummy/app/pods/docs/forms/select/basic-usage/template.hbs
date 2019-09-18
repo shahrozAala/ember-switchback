@@ -2,6 +2,7 @@
   {{#demo.example name="select-basic-usage.hbs"}}
     <Select
       @value={{this.value}}
+      @onChange={{action (mut this.value)}}
       @options={{this.options}}
       @searchField="name"
       @placeholder="Select a country" as |option|>
