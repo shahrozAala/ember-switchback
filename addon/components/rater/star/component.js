@@ -2,7 +2,7 @@ import Component, { tracked } from 'sparkles-component';
 import { guidFor } from '@ember/object/internals';
 
 /**
- * Adds a star to Rating Input.
+ * Adds a star to Rater.
  *
  * @public
  */

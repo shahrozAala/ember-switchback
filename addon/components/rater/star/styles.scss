@@ -1,5 +1,5 @@
 
-@value gray200, gray400, orange300, orange500, red400, red500 from "@outdoorsyco/ember-switchback/styles/color";
+@value gray200, gray400, orange300, orange500, orange600, red400, red500 from "@outdoorsyco/ember-switchback/styles/color";
 @value erroredShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 @value brand400, brand500 from "theme";
 
@@ -67,6 +67,14 @@
 .Star[data-focused=true] .state-border {
   fill: brand400;
   opacity: 1;
+}
+
+.Star[data-focused=true][data-state=full] .state-shadow {
+  fill: orange500;
+}
+
+.Star[data-focused=true][data-state=full] .state-border {
+  fill: orange600;
 }
 
 /* Hover */

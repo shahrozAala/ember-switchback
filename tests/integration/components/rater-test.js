@@ -5,39 +5,40 @@ import { percySnapshot } from 'ember-percy';
 import hbs from 'htmlbars-inline-precompile';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 
-module('Integration | Component | Rating Input', function(hooks) {
+module('Integration | Component | Rater', function(hooks) {
   setupRenderingTest(hooks);
 
   test('Percy and a11y', async function(assert) {
     this.set('rating', 0);
+    this.set('midRating', 2);
 
     await render(hbs`
       <Frame @padding="all-1" @margin="all-1">
         <Heading {{style margin="bottom-1"}}>Ratings</Heading>
 
-        <RatingInput
+        <Rater
           @value=1
           @onChange={{action (mut this.novalue)}} />
 
-        <RatingInput
+        <Rater
           @value=2
           @onChange={{action (mut this.novalue)}} />
 
-        <RatingInput
+        <Rater
           @value=3
           @onChange={{action (mut this.novalue)}} />
 
-        <RatingInput
+        <Rater
           @value=4
           @onChange={{action (mut this.novalue)}} />
 
-        <RatingInput
+        <Rater
           @value=5
           @onChange={{action (mut this.novalue)}} />
 
         <Heading {{style margin="top-1 bottom-3"}}>Errored</Heading>
 
-        <RatingInput
+        <Rater
           @value={{this.empty}}
           @onChange={{action (mut this.empty)}}
           @requirements={{hash required=true}}
@@ -45,8 +46,8 @@ module('Integration | Component | Rating Input', function(hooks) {
 
         <Heading {{style margin="y-1"}}>Focused</Heading>
 
-        <RatingInput
-          @value={{this.rating}}
+        <Rater
+          @value={{this.midRating}}
           @onChange={{action (mut this.rating)}}
           data-test-focus />
       </Frame>
@@ -81,7 +82,7 @@ module('Integration | Component | Rating Input', function(hooks) {
 
     await render(hbs`
       <Form @onSubmit={{action this.onSubmit}} as |f|>
-        <RatingInput
+        <Rater
           @form={{f}}
           @requirements={{hash required=true}}
           @value={{this.rating}}
@@ -90,8 +91,8 @@ module('Integration | Component | Rating Input', function(hooks) {
       </Form>
     `);
 
-    await focus('[data-test-rating-input]');
-    await blur('[data-test-rating-input]');
+    await focus('[data-test-rater]');
+    await blur('[data-test-rater]');
 
     await settled();
 
@@ -138,38 +139,38 @@ module('Integration | Component | Rating Input', function(hooks) {
     });
 
     await render(hbs`
-      <RatingInput
+      <Rater
         @value={{this.rating}}
         @onChange={{action this.onChange}}
       />
     `);
 
-    await click('[data-test-rating-input]');
+    await click('[data-test-rater]');
 
-    await triggerKeyEvent('[data-test-rating-input]', 'keydown', 38); /* UP */
+    await triggerKeyEvent('[data-test-rater]', 'keydown', 38); /* UP */
     assert.equal(this.rating, 1);
 
-    await triggerKeyEvent('[data-test-rating-input]', 'keydown', 39); /* RIGHT */
+    await triggerKeyEvent('[data-test-rater]', 'keydown', 39); /* RIGHT */
     assert.equal(this.rating, 2);
 
-    await triggerKeyEvent('[data-test-rating-input]', 'keydown', 39); /* RIGHT */
+    await triggerKeyEvent('[data-test-rater]', 'keydown', 39); /* RIGHT */
     assert.equal(this.rating, 3);
 
-    await triggerKeyEvent('[data-test-rating-input]', 'keydown', 40); /* DOWN */
+    await triggerKeyEvent('[data-test-rater]', 'keydown', 40); /* DOWN */
     assert.equal(this.rating, 2);
 
-    await triggerKeyEvent('[data-test-rating-input]', 'keydown', 37); /* LEFT */
+    await triggerKeyEvent('[data-test-rater]', 'keydown', 37); /* LEFT */
     assert.equal(this.rating, 1);
 
-    await triggerKeyEvent('[data-test-rating-input]', 'keydown', 36); /* HOME */
+    await triggerKeyEvent('[data-test-rater]', 'keydown', 36); /* HOME */
     assert.equal(this.rating, 1);
 
-    await triggerKeyEvent('[data-test-rating-input]', 'keydown', 35); /* END */
+    await triggerKeyEvent('[data-test-rater]', 'keydown', 35); /* END */
     assert.equal(this.rating, 5);
 
     this.set('rating', 'test');
 
-    await triggerKeyEvent('[data-test-rating-input]', 'keydown', 38); /* UP */
+    await triggerKeyEvent('[data-test-rater]', 'keydown', 38); /* UP */
     assert.equal(this.rating, 1);
   });
 });

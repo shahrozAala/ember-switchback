@@ -13,17 +13,17 @@ import {
  * A star rating component.
  *
  * ```
- * <RatingInput
+ * <Rater
  *   @value={{this.rating}}
  *   @onChange={{action updateRating}}
  * />
  * ```
  * @public
  */
-export default class RatingInput extends FormInput {
+export default class Rater extends FormInput {
   constructor(args) {
     super(...arguments);
-    assert('You must provide an @onChange action to Rating Input', args.onChange);
+    assert('You must provide an @onChange action to Rater', args.onChange);
   }
 
   /**

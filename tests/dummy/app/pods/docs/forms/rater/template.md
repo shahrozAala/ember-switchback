@@ -1,17 +1,17 @@
-# Rating Input
+# Rater
 
-A star rating component.
+An input that lets the user rate something out of 5 stars.
 
 ## Basic Usage
 
-{{docs/forms/rating-input/basic-usage}}
+{{docs/forms/rater/basic-usage}}
 
 ## Arguments
 
 ### value
 `{number}`
 
-Assigns a value to to the Rating Input. Most invocations will provide a value of 0.
+Assigns a value to to the Rater. Most invocations will provide a value of 0.
 
 ### onChange
 `{closure-action}`
@@ -24,7 +24,7 @@ Called when the user clicks on a star.
 
 Object describing which validations to run on the value.
 
-{{docs/forms/rating-input/argument-requirements}}
+{{docs/forms/rater/argument-requirements}}
 
 
 ### errorMessages

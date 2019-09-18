@@ -1,0 +1,9 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="rater-basic-usage.hbs"}}
+    <Rater
+      @value={{this.value}}
+      @onChange={{action this.updateValue}} />
+  {{/demo.example}}
+
+  {{demo.snippet "rater-basic-usage.hbs"}}
+{{/docs-demo}}

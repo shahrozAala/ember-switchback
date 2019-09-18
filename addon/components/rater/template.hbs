@@ -1,5 +1,5 @@
 <div
-  local-class="RatingInput"
+  local-class="Rater"
   aria-valuenow={{@value}}
   aria-valuetext={{or @minValueText 0}}
   aria-label={{or @ratingInputLabel "Rating"}}
@@ -10,33 +10,33 @@
   onkeydown={{action this.onKeyDown}}
   ...attributes
   data-errored={{to-string this.isErrored}}
-  data-test-rating-input={{true}}>
+  data-test-rater={{true}}>
 
-  <RatingInput::Star
+  <Rater::Star
     @value="1"
     @currentValue={{@value}}
     @onChange={{@onChange}}
     @errored={{this.isErrored}}
     @focused={{this.inputHasFocus}} />
-  <RatingInput::Star
+  <Rater::Star
     @value="2"
     @currentValue={{@value}}
     @onChange={{@onChange}}
     @errored={{this.isErrored}}
     @focused={{this.inputHasFocus}} />
-  <RatingInput::Star
+  <Rater::Star
     @value="3"
     @currentValue={{@value}}
     @onChange={{@onChange}}
     @errored={{this.isErrored}}
     @focused={{this.inputHasFocus}} />
-  <RatingInput::Star
+  <Rater::Star
     @value="4"
     @currentValue={{@value}}
     @onChange={{@onChange}}
     @errored={{this.isErrored}}
     @focused={{this.inputHasFocus}} />
-  <RatingInput::Star
+  <Rater::Star
     @value="5"
     @currentValue={{@value}}
     @onChange={{@onChange}}
@@ -47,7 +47,7 @@
     id={{this.errorId}}
     @showWhen={{this.showValidationErrors}}
     @align="left"
-    data-test-rating-input-error={{true}}>
+    data-test-rater-error={{true}}>
     {{this.validationErrors.firstObject.message}}
   </InputError>
 </div>
