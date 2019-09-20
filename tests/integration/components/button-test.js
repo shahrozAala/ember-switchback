@@ -17,6 +17,8 @@ module('Integration | Component | Button', function(hooks) {
       </svg>
 
       <Frame @padding="all-1">
+        <Heading {{style margin="y-1"}}>gray-secondary</Heading>
+
         <Button @size="tiny">
           <svg>
             <use xlink:href="#example-icon" />
@@ -65,207 +67,307 @@ module('Integration | Component | Button', function(hooks) {
           Loading
         </Button>
 
-        <br><br>
+        <Heading {{style margin="bottom-1"}}>gray-tertiary</Heading>
 
-        <Button @variant="primary" @size="tiny">
+        <Button @variant="gray-tertiary" @size="tiny">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Tiny
         </Button>
 
-        <Button @variant="primary" @size="small">
+        <Button @variant="gray-tertiary" @size="small">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Small
         </Button>
 
-        <Button @variant="primary">
+        <Button @variant="gray-tertiary">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Medium
         </Button>
 
-        <Button @variant="primary" @size="large">
+        <Button @variant="gray-tertiary" @size="large">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Large
         </Button>
 
-        <Button @variant="primary" @disabled={{true}}>
+        <Button @variant="gray-tertiary" @disabled={{true}}>
           Disabled
         </Button>
 
-        <Button @variant="primary" @active={{true}}>
+        <Button @variant="gray-tertiary" @active={{true}}>
           Active
         </Button>
 
-        <Button @variant="primary" @focused={{true}}>
+        <Button @variant="gray-tertiary" @focused={{true}}>
           Focused
         </Button>
 
-        <Button @variant="primary" @errored={{true}}>
+        <Button @variant="gray-tertiary" @errored={{true}}>
           Errored
         </Button>
 
-        <Button @variant="primary" @loading={{true}}>
+        <Button @variant="gray-tertiary" @loading={{true}}>
           Loading
         </Button>
 
-        <br><br>
+        <Heading {{style margin="y-1"}}>brand-primary</Heading>
 
-        <Button @variant="dangerous" @size="tiny">
+        <Button @variant="brand-primary" @size="tiny">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Tiny
         </Button>
 
-        <Button @variant="dangerous" @size="small">
+        <Button @variant="brand-primary" @size="small">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Small
         </Button>
 
-        <Button @variant="dangerous">
+        <Button @variant="brand-primary">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Medium
         </Button>
 
-        <Button @variant="dangerous" @size="large">
+        <Button @variant="brand-primary" @size="large">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Large
         </Button>
 
-        <Button @variant="dangerous" @disabled={{true}}>
+        <Button @variant="brand-primary" @disabled={{true}}>
           Disabled
         </Button>
 
-        <Button @variant="dangerous" @active={{true}}>
+        <Button @variant="brand-primary" @active={{true}}>
           Active
         </Button>
 
-        <Button @variant="dangerous" @focused={{true}}>
+        <Button @variant="brand-primary" @focused={{true}}>
           Focused
         </Button>
 
-        <Button @variant="dangerous" @errored={{true}}>
+        <Button @variant="brand-primary" @errored={{true}}>
           Errored
         </Button>
 
-        <Button @variant="dangerous" @loading={{true}}>
+        <Button @variant="brand-primary" @loading={{true}}>
           Loading
         </Button>
 
-        <br><br>
+        <Heading {{style margin="y-1"}}>brand-secondary</Heading>
 
-        <Button @variant="red" @size="tiny">
+        <Button @variant="brand-secondary" @size="tiny">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Tiny
         </Button>
 
-        <Button @variant="red" @size="small">
+        <Button @variant="brand-secondary" @size="small">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Small
         </Button>
 
-        <Button @variant="red">
+        <Button @variant="brand-secondary">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Medium
         </Button>
 
-        <Button @variant="red" @size="large">
+        <Button @variant="brand-secondary" @size="large">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Large
         </Button>
 
-        <Button @variant="red" @disabled={{true}}>
+        <Button @variant="brand-secondary" @disabled={{true}}>
           Disabled
         </Button>
 
-        <Button @variant="red" @active={{true}}>
+        <Button @variant="brand-secondary" @active={{true}}>
           Active
         </Button>
 
-        <Button @variant="red" @focused={{true}}>
+        <Button @variant="brand-secondary" @focused={{true}}>
           Focused
         </Button>
 
-        <Button @variant="red" @errored={{true}}>
+        <Button @variant="brand-secondary" @errored={{true}}>
           Errored
         </Button>
 
-        <Button @variant="red" @loading={{true}}>
+        <Button @variant="brand-secondary" @loading={{true}}>
           Loading
         </Button>
 
-        <br><br>
+        <Heading {{style margin="y-1"}}>brand-tertiary</Heading>
 
-        <Button @variant="text" @size="tiny">
+        <Button @variant="brand-tertiary" @size="tiny">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Tiny
         </Button>
 
-        <Button @variant="text" @size="small">
+        <Button @variant="brand-tertiary" @size="small">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Small
         </Button>
 
-        <Button @variant="text">
+        <Button @variant="brand-tertiary">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Medium
         </Button>
 
-        <Button @variant="text" @size="large">
+        <Button @variant="brand-tertiary" @size="large">
           <svg>
             <use xlink:href="#example-icon" />
           </svg>
           Large
         </Button>
 
-        <Button @variant="text" @disabled={{true}}>
+        <Button @variant="brand-tertiary" @disabled={{true}}>
           Disabled
         </Button>
 
-        <Button @variant="text" @active={{true}}>
+        <Button @variant="brand-tertiary" @active={{true}}>
           Active
         </Button>
 
-        <Button @variant="text" @focused={{true}}>
+        <Button @variant="brand-tertiary" @focused={{true}}>
           Focused
         </Button>
 
-        <Button @variant="text" @errored={{true}}>
+        <Button @variant="brand-tertiary" @errored={{true}}>
           Errored
         </Button>
 
-        <Button @variant="text" @loading={{true}}>
+        <Button @variant="brand-tertiary" @loading={{true}}>
           Loading
         </Button>
 
-        <br><br>
+        <Heading {{style margin="y-1"}}>red-primary</Heading>
+
+        <Button @variant="red-primary" @size="tiny">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Tiny
+        </Button>
+
+        <Button @variant="red-primary" @size="small">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Small
+        </Button>
+
+        <Button @variant="red-primary">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Medium
+        </Button>
+
+        <Button @variant="red-primary" @size="large">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Large
+        </Button>
+
+        <Button @variant="red-primary" @disabled={{true}}>
+          Disabled
+        </Button>
+
+        <Button @variant="red-primary" @active={{true}}>
+          Active
+        </Button>
+
+        <Button @variant="red-primary" @focused={{true}}>
+          Focused
+        </Button>
+
+        <Button @variant="red-primary" @errored={{true}}>
+          Errored
+        </Button>
+
+        <Button @variant="red-primary" @loading={{true}}>
+          Loading
+        </Button>
+
+        <Heading {{style margin="y-1"}}>red-secondary</Heading>
+
+        <Button @variant="red-secondary" @size="tiny">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Tiny
+        </Button>
+
+        <Button @variant="red-secondary" @size="small">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Small
+        </Button>
+
+        <Button @variant="red-secondary">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Medium
+        </Button>
+
+        <Button @variant="red-secondary" @size="large">
+          <svg>
+            <use xlink:href="#example-icon" />
+          </svg>
+          Large
+        </Button>
+
+        <Button @variant="red-secondary" @disabled={{true}}>
+          Disabled
+        </Button>
+
+        <Button @variant="red-secondary" @active={{true}}>
+          Active
+        </Button>
+
+        <Button @variant="red-secondary" @focused={{true}}>
+          Focused
+        </Button>
+
+        <Button @variant="red-secondary" @errored={{true}}>
+          Errored
+        </Button>
+
+        <Button @variant="red-secondary" @loading={{true}}>
+          Loading
+        </Button>
+
+        <Heading {{style margin="y-1"}}>filter-activated</Heading>
 
         <Button @variant="filter-activated" @size="small">
           <svg>
@@ -305,7 +407,7 @@ module('Integration | Component | Button', function(hooks) {
   test('Arguments get applied as data attributes', async function(assert) {
     await render(hbs`
       <Button
-        @variant="primary"
+        @variant="brand-primary"
         @size="small"
         @width="full"
         @margin="all-1"
@@ -319,7 +421,7 @@ module('Integration | Component | Button', function(hooks) {
       </Button>
     `);
 
-    assert.dom('button').hasAttribute('data-variant', 'primary', '@variant');
+    assert.dom('button').hasAttribute('data-variant', 'brand-primary', '@variant');
     assert.dom('button').hasAttribute('data-size', 'small', '@size');
     assert.dom('button').hasAttribute('data-width', 'full', '@width');
     assert.dom('button').hasAttribute('data-margin', 'all-1', '@margin');

@@ -16,7 +16,7 @@ import fade from 'ember-animated/transitions/fade';
  *    @form={{f}}
  *    @requirements={{hash required=true}} />
  *  <Button
- *    @variant="primary"
+ *    @variant="brand-primary"
  *    @loading={{f.isLoading}}
  *    type="submit">
  *    Save Changes

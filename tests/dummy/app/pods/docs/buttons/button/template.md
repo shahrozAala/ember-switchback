@@ -17,33 +17,33 @@ You can include an icon before the button label with an SVG.
 
 ## Variants
 
-### default
+### brand-primary
 
-General button to be used in most circumstances.
+{{docs/buttons/button/variant-brand-primary}}
 
-{{docs/buttons/button/variant-default}}
+### brand-secondary
 
-### primary
+{{docs/buttons/button/variant-brand-secondary}}
 
-The primary action of the page. There should generally only be one of these on the page.
+### brand-tertiary
 
-{{docs/buttons/button/variant-primary}}
+{{docs/buttons/button/variant-brand-tertiary}}
 
-### text
+### gray-secondary
 
-{{docs/buttons/button/variant-text}}
+{{docs/buttons/button/variant-gray-secondary}}
 
-### dangerous
+### gray-tertiary
 
-Used when clicking the button performs a destructive action.
+{{docs/buttons/button/variant-gray-tertiary}}
 
-{{docs/buttons/button/variant-dangerous}}
+### red-primary
 
-### red
+{{docs/buttons/button/variant-red-primary}}
 
-Used for sharing.
+### red-secondary
 
-{{docs/buttons/button/variant-red}}
+{{docs/buttons/button/variant-red-secondary}}
 
 
 ## Arguments
@@ -94,7 +94,7 @@ Controls the size of the button.
 Controls the tag used by the button.
 
 ### variant
-`{string} '`**`default`**`| primary | dangerous'`
+`{string} '`**`gray-secondary`**`'`
 
 Sets the aesthetic style of the button.
 

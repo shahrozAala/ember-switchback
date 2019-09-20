@@ -53,7 +53,7 @@ module('Integration | Component | Form', function(hooks) {
           </Field>
 
           <Button
-            @variant="primary"
+            @variant="brand-primary"
             @loading={{f.isLoading}}
             type="submit"
             data-submit-button>
@@ -74,7 +74,7 @@ module('Integration | Component | Form', function(hooks) {
           </Field>
 
           <Button
-            @variant="primary"
+            @variant="brand-primary"
             @loading={{f.isLoading}}
             type="submit"
             data-submit-button-two>
@@ -144,7 +144,7 @@ module('Integration | Component | Form', function(hooks) {
           </Field>
 
           <Button
-            @variant="primary"
+            @variant="brand-primary"
             @loading={{f.isLoading}}
             type="submit"
             data-submit-button>
@@ -182,7 +182,7 @@ module('Integration | Component | Form', function(hooks) {
           </Field>
 
           <Button
-            @variant="primary"
+            @variant="brand-primary"
             @loading={{f.isLoading}}
             type="submit"
             data-submit-button>
@@ -211,7 +211,7 @@ module('Integration | Component | Form', function(hooks) {
       <Frame @padding="all-1" @margin="all-1">
         <Form @onSubmit={{action this.onSubmit}} as |f|>
           <Button
-            @variant="primary"
+            @variant="brand-primary"
             @loading={{f.isLoading}}
             type="submit"
             data-submit-button>
@@ -251,7 +251,7 @@ module('Integration | Component | Form', function(hooks) {
           </Field>
 
           <Button
-            @variant="primary"
+            @variant="brand-primary"
             @loading={{f.isLoading}}
             type="submit"
             data-submit-button>
@@ -294,7 +294,7 @@ module('Integration | Component | Form', function(hooks) {
           {{/if}}
 
           <Button
-            @variant="primary"
+            @variant="brand-primary"
             @loading={{f.isLoading}}
             type="submit"
             data-submit-button>

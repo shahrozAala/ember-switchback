@@ -57,7 +57,7 @@ button.Button {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 500;
+  font-weight: 600;
 
   svg {
     fill: currentColor;
@@ -74,31 +74,31 @@ button.Button {
   height: calc(1.5rem - 2px);
   line-height: 1.5rem;
   padding: 0 0.25rem;
-  grid-gap: 0.45rem;
+  grid-gap: 0.5rem;
 }
 
 .Button[data-size=small] .label {
   font-size: 0.9em;
   height: calc(2.25rem - 2px);
   line-height: 2rem;
-  padding: 0 0.75rem;
-  grid-gap: 0.45rem;
+  padding: 0 1rem;
+  grid-gap: 0.5rem;
 }
 
 .Button[data-size=medium] .label {
   font-size: 1em;
   height: calc(3rem - 2px);
   line-height: 2.7rem;
-  padding: 0 1.2rem;
-  grid-gap: 0.6rem;
+  padding: 0 1.5rem;
+  grid-gap: 0.5rem;
 }
 
 .Button[data-size=large] .label {
   font-size: 1.2em;
   height: calc(3.5rem - 2px);
   line-height: 3.4rem;
-  padding: 0 1.5rem;
-  grid-gap: 0.75rem;
+  padding: 0 1.75rem;
+  grid-gap: 0.5rem;
 }
 
 /* Widths */
@@ -157,7 +157,7 @@ button.Button {
 .Button[disabled] {
   cursor: default;
   pointer-events: none;
-  opacity: 0.6;
+  opacity: 0.7;
 }
 
 /* Loading */
@@ -179,16 +179,16 @@ button.Button {
 
 
 /**
-  * Variant: default
+  * Variant: gray-secondary
   */
-@value gray200, gray300, gray500, gray700 from "@outdoorsyco/ember-switchback/styles/color";
+@value gray100, gray200, gray300, gray400, gray500, gray600, gray700 from "@outdoorsyco/ember-switchback/styles/color";
 @value contentBackground from "theme";
-@value insetShadow100, raisedShadow100, raisedShadow200 from "@outdoorsyco/ember-switchback/styles/shadow";
+@value insetShadow100, raisedGray100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
-.Button[data-variant=default] {
+.Button[data-variant=gray-secondary] {
   color: gray700;
-  background: gray200;
-  box-shadow: raisedShadow100;
+  background: gray300;
+  box-shadow: raisedGray100;
 
   .content {
     background: contentBackground;
@@ -198,13 +198,6 @@ button.Button {
     fill: gray500;
   }
 
-  /* Hover */
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      box-shadow: raisedShadow200;
-    }
-  }
-
   /* Errored */
   @include state-errored();
 
@@ -214,18 +207,18 @@ button.Button {
   /* Active */
   &:active,
   &[data-active] {
-    background: gray200;
+    background: gray400;
     box-shadow: none;
 
     .content {
+      background: gray100;
       box-shadow: insetShadow100;
     }
   }
 
   /* Disabled */
   &[disabled] .content {
-    color: gray400;
-    box-shadow: raisedShadow100;
+    color: gray600;
   }
 
   /* Loading */
@@ -235,28 +228,59 @@ button.Button {
 }
 
 /**
-  * Variant: primary
+* Variant: gray-tertiary
+*/
+@value gray100, gray200, gray400, gray500, gray700 from "@outdoorsyco/ember-switchback/styles/color";
+@value contentBackground from "theme";
+
+.Button[data-variant=gray-tertiary] {
+  color: gray700;
+  background: contentBackground;
+
+  .content {
+    background: contentBackground;
+  }
+
+  svg {
+    fill: gray500;
+  }
+
+  /* Focused */
+  @include state-focused();
+
+  /* Active */
+  &:active,
+  &[data-active] {
+    box-shadow: none;
+    background: contentBackground;
+
+    .content {
+      background: gray100;
+    }
+  }
+
+  /* Disabled */
+  &[disabled] .content {
+    color: gray400;
+  }
+
+  /* Loading */
+  &[data-loading] .loading {
+    background: contentBackground;
+  }
+}
+
+/**
+  * Variant: brand-primary
   */
 @value brand100, brand500, brand600, brand700 from "theme";
-.Button[data-variant=primary] {
+
+.Button[data-variant=brand-primary] {
   color: hsl(0, 0%, 100%);
   background: brand600;
-  box-shadow: raisedShadow100;
-  text-shadow: 0px 1px 1px hsla(0, 0%, 0%, 0.3);
 
   .content {
     background: brand600;
-  }
-
-  /* Hover */
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      box-shadow: raisedShadow200;
-
-      .content {
-        background: brand700;
-      }
-    }
   }
 
   /* Errored */
@@ -268,10 +292,11 @@ button.Button {
   /* Active */
   &:active,
   &[data-active] {
-    background: brand600;
+    background: brand700;
     box-shadow: none;
 
     .content {
+      background: brand700;
       box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.10);
     }
   }
@@ -289,25 +314,19 @@ button.Button {
   }
 }
 
-
 /**
-  * Variant: dangerous
+  * Variant: brand-secondary
   */
-@value red600 from "@outdoorsyco/ember-switchback/styles/color";
-.Button[data-variant=dangerous] {
-  color: red600;
-  background: gray200;
-  box-shadow: raisedShadow100;
+@value brand100, brand500, brand600 from "theme";
+@value insetShadow100, raisedGray100 from "@outdoorsyco/ember-switchback/styles/shadow";
+
+.Button[data-variant=brand-secondary] {
+  color: brand600;
+  background: brand500;
+  box-shadow: raisedGray100;
 
   .content {
     background: contentBackground;
-  }
-
-  /* Hover */
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      box-shadow: raisedShadow200;
-    }
   }
 
   /* Errored */
@@ -319,18 +338,18 @@ button.Button {
   /* Active */
   &:active,
   &[data-active] {
-    background: gray200;
+    background: brand500;
     box-shadow: none;
 
     .content {
+      background: brand100;
       box-shadow: insetShadow100;
     }
   }
 
   /* Disabled */
   &[disabled] .content {
-    color: gray400;
-    box-shadow: raisedShadow100;
+    color: brand500;
   }
 
   /* Loading */
@@ -340,28 +359,60 @@ button.Button {
 }
 
 /**
-  * Variant: red
-  */
-@value red100, red400, red500, red600 from "@outdoorsyco/ember-switchback/styles/color";
-.Button[data-variant=red] {
-  color: hsl(0, 0%, 100%);
-  background: red500;
-  box-shadow: shadowRaised100;
-  text-shadow: 0px 1px 1px hsla(0, 0%, 0%, 0.3);
+* Variant: brand-tertiary
+*/
+@value gray200, gray300, gray500, gray700 from "@outdoorsyco/ember-switchback/styles/color";
+@value contentBackground, brand500, brand700 from "theme";
+
+.Button[data-variant=brand-tertiary] {
+  color: brand700;
+  background: contentBackground;
 
   .content {
-    background: red500;
+    background: contentBackground;
   }
 
-  /* Hover */
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      box-shadow: shadowRaised200;
+  svg {
+    fill: brand500;
+  }
 
-      .content {
-        background: red600;
-      }
+  /* Focused */
+  @include state-focused();
+
+  /* Active */
+  &:active,
+  &[data-active] {
+    box-shadow: none;
+    background: contentBackground;
+
+    .content {
+      background: brand100;
     }
+  }
+
+  /* Disabled */
+  &[disabled] .content {
+    color: brand500;
+  }
+
+  /* Loading */
+  &[data-loading] .loading {
+    background: contentBackground;
+  }
+}
+
+
+/**
+  * Variant: red-primary
+  */
+@value red100, red400, red500, red600, red700 from "@outdoorsyco/ember-switchback/styles/color";
+
+.Button[data-variant=red-primary] {
+  color: hsl(0, 0%, 100%);
+  background: red600;
+
+  .content {
+    background: red600;
   }
 
   /* Errored */
@@ -373,10 +424,11 @@ button.Button {
   /* Active */
   &:active,
   &[data-active] {
-    background: red500;
+    background: red700;
     box-shadow: none;
 
     .content {
+      background: red700;
       box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.10);
     }
   }
@@ -394,16 +446,60 @@ button.Button {
   }
 }
 
+
+/**
+  * Variant: red-secondary
+  */
+@value red100, red500, red600 from "@outdoorsyco/ember-switchback/styles/color";
+@value insetShadow100, raisedGray100 from "@outdoorsyco/ember-switchback/styles/shadow";
+
+.Button[data-variant=red-secondary] {
+  color: red600;
+  background: red500;
+  box-shadow: raisedGray100;
+
+  .content {
+    background: contentBackground;
+  }
+
+  /* Errored */
+  @include state-errored();
+
+  /* Focused */
+  @include state-focused();
+
+  /* Active */
+  &:active,
+  &[data-active] {
+    background: red500;
+    box-shadow: none;
+
+    .content {
+      background: red100;
+      box-shadow: insetShadow100;
+    }
+  }
+
+  /* Disabled */
+  &[disabled] .content {
+    color: red500;
+  }
+
+  /* Loading */
+  &[data-loading=true] .loading {
+    background: contentBackground;
+  }
+}
+
+
 /**
   * Variant: filter-activated
   */
 @value brand100, brand300, brand500, brand700 from theme;
-@value raisedGray100, raisedGray200 from "@outdoorsyco/ember-switchback/styles/shadow";
 
 .Button[data-variant=filter-activated] {
   color: brand700;
   background: brand500;
-  box-shadow: raisedGray100;
 
   .content {
     background: brand100;
@@ -411,13 +507,6 @@ button.Button {
 
   svg {
     fill: brand500;
-  }
-
-  /* Hover */
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      box-shadow: raisedGray200;
-    }
   }
 
   /* Focused */
@@ -432,37 +521,5 @@ button.Button {
     .content {
       box-shadow: insetShadow100;
     }
-  }
-}
-
-/**
-* Variant: text
-*/
-@value gray200, gray300, gray500, gray700 from "@outdoorsyco/ember-switchback/styles/color";
-@value contentBackground from "theme";
-
-.Button[data-variant=text] {
-  color: gray700;
-  background: contentBackground;
-
-  .content {
-    background: contentBackground;
-  }
-
-  svg {
-    fill: gray500;
-  }
-
-  /* Focused */
-  @include state-focused();
-
-  /* Disabled */
-  &[disabled] .content {
-    color: gray400;
-  }
-
-  /* Loading */
-  &[data-loading] .loading {
-    background: contentBackground;
   }
 }

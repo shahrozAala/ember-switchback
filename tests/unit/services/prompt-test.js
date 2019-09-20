@@ -115,7 +115,7 @@ module('Unit | Service | prompt', function(hooks) {
           description: 'You won’t be able to undo this.',
           accept: {
             label: 'Cancel Booking',
-            variant: 'dangerous',
+            variant: 'red-secondary',
           },
           cancel: {
             label: 'Keep Booking',

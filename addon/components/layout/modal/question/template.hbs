@@ -27,7 +27,7 @@
   <l.ActionBar @align="right">
     <Button
       data-test-cancel
-      @variant={{or @data.cancel.variant "default"}}
+      @variant={{or @data.cancel.variant "gray-secondary"}}
       @width="sm:full"
       onclick={{@cancel}}>
       {{@data.cancel.label}}
@@ -35,7 +35,7 @@
 
     <Button
       data-test-accept
-      @variant={{or @data.accept.variant "default"}}
+      @variant={{or @data.accept.variant "gray-secondary"}}
       @width="sm:full"
       @margin="sm:top-0.5"
       onclick={{@accept}}>

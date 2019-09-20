@@ -22,7 +22,7 @@ module('Integration | Component | Modal', function(hooks) {
             [form goes here]
           </div>
           <l.ActionBar>
-            <Button @variant="primary">Add Driver</Button>
+            <Button @variant="brand-primary">Add Driver</Button>
             <Button>Cancel</Button>
           </l.ActionBar>
           <l.Close />
