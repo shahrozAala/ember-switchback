@@ -1,16 +1,17 @@
 <div
   class={{@class}}
   local-class="Counter"
-  data-input="true">
+  data-input="true"
+  {{did-insert this.onDidInsert}}>
 
   <Button
     @size="tiny"
     @disabled={{this.subtractIsDisabled}}
     @focused={{this.hasFocus}}
     class={{local-class "subtract"}}
-    onclick={{action this.subtract}}
     aria-hidden="true"
     tabindex="-1"
+    {{on "click" this.subtract}}
     data-test-subtract-for={{or @id this.inputId}}>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63.95 7.53">
       <path d="M3.76 7.52a3.76 3.76 0 0 1 0-7.52h56.42a3.76 3.76 0 0 1 0 7.52z"/>
@@ -31,9 +32,9 @@
     aria-valuenow={{or @value 0}}
     aria-valuemin={{@min}}
     aria-valuemax={{@max}}
-    onkeydown={{action this.onKeyDown}}
-    onfocus={{action (mut this.hasFocus) true}}
-    onblur={{action (mut this.hasFocus) false}}
+    {{on "keydown" this.onKeyDown}}
+    {{on "focus" (action (mut this.hasFocus) true)}}
+    {{on "blur" (action (mut this.hasFocus) false)}}
     data-test-value
     ...attributes>
 
@@ -42,9 +43,9 @@
     @size="tiny"
     @disabled={{this.addIsDisabled}}
     class={{local-class "add"}}
-    onclick={{action this.add}}
     aria-hidden="true"
     tabindex="-1"
+    {{on "click" this.add}}
     data-test-add-for={{or @id this.inputId}}>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63.95 64">
       <path d="M60.18 28.24H35.73V3.76a3.76 3.76 0 1 0-7.52 0v24.48H3.76a3.76 3.76 0 0 0 0 7.52h24.45v24.43a3.76 3.76 0 1 0 7.52 0V35.76h24.45a3.76 3.76 0 0 0 0-7.52z"/>

@@ -1,8 +1,7 @@
-import Component from 'sparkles-component';
+import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
 import { next } from '@ember/runloop';
 import { A } from '@ember/array';
-import { computed } from '@ember-decorators/object';
-import { tagName } from '@ember-decorators/component';
 
 /**
  * Fieldset groups together multiple fields into one block of inputs with
@@ -42,12 +41,11 @@ import { tagName } from '@ember-decorators/component';
  * ```
  * @public
  */
-@tagName('')
 export default class Fieldset extends Component {
   /**
    * A registry of all child input components.
    */
-  inputRegistry = A();
+  @tracked inputRegistry = A();
 
   /**
    * Adds a child input component to the registry.
@@ -68,7 +66,6 @@ export default class Fieldset extends Component {
     this.inputRegistry.removeObject(child);
   }
 
-  @computed('inputRegistry.@each.isErrored')
   get validationError() {
     if (!this.inputRegistry.length) {
       return null;

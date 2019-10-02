@@ -2,7 +2,7 @@
 <div
   local-class="Icon"
   data-size={{@size}}
-  onclick={{action this.focusInput}}
+  {{on "click" this.focusInput}}
   ...attributes>
   {{yield}}
 </div>

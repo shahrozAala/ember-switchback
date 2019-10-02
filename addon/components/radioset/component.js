@@ -1,8 +1,9 @@
-import { tracked } from 'sparkles-component';
+import { tracked } from '@glimmer/tracking';
 import FormInput from '../form-input/component';
 import { guidFor } from '@ember/object/internals';
 import { next } from '@ember/runloop';
 import { A } from '@ember/array';
+import { action } from '@ember/object';
 
 /**
  * Renders a list of options which the user can select
@@ -21,7 +22,9 @@ export default class Radioset extends FormInput {
   /**
    * Id assigned to the fieldset
    */
-  fieldsetId = `${guidFor(this)}--fieldset`;
+  get fieldsetId() {
+    return this.args.id || `${guidFor(this)}--fieldset`;
+  }
 
   /**
    * A registry of all option components for this Radioset.
@@ -34,9 +37,8 @@ export default class Radioset extends FormInput {
    *
    * https://github.com/emberjs/ember.js/issues/12676
    */
-  didInsertElement() {
-    super.didInsertElement(...arguments);
-
+  @action
+  onDidInsert() {
     let fieldset = document.getElementById(this.args.id || this.fieldsetId);
     fieldset.addEventListener('focusin', this.onFocusin);
     fieldset.addEventListener('focusout', this.onFocusout);

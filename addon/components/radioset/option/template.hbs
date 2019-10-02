@@ -6,10 +6,11 @@
   aria-checked={{to-string this.isSelected}}
   aria-disabled={{to-string (or @disabled @radiosetDisabled)}}
   data-errored={{to-string @errored}}
-  onclick={{action this.select}}
   data-margin={{@margin}}
   data-max-width={{@maxWidth}}
-  onkeyPress={{action this.onKeyPress}}
+  {{on "click" this.select}}
+  {{on "keypress" this.onKeyPress}}
+  {{did-insert this.onDidInsert}}
   ...attributes>
   <div local-class="radio" role="presentation"></div>
   <div local-class="label">

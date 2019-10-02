@@ -1,12 +1,12 @@
 /** @documenter esdoc */
 
-import Component from 'sparkles-component';
+import Component from '@glimmer/component';
 
 /**
  * A X button that is meant to close things.
  *
  * ```handlebars
- * <Close onclick={{m.close}} />
+ * <Close {{on "click" m.close}} />
  * ```
  * @public
  */

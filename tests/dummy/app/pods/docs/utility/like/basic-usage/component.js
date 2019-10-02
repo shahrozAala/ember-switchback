@@ -1,6 +1,6 @@
-import { action } from '@ember-decorators/object';
-
-import Component, { tracked } from 'sparkles-component';
+import { action } from '@ember/object';
+import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
 
 // BEGIN-SNIPPET like-basic-usage.js
 export default class LikeBasicUsageComponent extends Component {

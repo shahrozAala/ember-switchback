@@ -1,7 +1,7 @@
 /** @documenter esdoc */
 
-import Component from 'sparkles-component';
-import { action } from '@ember-decorators/object';
+import Component from '@glimmer/component';
+import { action } from '@ember/object';
 
 /**
  * A component that implements the dom part of the framework.

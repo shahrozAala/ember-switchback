@@ -1,6 +1,6 @@
 import { assert } from '@ember/debug';
 import FormInput from '../form-input/component';
-import { inject as service } from '@ember-decorators/service';
+import { inject as service } from '@ember/service';
 
 /**
  * An select wrapped around ember-power-select
@@ -19,8 +19,8 @@ import { inject as service } from '@ember-decorators/service';
 export default class Select extends FormInput {
   @service switchback;
 
-  constructor(args) {
-    super(args);
+  constructor(owner, args) {
+    super(owner, args);
 
     assert(
       `You must pass an @onChange action to <Select>, you passed ${args.onChange}`,

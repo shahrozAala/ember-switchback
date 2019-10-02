@@ -1,6 +1,6 @@
 /** @documenter esdoc */
 
-import Component from 'sparkles-component';
+import Component from '@glimmer/component';
 
 /**
  * A composeable card used to display a product listing.

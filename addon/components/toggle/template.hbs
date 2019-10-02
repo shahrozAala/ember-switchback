@@ -1,6 +1,7 @@
 {{#let (action (mut @value)) as |update|}}
   <div
     local-class="Toggle {{if @reverseLayout "reverse-label"}}"
+    {{did-insert this.onDidInsert}}
     ...attributes>
     <div
       id={{this.inputId}}
@@ -12,10 +13,10 @@
       aria-disabled={{to-string @disabled}}
       aria-labelledby={{this.labelId}}
       data-errored={{to-string this.isErrored}}
-      onclick={{action this.toggleSelect update}}
-      onkeyDown={{action this.onKeyDown update}}
-      onfocus={{perform this.focusIn}}
-      onblur={{perform this.focusOut}}
+      {{on "click" (action this.toggleSelect update)}}
+      {{on "keydown" (action this.onKeyDown update)}}
+      {{on "focus" (perform this.focusIn)}}
+      {{on "blur" (perform this.focusOut)}}
       data-test-toggle>
       <span local-class="handle" role="presentation"></span>
     </div>
@@ -24,7 +25,7 @@
       id={{this.labelId}}
       for={{this.inputId}}
       local-class="toggle-label"
-      onclick={{action this.toggleSelect update}}>
+      {{on "click" (action this.toggleSelect update)}}>
       {{yield}}
     </Label>
 

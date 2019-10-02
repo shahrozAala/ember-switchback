@@ -1,8 +1,8 @@
 /** @documenter esdoc */
 
 import { assert } from '@ember/debug';
-import { action } from '@ember-decorators/object';
-import Component from 'sparkles-component';
+import { action } from '@ember/object';
+import Component from '@glimmer/component';
 
 /**
  * A component that allows the user to like something.
@@ -16,8 +16,8 @@ import Component from 'sparkles-component';
  * @public
  */
 export default class Like extends Component {
-  constructor(args) {
-    super(args);
+  constructor(owner, args) {
+    super(owner, args);
     assert('<Like/> requires @value to be a boolean', typeof args.value === 'boolean');
   }
 

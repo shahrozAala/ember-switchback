@@ -1,6 +1,6 @@
-import Component from 'sparkles-component';
-import { action } from '@ember-decorators/object';
-import { inject as service } from '@ember-decorators/service';
+import Component from '@glimmer/component';
+import { action } from '@ember/object';
+import { inject as service } from '@ember/service';
 
 // BEGIN-SNIPPET prompts-method-question.js
 export default class PromptsMethodQuestionComponent extends Component {

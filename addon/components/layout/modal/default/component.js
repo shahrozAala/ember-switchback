@@ -1,6 +1,6 @@
 /** @documenter esdoc */
 
-import Component from 'sparkles-component';
+import Component from '@glimmer/component';
 import { assert } from '@ember/debug';
 
 /**
@@ -12,7 +12,7 @@ import { assert } from '@ember/debug';
  *    Modal Title
  *  </l.Heading>
  *  <l.ActionBar>
- *    <Button onclick={{action this.save}}>
+ *    <Button {{on "click" this.save}}>
  *      Save Changes
  *    </Button>
  *  </l.ActionBar>
@@ -22,8 +22,8 @@ import { assert } from '@ember/debug';
  * @public
  */
 export default class LayoutModalDefault extends Component {
-  constructor(values) {
-    super();
-    assert('You must pass in the modal object to <Layout::Modal::Default>', values.modal);
+  constructor(owner, args) {
+    super(owner, args);
+    assert('You must pass in the modal object to <Layout::Modal::Default>', args.modal);
   }
 }

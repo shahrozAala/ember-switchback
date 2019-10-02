@@ -1,5 +1,4 @@
 import FormInput from '../form-input/component';
-import { tracked } from 'sparkles-component';
 
 /**
  * An checkbox
@@ -14,7 +13,6 @@ export default class Checkbox extends FormInput {
    * Converts the provided value to an appropriate string to assign to the
    * aria-checked attribute.
    */
-  @tracked('args')
   get value() {
     let type = typeof this.args.value;
 

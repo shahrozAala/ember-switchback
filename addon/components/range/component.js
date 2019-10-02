@@ -1,8 +1,8 @@
-import Component, { tracked } from 'sparkles-component';
+import Component from '@glimmer/component';
 import { guidFor } from '@ember/object/internals';
 import { assert } from '@ember/debug';
 import { htmlSafe } from '@ember/string';
-import { action } from '@ember-decorators/object';
+import { action } from '@ember/object';
 import {
   UP_ARROW,
   DOWN_ARROW,
@@ -28,8 +28,8 @@ import {
 export default class Range extends Component {
   rangeSliderId = `${guidFor(this)}`;
 
-  constructor(args) {
-    super(...arguments);
+  constructor(owner, args) {
+    super(owner, args);
     assert('You must provide a @min to Range', args.min !== undefined);
     assert('You must provide a @max to Range', args.max !== undefined);
     assert('You must provide an @onChange action to Range', args.onChange);
@@ -39,12 +39,10 @@ export default class Range extends Component {
     return document.getElementById(this.rangeSliderId);
   }
 
-  @tracked('args')
   get minValue() {
     return this.args.minValue || this.args.min;
   }
 
-  @tracked('args')
   get maxValue() {
     return this.args.maxValue || this.args.max;
   }
@@ -54,7 +52,6 @@ export default class Range extends Component {
    * values via the keyboard. It is also used as the default minRange
    * value if not provided.
    */
-  @tracked('args')
   get incrementBy() {
     let steps = this.args.steps || 30;
     return Math.round((this.args.max - this.args.min) / steps);
@@ -64,7 +61,6 @@ export default class Range extends Component {
    * Styles applied ot the min knob for positioning. This is also used
    * by the active rail element to position its left edge.
    */
-  @tracked('args')
   get minKnobStyle() {
     /**
      * If the minValue is less than the range's min we make sure it doesn't get
@@ -84,7 +80,6 @@ export default class Range extends Component {
    * Styles applied to the max knob for positioning. This is also used
    * by the active rail element to position its right edge.
    */
-  @tracked('args')
   get maxKnobStyle() {
     /**
      * If the maxValue is less than the range's min we make sure it doesn't get
@@ -104,7 +99,6 @@ export default class Range extends Component {
   /**
    * Styles applied ot the active rail
    */
-  @tracked('minKnobStyle', 'maxKnobStyle')
   get activeRailStyle() {
     return htmlSafe(`${this.minKnobStyle} ${this.maxKnobStyle}`);
   }

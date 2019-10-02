@@ -1,6 +1,6 @@
 /** @documenter esdoc */
 
-import Component, { tracked } from 'sparkles-component';
+import Component from '@glimmer/component';
 import { assert } from '@ember/debug';
 
 /**
@@ -12,7 +12,6 @@ import { assert } from '@ember/debug';
  * @public
  */
 export default class Rating extends Component {
-  @tracked('args')
   get percent() {
     assert('<Rating /> requires @rating to be a number.', typeof this.args.rating === 'number');
     assert(

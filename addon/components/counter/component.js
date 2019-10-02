@@ -1,6 +1,7 @@
 import FormInput from '../form-input/component';
-import { tracked } from 'sparkles-component';
+import { tracked } from '@glimmer/tracking';
 import { isEmpty } from '@ember/utils';
+import { action } from '@ember/object';
 
 /**
  * An counter
@@ -17,7 +18,6 @@ export default class Counter extends FormInput {
    */
   @tracked hasFocus = false;
 
-  @tracked('args')
   get addIsDisabled() {
     if (isEmpty(this.args.max)) {
       return this.args.disabled;
@@ -29,7 +29,6 @@ export default class Counter extends FormInput {
     return this.args.disabled || currentValue >= max;
   }
 
-  @tracked('args')
   get subtractIsDisabled() {
     if (isEmpty(this.args.min)) {
       return this.args.disabled;
@@ -44,6 +43,7 @@ export default class Counter extends FormInput {
   /**
    * Subtracts 1 from the value if it doesn't fall below the min.
    */
+  @action
   subtract() {
     if (this.args.onChange) {
       let currentValue = parseInt(this.args.value) || 0;
@@ -61,6 +61,7 @@ export default class Counter extends FormInput {
   /**
    * Adds 1 to the value if it doesn't exceed the max.
    */
+  @action
   add() {
     if (this.args.onChange) {
       let currentValue = parseInt(this.args.value) || 0;
@@ -84,6 +85,7 @@ export default class Counter extends FormInput {
     }
   }
 
+  @action
   onKeyDown(event) {
     if (this.args.disabled) {
       return;

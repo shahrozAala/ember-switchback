@@ -1,6 +1,6 @@
 /** @documenter esdoc */
 
-import Component from 'sparkles-component';
+import Component from '@glimmer/component';
 
 /**
  * Wraps content in a frame.
@@ -12,4 +12,8 @@ import Component from 'sparkles-component';
  * ```
  * @public
  */
-export default class Frame extends Component {}
+export default class Frame extends Component {
+  get tagName() {
+    return this.args.tagName || 'div';
+  }
+}

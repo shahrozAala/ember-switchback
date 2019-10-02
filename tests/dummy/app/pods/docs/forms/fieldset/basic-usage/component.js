@@ -1,4 +1,5 @@
-import Component, { tracked } from 'sparkles-component';
+import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
 import { timeout } from 'ember-concurrency';
 import { task } from 'ember-concurrency-decorators';
 

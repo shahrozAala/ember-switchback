@@ -1,4 +1,5 @@
-import Component, { tracked } from 'sparkles-component';
+import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
 import { A } from '@ember/array';
 import { get } from '@ember/object';
 import { next } from '@ember/runloop';
@@ -18,7 +19,7 @@ import fade from 'ember-animated/transitions/fade';
  *  <Button
  *    @variant="brand-primary"
  *    @loading={{f.isLoading}}
- *    type="submit">
+ *    @type="submit">
  *    Save Changes
  *  </Button>
  * </Form>

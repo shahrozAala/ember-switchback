@@ -1,12 +1,13 @@
 {{#let (action (mut @value)) as |update|}}
   {{! template-lint-disable no-invalid-interactive }}
   <div
-    id={{or this.args.id this.fieldsetId}}
+    id={{this.fieldsetId}}
     local-class="Radioset"
     role="radiogroup"
     data-margin={{@margin}}
     data-max-width={{@maxWidth}}
     onkeyDown={{action this.onKeyDown}}
+    {{did-insert this.onDidInsert}}
     ...attributes>
     {{! template-lint-enable no-invalid-interactive }}
     {{yield (hash

@@ -1,4 +1,5 @@
-import Component, { tracked } from 'sparkles-component';
+import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
 
 // BEGIN-SNIPPET form-argument-value.js
 export default class CheckboxArgumentValueComponent extends Component {

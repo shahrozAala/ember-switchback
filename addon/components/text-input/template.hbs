@@ -9,7 +9,8 @@
     data-textarea={{to-string this.textarea}}
     data-focused={{to-string this.inputHasFocus}}
     data-errored={{to-string this.isErrored}}
-    data-disabled={{to-string @disabled}}>
+    data-disabled={{to-string @disabled}}
+    {{did-insert this.onDidInsert}}>
 
     {{#unless this.textarea}}
       {{yield (hash
@@ -31,8 +32,8 @@
         ...attributes
         value={{@value}}
         disabled={{@disabled}}
-        onfocus={{perform this.focusIn}}
-        onblur={{perform this.focusOut}} />
+        {{on "focus" (perform this.focusIn)}}
+        {{on "blur" (perform this.focusOut)}}/>
     {{else}}
       <input
         id={{or @id this.inputId}}
@@ -44,8 +45,8 @@
         ...attributes
         value={{@value}}
         disabled={{@disabled}}
-        onfocus={{perform this.focusIn}}
-        onblur={{perform this.focusOut}} >
+        {{on "focus" (perform this.focusIn)}}
+        {{on "blur" (perform this.focusOut)}}>
     {{/if}}
 
     {{#if (and @unit (not this.textarea))}}

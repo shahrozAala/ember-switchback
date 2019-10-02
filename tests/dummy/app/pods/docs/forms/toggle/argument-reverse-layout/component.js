@@ -1,4 +1,5 @@
-import Component, { tracked } from 'sparkles-component';
+import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
 
 // BEGIN-SNIPPET toggle-argument-reverse-layout.js
 export default class ToggleArgumentReverseLayoutComponent extends Component {

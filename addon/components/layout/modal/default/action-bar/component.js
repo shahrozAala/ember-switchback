@@ -1,13 +1,13 @@
 /** @documenter esdoc */
 
-import Component from 'sparkles-component';
+import Component from '@glimmer/component';
 
 /**
  * Shows a bar for placing the actions of the modal.
  *
  * ```handlebars
  * <ActionBar>
- *  <Button onclick={{action this.save}}>
+ *  <Button {{on "click" this.save}}>
  *    Save Changes
  *  </Button>
  * </ActionBar>

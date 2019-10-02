@@ -1,4 +1,5 @@
-import Component from 'sparkles-component';
+import Component from '@glimmer/component';
+import { action } from '@ember/object';
 
 /**
  * Adds an icon to TextInput.
@@ -13,6 +14,7 @@ import Component from 'sparkles-component';
  * @public
  */
 export default class TextInputIcon extends Component {
+  @action
   focusInput() {
     let input = document.getElementById(this.args.inputId);
 

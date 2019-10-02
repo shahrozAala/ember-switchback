@@ -35,6 +35,7 @@
         <g.Row>
           <Select
             @value={{this.value}}
+            @onChange={{action (mut this.value)}}
             @form={{f}}
             @group={{g}}
             @options={{this.options}}
@@ -48,7 +49,7 @@
       <Button
         @variant="brand-primary"
         @loading={{f.isLoading}}
-        type="submit">
+        @type="submit">
         Save Changes
       </Button>
     </Form>

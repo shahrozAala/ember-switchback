@@ -1,6 +1,6 @@
 /** @documenter esdoc */
 
-import Component from 'sparkles-component';
+import Component from '@glimmer/component';
 import { assert } from '@ember/debug';
 
 /**

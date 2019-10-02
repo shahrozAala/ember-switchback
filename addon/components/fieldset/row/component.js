@@ -1,4 +1,4 @@
-import Component from 'sparkles-component';
+import Component from '@glimmer/component';
 
 /**
  * Adds a row of inputs to the fieldset. All inputs inside of a row

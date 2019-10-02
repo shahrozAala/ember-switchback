@@ -16,15 +16,15 @@
     <Button
       @variant="brand-primary"
       @width="sm:full"
-      onclick={{action @accept (hash value="test-data") "test-data2"}}
+      {{on "click" (action @accept (hash value="test-data") "test-data2")}}
       data-test-accept>
       Add Driver
     </Button>
 
     <Button
-      onclick={{action @cancel (hash value="data")}}
       @width="sm:full"
       @margin="sm:top-0.5"
+      {{on "click" (action @cancel (hash value="data"))}}
       data-test-cancel>
       Cancel
     </Button>

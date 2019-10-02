@@ -1,5 +1,5 @@
 {{#ember-wormhole to="switchback-modals"}}
-  <div local-class="Modal">
+  <div local-class="Modal" {{did-insert this.onDidInsert}}>
     {{#animated-if this.renderModal use=this.fadeTransition duration=animationDuration}}
       {{! template-lint-disable no-invalid-interactive }}
       {{! This has to be a div for accessibility reasons}}
@@ -7,7 +7,7 @@
         data-test-overlay
         local-class="overlay"
         data-enabled={{to-string this.closeOnEsc}}
-        onclick={{action this.onEsc}}></div>
+        {{on "click" this.onEsc}}></div>
       {{! template-lint-enable no-invalid-interactive }}
     {{/animated-if}}
 
@@ -21,10 +21,10 @@
         aria-labelledby={{this.labelledbyId}}
         data-padding={{@padding}}
         data-max-width={{or @maxWidth "35"}}
-        onkeyDown={{action this.onKeyDown}}
         tabindex="0"
+        {{on "keydown" this.onKeyDown}}
         {{trap-focus}}
-        {{bind-attribute-to-min-width "data-fullscreen" this.minWidth this.minWidthUpperBound}}
+        {{bind-attribute-to-min-width attribute="data-fullscreen" minWidth=this.minWidth}}
         ...attributes>
 
         {{yield (hash

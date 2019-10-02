@@ -1,4 +1,4 @@
-{{#let (element (or this.args.tagName "div")) as |Tag|}}
+{{#let (element this.tagName) as |Tag|}}
   <Tag
     local-class="Frame"
     data-variant={{or @variant "default"}}

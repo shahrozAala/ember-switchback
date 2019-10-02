@@ -1,5 +1,7 @@
-import Component, { tracked } from 'sparkles-component';
+import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
 import { guidFor } from '@ember/object/internals';
+import { action } from '@ember/object';
 
 /**
  * Adds an option to Radioset.
@@ -11,23 +13,21 @@ export default class RadiosetOption extends Component {
 
   @tracked tabindex = '-1';
 
-  didInsertElement() {
-    super.didInsertElement(...arguments);
-
+  @action
+  onDidInsert() {
     if (this.args.registerOption) {
       this.args.registerOption(this);
     }
   }
 
-  willDestroyElement() {
-    super.willDestroyElement(...arguments);
+  willDestroy() {
+    super.willDestroy(...arguments);
 
     if (this.args.unregisterOption) {
       this.args.unregisterOption(this);
     }
   }
 
-  @tracked('args')
   get isSelected() {
     return this.args.value === this.args.radiosetValue;
   }
@@ -36,6 +36,7 @@ export default class RadiosetOption extends Component {
    * Updates the value of the Radioset if this option or the
    * parent Radioset is not disabled.
    */
+  @action
   select() {
     if (this.args.disabled || this.args.radiosetDisabled) {
       return;
@@ -49,6 +50,7 @@ export default class RadiosetOption extends Component {
    *
    * @param {event} event - The key press event
    */
+  @action
   onKeyPress(event) {
     if (event.target !== document.getElementById(this.id)) {
       return;

@@ -1,5 +1,5 @@
 import Text from '../text/component';
-import { tracked } from 'sparkles-component';
+import { tracked } from '@glimmer/tracking';
 
 /**
  * A typographic paragraph

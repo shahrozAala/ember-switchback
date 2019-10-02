@@ -87,7 +87,7 @@ module('Integration | Component | Modal', function(hooks) {
     await render(hbs`
       <Modal @onClose={{action onClose}} as |m|>
         content
-        <button onclick={{m.close}} data-test-button>Close</button>
+        <button {{on "click" m.close}} data-test-button>Close</button>
       </Modal>
     `);
     // wait for any resize listeners to be done

@@ -10,10 +10,11 @@
     data-margin={{@margin}}
     data-max-width={{@maxWidth}}
     data-errored={{to-string this.isErrored}}
-    onclick={{action this.toggleSelect update}}
-    onkeyDown={{action this.onKeyDown update}}
-    onfocus={{perform this.focusIn}}
-    onblur={{perform this.focusOut}}
+    {{on "click" (action this.toggleSelect update)}}
+    {{on "keydown" (action this.onKeyDown update)}}
+    {{on "focus" (perform this.focusIn)}}
+    {{on "blur" (perform this.focusOut)}}
+    {{did-insert this.onDidInsert}}
     ...attributes>
 
     <div local-class="box" role="presentation">

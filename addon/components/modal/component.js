@@ -1,13 +1,13 @@
 /** @documenter esdoc */
 
-import Component, { tracked } from 'sparkles-component';
+import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
 import { guidFor } from '@ember/object/internals';
-import { action } from '@ember-decorators/object';
+import { action } from '@ember/object';
 import { task } from 'ember-concurrency-decorators';
 import { next } from '@ember/runloop';
 import fade from 'ember-animated/transitions/fade';
 import scaleAndFade from '@outdoorsyco/ember-switchback/transitions/scale-and-fade';
-import { REM_MULTIPLIER } from '@outdoorsyco/ember-switchback/modifiers/bind-attribute-to-min-width';
 import { assert, warn } from '@ember/debug';
 import { getOwner } from '@ember/application';
 
@@ -27,7 +27,7 @@ const ESC = 27;
  *  <P>
  *    Content of the modal
  *  </P>
- *  <Button onclick={{m.close}}>
+ *  <Button {{on "click" m.close}}>
  *    Close Modal
  *  </Button>
  *
@@ -59,23 +59,10 @@ export default class Modal extends Component {
     return environment === 'test' ? 0 : 200;
   }
 
-  /**
-   * Because we remove the margin around the modal when it is fullscreen we
-   * need to set a higher threshold for the upper bound or it will cause continuous
-   * reflows if the width falls between (lower bound) and (upper bound - margin).
-   */
-  get minWidthUpperBound() {
-    const computedStyles = window.getComputedStyle(this.windowElement);
-    const xMargin = parseInt(computedStyles.marginLeft) + parseInt(computedStyles.marginRight);
-    return this.minWidth + Math.ceil(xMargin / REM_MULTIPLIER);
-  }
-
-  @tracked('args')
   get minWidth() {
     return parseInt(this.args.minWidth || 20);
   }
 
-  @tracked('args')
   get closeOnEsc() {
     assert(
       'closeOnEsc must be a boolean value',
@@ -84,7 +71,8 @@ export default class Modal extends Component {
     return this.args.closeOnEsc !== undefined ? this.args.closeOnEsc : true;
   }
 
-  didInsertElement() {
+  @action
+  onDidInsert() {
     this.show();
   }
 
@@ -139,7 +127,9 @@ export default class Modal extends Component {
     this.args.onClose(options);
   };
 
-  destroy() {
+  willDestroy() {
+    super.willDestroy(...arguments);
+
     warn(
       'You must close <Modal> using the yielded `close` method. You most likely used an {{if}} statement to remove the modal.',
       this.hide.performCount > 0,

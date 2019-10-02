@@ -1,6 +1,6 @@
 /** @documenter esdoc */
 
-import Component from 'sparkles-component';
+import Component from '@glimmer/component';
 import { assert } from '@ember/debug';
 
 /**
@@ -10,7 +10,8 @@ import { assert } from '@ember/debug';
  * @public
  */
 export default class LayoutModalInform extends Component {
-  didInsertElement() {
-    assert('You must pass in the modal object to <Layout::Modal::Default>', this.args.modal);
+  constructor(owner, args) {
+    super(owner, args);
+    assert('You must pass in the modal object to <Layout::Modal::Inform>', args.modal);
   }
 }

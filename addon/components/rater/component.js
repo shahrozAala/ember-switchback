@@ -21,8 +21,8 @@ import {
  * @public
  */
 export default class Rater extends FormInput {
-  constructor(args) {
-    super(...arguments);
+  constructor(owner, args) {
+    super(owner, args);
     assert('You must provide an @onChange action to Rater', args.onChange);
   }
 

@@ -55,7 +55,7 @@ module('Integration | Component | Form', function(hooks) {
           <Button
             @variant="brand-primary"
             @loading={{f.isLoading}}
-            type="submit"
+            @type="submit"
             data-submit-button>
             Save Changes
           </Button>
@@ -76,7 +76,7 @@ module('Integration | Component | Form', function(hooks) {
           <Button
             @variant="brand-primary"
             @loading={{f.isLoading}}
-            type="submit"
+            @type="submit"
             data-submit-button-two>
             Save Changes
           </Button>
@@ -146,7 +146,7 @@ module('Integration | Component | Form', function(hooks) {
           <Button
             @variant="brand-primary"
             @loading={{f.isLoading}}
-            type="submit"
+            @type="submit"
             data-submit-button>
             Save Changes
           </Button>
@@ -184,7 +184,7 @@ module('Integration | Component | Form', function(hooks) {
           <Button
             @variant="brand-primary"
             @loading={{f.isLoading}}
-            type="submit"
+            @type="submit"
             data-submit-button>
             Save Changes
           </Button>
@@ -213,7 +213,7 @@ module('Integration | Component | Form', function(hooks) {
           <Button
             @variant="brand-primary"
             @loading={{f.isLoading}}
-            type="submit"
+            @type="submit"
             data-submit-button>
             Save Changes
           </Button>
@@ -253,7 +253,7 @@ module('Integration | Component | Form', function(hooks) {
           <Button
             @variant="brand-primary"
             @loading={{f.isLoading}}
-            type="submit"
+            @type="submit"
             data-submit-button>
             Save Changes
           </Button>
@@ -296,7 +296,7 @@ module('Integration | Component | Form', function(hooks) {
           <Button
             @variant="brand-primary"
             @loading={{f.isLoading}}
-            type="submit"
+            @type="submit"
             data-submit-button>
             Save Changes
           </Button>

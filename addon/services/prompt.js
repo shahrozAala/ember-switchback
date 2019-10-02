@@ -1,13 +1,14 @@
 import Service from '@ember/service';
 import { Promise as EmberPromise } from 'rsvp';
 import { A } from '@ember/array';
+import { tracked } from '@glimmer/tracking';
 
 export default class PromptService extends Service {
   /**
    * A list of all the open prompts
    * @private
    **/
-  registry = A();
+  @tracked registry = A();
 
   /**
    * Shows a prompt to the user and returns a promise. The promise can get resolved or rejected depending on how the user close the modal. It is up to the prompt component to choose what causes a sucessful resolve or a rejection.
