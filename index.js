@@ -1,7 +1,10 @@
 'use strict';
-var autoprefixer = require('autoprefixer'); //eslint-disable-line node/no-unpublished-require
-var postcssColorMod = require('postcss-color-mod-function'); //eslint-disable-line node/no-unpublished-require
-var defaultOptions = require('./config/switchback');
+const version = require('./package.json').version;
+const writeFile = require('broccoli-file-creator');
+const mergeTrees = require('broccoli-merge-trees');
+const autoprefixer = require('autoprefixer');
+const postcssColorMod = require('postcss-color-mod-function');
+const defaultOptions = require('./config/switchback');
 
 /*
  * Finds the host given an addon's context by climbing
@@ -70,6 +73,8 @@ module.exports = {
       );
     }
 
+    this.import('vendor/@outdoorsyco/ember-switchback/register-version.js');
+
     this._super.included.apply(this, arguments);
   },
 
@@ -82,5 +87,15 @@ module.exports = {
         return __dirname;
       },
     });
+  },
+
+  treeForVendor() {
+    const content = `Ember.libraries.register('Switchback', '${version}');`;
+    const registerVersionTree = writeFile(
+      '@outdoorsyco/ember-switchback/register-version.js',
+      content,
+    );
+
+    return mergeTrees([registerVersionTree]);
   },
 };
