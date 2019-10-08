@@ -19,6 +19,7 @@ module.exports = {
         trailingComma: 'all',
       },
     ],
+    'ember/no-jquery': 'error',
   },
   overrides: [
     // node files
