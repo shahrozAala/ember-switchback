@@ -1,9 +1,13 @@
 import { module, test } from 'qunit';
 import { percySnapshot } from 'ember-percy';
-import { render, triggerKeyEvent, triggerEvent } from '@ember/test-helpers';
+import { render, triggerKeyEvent } from '@ember/test-helpers';
 import hbs from 'htmlbars-inline-precompile';
 import { setupRenderingTest } from 'ember-qunit';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
+import {
+  moveMinToPercent,
+  moveMaxToPercent,
+} from '@outdoorsyco/ember-switchback/test-support/helpers/range';
 
 module('Integration | Component | Range', function(hooks) {
   setupRenderingTest(hooks);
@@ -61,27 +65,18 @@ module('Integration | Component | Range', function(hooks) {
         @max={{this.max}}
         @steps="20"
         @minRange="5"
-        @onChange={{action this.onChange}} />
+        @onChange={{action this.onChange}}
+        data-test-range />
     `);
 
     // Drag to far left and make sure max knob doesn't go too far
-    await triggerEvent('[data-test-max]', 'mousedown');
-    await triggerEvent('[data-test-max]', 'mousemove', {
-      clientX: 10,
-    });
-
-    await triggerEvent('[data-test-max]', 'mouseup');
+    await moveMaxToPercent('[data-test-range]', 0);
 
     assert.equal(this.minValue, 0);
     assert.equal(this.maxValue, 5);
 
     // Drag to far right and make sure max knob updates value and min knob stays put
-    await triggerEvent('[data-test-max]', 'mousedown');
-    await triggerEvent('[data-test-max]', 'mousemove', {
-      clientX: 10000,
-    });
-
-    await triggerEvent('[data-test-max]', 'mouseup');
+    await moveMaxToPercent('[data-test-range]', 100);
 
     assert.equal(this.minValue, 0);
     assert.equal(this.maxValue, 100);
@@ -108,28 +103,19 @@ module('Integration | Component | Range', function(hooks) {
         @max={{this.max}}
         @steps="20"
         @minRange="5"
-        @onChange={{action this.onChange}} />
+        @onChange={{action this.onChange}}
+        data-test-range />
     `);
 
     // Drag all the way to right end and make sure min knob doesn't go too far
-    await triggerEvent('[data-test-min]', 'mousedown');
-    await triggerEvent('[data-test-min]', 'mousemove', {
-      clientX: 10000,
-    });
-
-    await triggerEvent('[data-test-min]', 'mouseup');
+    await moveMinToPercent('[data-test-range]', 100);
 
     assert.equal(this.minValue, 95);
     assert.equal(this.maxValue, 100);
 
     // Drag all the way to left end and make sure min knob doesn't go too far
     // and max knob stays put
-    await triggerEvent('[data-test-min]', 'mousedown');
-    await triggerEvent('[data-test-min]', 'mousemove', {
-      clientX: 10,
-    });
-
-    await triggerEvent('[data-test-min]', 'mouseup');
+    await moveMinToPercent('[data-test-range]', 0);
 
     assert.equal(this.minValue, 0);
     assert.equal(this.maxValue, 100);

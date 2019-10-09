@@ -7,6 +7,7 @@ module.exports = function(defaults) {
     'ember-switchback': {
       includeSentinel: true,
     },
+    snippetSearchPaths: ['tests/dummy/app', 'addon-test-support'],
   });
 
   /*
