@@ -196,10 +196,12 @@
 
 @keyframes showWindowDown {
   0% {
+    pointer-events: none;
     opacity: 0;
     transform: scale(0.9) translateY(-5rem);
   }
   100% {
+    pointer-events: none;
     opacity: 1;
     transform: scale(1) translateY(0rem);
   }
@@ -207,10 +209,12 @@
 
 @keyframes showWindowUp {
   0% {
+    pointer-events: none;
     opacity: 0;
     transform: scale(0.9) translateY(5rem);
   }
   100% {
+    pointer-events: none;
     opacity: 1;
     transform: scale(1) translateY(0rem);
   }

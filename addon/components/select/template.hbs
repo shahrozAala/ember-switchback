@@ -16,15 +16,16 @@
     @options={{@options}}
     @placeholder={{@placeholder}}
     @placeholderComponent={{if @loading (component "select/placeholder")}}
+    @searchEnabled={{@searchEnabled}}
     @searchField={{@searchField}}
     @disabled={{@disabled}}
     @noMatchesMessage={{this.noMatchesMessage}}
     @destination="switchback-select"
-    @onchange={{@onChange}}
-    @onfocus={{perform this.focusIn}}
-    @onblur={{perform this.focusOut}}
-    @onopen={{action (mut this.selectorIsVisible) true}}
-    @onclose={{action (mut this.selectorIsVisible) false}} as |option|>
+    @onChange={{@onChange}}
+    @onFocus={{perform this.focusIn}}
+    @onBlur={{perform this.focusOut}}
+    @onOpen={{action (mut this.selectorIsVisible) true}}
+    @onClose={{action (mut this.selectorIsVisible) false}} as |option|>
     {{yield option}}
   </PowerSelect>
 

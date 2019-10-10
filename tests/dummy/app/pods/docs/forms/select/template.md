@@ -62,6 +62,11 @@ The placeholder text to show when no option is selected.
 Object describing which validations to run on the value.
 
 
+### searchEnabled
+`{boolean}`
+
+Set to true to show a search input on the select window.
+
 ### searchField
 `{object}`
 
