@@ -1,0 +1,16 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="textarea-block-usage.hbs"}}
+    <TextareaInput
+      @value={{this.value}} as |t|>
+
+      <t.Footer>
+        <Button @size="small">
+          Send Message
+        </Button>
+      </t.Footer>
+
+    </TextareaInput>
+  {{/demo.example}}
+
+  {{demo.snippet "textarea-block-usage.hbs"}}
+{{/docs-demo}}

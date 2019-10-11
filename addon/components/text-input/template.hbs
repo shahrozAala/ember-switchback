@@ -34,6 +34,19 @@
         disabled={{@disabled}}
         {{on "focus" (perform this.focusIn)}}
         {{on "blur" (perform this.focusOut)}}/>
+
+      {{#if (has-block)}}
+        <div local-class="textarea-block-container">
+
+          {{!--
+            `tagName` is being assign here because the component
+            helper is placing a wrapping div around the `textarea-input/footer`
+            component
+          --}}
+          {{yield (hash
+            Footer=(component "textarea-input/footer" tagName=""))}}
+        </div>
+      {{/if}}
     {{else}}
       <input
         id={{or @id this.inputId}}

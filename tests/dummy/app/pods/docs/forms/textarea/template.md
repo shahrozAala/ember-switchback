@@ -6,6 +6,10 @@ A textarea component.
 
 {{docs/forms/textarea/basic-usage}}
 
+## Block Usage
+
+{{docs/forms/textarea/block-usage}}
+
 
 ## Arguments
 

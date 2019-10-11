@@ -1,12 +1,14 @@
 import { module, test } from 'qunit';
 import { percySnapshot } from 'ember-percy';
-import { render, click, settled } from '@ember/test-helpers';
 import hbs from 'htmlbars-inline-precompile';
 import { setupRenderingTest } from 'ember-qunit';
+import { render, click, waitFor } from '@ember/test-helpers';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
+import { setupAnimationTest } from 'ember-animated/test-support';
 
 module('Integration | Component | Form', function(hooks) {
   setupRenderingTest(hooks);
+  setupAnimationTest(hooks);
 
   test('Percy and a11y', async function(assert) {
     let onSubmit = async function() {
@@ -84,23 +86,19 @@ module('Integration | Component | Form', function(hooks) {
       </Frame>
     `);
 
-    click('[data-submit-button-two]');
-
-    await new Promise(resolve => {
-      setTimeout(resolve, 300);
-    });
-
-    assert.ok(true, 'Percy screenshot taken.');
-    percySnapshot(assert);
+    await click('[data-submit-button-two]');
+    await waitFor('[data-test-form-error]');
 
     await a11yAudit();
     assert.ok(true, 'No a11y errors found.');
 
-    click('[data-submit-button]');
-    await settled();
+    await click('[data-submit-button]');
 
     await a11yAudit();
     assert.ok(true, 'No a11y errors found post submit.');
+
+    assert.ok(true, 'Percy screenshot taken.');
+    percySnapshot(assert);
   });
 
   test('Validation error messages show after submit', async function(assert) {
@@ -154,8 +152,7 @@ module('Integration | Component | Form', function(hooks) {
       </Frame>
     `);
 
-    click('[data-submit-button]');
-    await settled();
+    await click('[data-submit-button]');
 
     assert.dom('[data-test-input-error]').exists({ count: 3 });
   });
@@ -192,8 +189,7 @@ module('Integration | Component | Form', function(hooks) {
       </Frame>
     `);
 
-    click('[data-submit-button]');
-    await settled();
+    await click('[data-submit-button]');
 
     assert.dom('[data-test-form-error]').hasText('Error saving form');
   });
@@ -221,8 +217,7 @@ module('Integration | Component | Form', function(hooks) {
       </Frame>
     `);
 
-    click('[data-submit-button]');
-    await settled();
+    await click('[data-submit-button]');
 
     assert.dom('[data-submit-button]').hasAttribute('data-loading', 'true');
   });
@@ -261,8 +256,7 @@ module('Integration | Component | Form', function(hooks) {
       </Frame>
     `);
 
-    click('[data-submit-button]');
-    await settled();
+    await click('[data-submit-button]');
 
     assert.dom('[data-test-form-error]').hasText('Error saving form');
   });
@@ -307,7 +301,6 @@ module('Integration | Component | Form', function(hooks) {
     this.set('showInput', false);
 
     await click('[data-submit-button]');
-    await settled();
 
     assert.dom('[data-test-form-error]').hasText('Error saving form');
   });

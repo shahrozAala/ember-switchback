@@ -49,6 +49,8 @@ module.exports = {
           '@outdoorsyco/ember-switchback/styles/margin/margin',
           '@outdoorsyco/ember-switchback/styles/padding/padding',
           '@outdoorsyco/ember-switchback/styles/border/color',
+          '@outdoorsyco/ember-switchback/styles/background/color',
+          '@outdoorsyco/ember-switchback/styles/background/shadow',
           '@outdoorsyco/ember-switchback/styles/border/size',
           '@outdoorsyco/ember-switchback/styles/radius/radius',
         ],

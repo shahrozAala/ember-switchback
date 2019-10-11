@@ -1,0 +1,9 @@
+@value gray100, gray200 from "@outdoorsyco/ember-switchback/styles/color";
+
+.Footer {
+  display: flex;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  background-color: gray100;
+  border-top: 1px solid gray200;
+}

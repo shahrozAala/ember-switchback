@@ -5,6 +5,7 @@
 @value font300 from "@outdoorsyco/ember-switchback/styles/typography";
 @value brand200, brand400 from "theme";
 
+
 .TextInput {
   position: relative;
   display: flex;
@@ -40,6 +41,10 @@
 
   &[textarea=true] {
     padding: 0.25rem 0;
+  }
+
+  &[data-textarea=true] {
+    flex-direction: column;
   }
 
   /* Sizes */
@@ -91,4 +96,12 @@
   padding-left: 0.5rem;
   margin-left: 0.5rem;
   color: gray800;
+}
+
+.textarea-block-container {
+  margin-left: -0.65rem;
+  margin-right: -0.65rem;
+  margin-bottom: -0.25rem;
+  border-radius: inherit;
+  overflow: hidden;
 }

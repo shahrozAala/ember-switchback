@@ -105,6 +105,48 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
           aria-label="large"
           placeholder="large"
           data-validation-textarea />
+
+        <br />
+
+        <TextareaInput
+          @value={{this.value}}
+          @size="medium"
+          aria-label="medium"
+          placeholder="medium"
+          data-test-textarea-block-footer as |t|>
+          <t.Footer>
+            <Button @variant="brand-primary">
+              Send Message
+            </Button>
+          </t.Footer>
+        </TextareaInput>
+
+        <br />
+
+        <TextareaInput
+          @value={{this.value}}
+          @size="medium"
+          aria-label="medium"
+          placeholder="medium"
+          data-test-textarea-block-footer as |t|>
+          <t.Footer {{style background="blue400" padding="all-2"}}>
+            <Button>
+              Send Message
+            </Button>
+          </t.Footer>
+        </TextareaInput>
+
+        <br />
+
+        <TextareaInput
+          @value={{this.emptyValue}}
+          aria-label="large"
+          placeholder="large"
+          data-test-textarea-block>
+          <Text {{style padding="all-1"}}>
+            A message for the user to see.
+          </Text>
+        </TextareaInput>
       </Frame>
     `);
 
