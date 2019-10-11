@@ -143,4 +143,37 @@ module('Integration | Component | Radioset', function(hooks) {
 
     assert.ok(this.value === 'one', 'Value updated via @onChange');
   });
+
+  test('Keyboard navigation on textarea and input should not change the radioset selection', async function(assert) {
+    let onChangeNoAction = function() {
+      return;
+    };
+
+    this.set('value', '');
+    this.set('onChange', onChangeNoAction);
+
+    await render(hbs`
+      <Frame @padding="all-1" @margin="all-1">
+        <Radioset
+          @value={{this.value}}
+          @onChange={{action this.onChange}}
+          @requirements={{hash required=true}}
+          data-radioset as |r|>
+          <r.Option @value="one" data-option-one>One</r.Option>
+          <r.Option @value="two" data-option-two>Two</r.Option>
+          <r.Option @value="three" data-option-three>Three</r.Option>
+          <textarea data-test-textarea>Text Area</textarea>
+          <input placeholder="an input" data-test-input>
+        </Radioset>
+      </Frame>
+
+    `);
+
+    focus('[data-option-one]');
+
+    await triggerKeyEvent('[data-test-textarea]', 'keydown', 40 /* Down arrow */);
+    await triggerKeyEvent('[data-test-input]', 'keydown', 40 /* Down arrow */);
+
+    assert.dom('[data-option-two]').isNotFocused();
+  });
 });

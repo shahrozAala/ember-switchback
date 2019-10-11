@@ -44,17 +44,14 @@ export default class Radioset extends FormInput {
     fieldset.addEventListener('focusout', this.onFocusout);
   }
 
-  onFocusin = function() {
+  @action
+  onFocusin() {
     this.focusIn.perform();
-  }.bind(this);
+  }
 
-  onFocusout = function() {
+  @action
+  onFocusout() {
     this.focusOut.perform();
-  }.bind(this);
-
-  get element() {
-    let id = this.args.id || this.fieldsetId;
-    return document.getElementById(id);
   }
 
   /**
