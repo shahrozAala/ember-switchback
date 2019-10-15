@@ -59,7 +59,7 @@
     "broccoli-asset-rev": "^3.0.0",
     "coveralls": "^3.0.7",
     "ember": "^1.0.3",
-    "ember-a11y-testing": "^0.5.7",
+    "ember-a11y-testing": "^1.1.1",
     "ember-cli": "~3.13.1",
     "ember-cli-addon-docs": "github:jacojoubert/ember-cli-addon-docs#master",
     "ember-cli-addon-docs-esdoc": "^0.2.3",
