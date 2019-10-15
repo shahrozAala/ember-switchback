@@ -18,6 +18,7 @@ Router.map(function() {
       this.route('text');
       this.route('border');
       this.route('radius');
+      this.route('display');
     });
 
     this.route('scales', function() {
