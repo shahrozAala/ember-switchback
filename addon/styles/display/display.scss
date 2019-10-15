@@ -1,11 +1,18 @@
 /* stylelint-disable selector-pseudo-class-no-unknown */
 
-@value sm, md from "@outdoorsyco/ember-switchback/styles/breakpoints";
+@value sm, md, lg from "@outdoorsyco/ember-switchback/styles/breakpoints";
 
 :global(.display-block)         { display: block; }
 :global(.display-inline-block)  { display: inline-block; }
 :global(.display-flex)          { display: flex; }
 :global(.display-none)          { display: none; }
+
+@media (max-width: lg) {
+  :global(.display-lg\:block)         { display: block; }
+  :global(.display-lg\:inline-block)  { display: inline-block; }
+  :global(.display-lg\:flex)          { display: flex; }
+  :global(.display-lg\:none)          { display: none; }
+}
 
 @media (max-width: md) {
   :global(.display-md\:block)         { display: block; }
