@@ -178,18 +178,17 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
   });
 
   test('@onChange works', async function(assert) {
-    let onChangeNoAction = function() {
-      return;
-    };
-
     let onChange = function(value) {
       this.set('value', value);
     };
 
     this.set('value', '');
-    this.set('onChange', onChangeNoAction);
+    this.set('onChange', onChange);
 
     await render(hbs`
+      <TextInput
+        @value={{this.value}}
+        aria-label="medium" />
       <TextInput
         @value={{this.value}}
         @onChange={{action this.onChange}}
@@ -205,14 +204,8 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
     await typeIn('[data-test-input]', 'd-');
     await typeIn('[data-test-textarea]', 'd-');
 
-    assert.equal(this.value, '');
-
-    this.set('onChange', onChange);
-
-    await typeIn('[data-test-input]', 'input-');
-    await typeIn('[data-test-textarea]', 'textarea');
-
-    assert.dom('input').hasValue('d-input-textarea');
-    assert.dom('textarea').hasValue('d-input-textarea');
+    assert.dom('[data-test-input]').hasValue('d-d-');
+    assert.dom('[data-test-textarea]').hasValue('d-d-');
+    assert.equal(this.value, 'd-d-');
   });
 });

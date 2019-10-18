@@ -1,4 +1,5 @@
 import FormInput from '../form-input/component';
+import { action } from '@ember/object';
 
 /**
  * An text input
@@ -10,4 +11,11 @@ import FormInput from '../form-input/component';
  * ```
  * @public
  */
-export default class TextInput extends FormInput {}
+export default class TextInput extends FormInput {
+  @action
+  onChange(event) {
+    if (this.args.onChange) {
+      this.args.onChange(event.target.value);
+    }
+  }
+}

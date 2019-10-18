@@ -27,7 +27,7 @@
       aria-required={{if @requirements.required "true" "false"}}
       aria-label={{@label}}
       rows={{or @rows "5"}}
-      oninput={{action @onChange value="target.value"}}
+      oninput={{this.onChange}}
       ...attributes
       value={{@value}}
       disabled={{@disabled}}
@@ -53,7 +53,7 @@
       aria-invalid={{to-string this.isErrored}}
       aria-required={{if @requirements.required "true" "false"}}
       aria-label={{@label}}
-      oninput={{action @onChange value="target.value"}}
+      oninput={{this.onChange}}
       ...attributes
       value={{@value}}
       disabled={{@disabled}}
