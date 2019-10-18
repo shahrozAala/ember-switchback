@@ -2,6 +2,7 @@
   {{#demo.example name="input-argument-max-width.hbs"}}
     <TextInput
       @value={{this.value}}
+      @onChange={{fn (mut this.value)}}
       @maxWidth="14" />
   {{/demo.example}}
 

@@ -2,6 +2,7 @@
   {{#demo.example name="input-argument-disabled.hbs"}}
     <TextInput
       @value={{this.value}}
+      @onChange={{fn (mut this.value)}}
       @disabled={{true}} />
   {{/demo.example}}
 

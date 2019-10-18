@@ -10,7 +10,9 @@ import { action } from '@ember/object';
  * on from.
  *
  * ```handlebars
- * <Radioset @value={{this.value}} as |r|>
+ * <Radioset
+ *  @value={{this.value}}
+ *  @onChange={{fn (mut this.value)}} as |r|>
  *   <r.Option @value="one">One</r.Option>
  *   <r.Option @value="two">Two</r.Option>
  *   <r.Option @value="three">Three</r.Option>

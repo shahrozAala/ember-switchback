@@ -1,6 +1,8 @@
 {{#docs-demo as |demo|}}
   {{#demo.example name="checkbox-argument-value.hbs"}}
-    <Checkbox @value={{this.value}}>
+    <Checkbox
+      @value={{this.value}}
+      @onChange={{fn (mut this.value)}}>
       Indeterminate value
     </Checkbox>
   {{/demo.example}}

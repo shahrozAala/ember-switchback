@@ -2,12 +2,14 @@
   {{#demo.example name="textarea-argument-size.hbs"}}
     <TextareaInput
       @value={{this.value}}
+      @onChange={{fn (mut this.value)}}
       @size="medium"
       @margin="bottom-0.5"
       placeholder="Medium" />
 
     <TextareaInput
       @value={{this.value}}
+      @onChange={{fn (mut this.value)}}
       @size="large"
       placeholder="Large" />
   {{/demo.example}}

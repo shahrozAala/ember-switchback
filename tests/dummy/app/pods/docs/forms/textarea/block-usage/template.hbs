@@ -1,7 +1,8 @@
 {{#docs-demo as |demo|}}
   {{#demo.example name="textarea-block-usage.hbs"}}
     <TextareaInput
-      @value={{this.value}} as |t|>
+      @value={{this.value}}
+      @onChange={{fn (mut this.value)}} as |t|>
 
       <t.Footer>
         <Button @size="small">

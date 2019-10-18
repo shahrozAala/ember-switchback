@@ -1,7 +1,8 @@
 {{#docs-demo as |demo|}}
   {{#demo.example name="textarea-basic-usage.hbs"}}
     <TextareaInput
-      @value={{this.value}} />
+      @value={{this.value}}
+      @onChange={{fn (mut this.value)}} />
   {{/demo.example}}
 
   {{demo.snippet "textarea-basic-usage.hbs"}}

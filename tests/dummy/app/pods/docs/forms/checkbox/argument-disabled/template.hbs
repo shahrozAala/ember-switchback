@@ -2,6 +2,7 @@
   {{#demo.example name="checkbox-argument-disabled.hbs"}}
     <Checkbox
       @value={{this.value}}
+      @onChange={{fn (mut this.value)}}
       @disabled={{true}}>
       I agree to the terms
     </Checkbox>

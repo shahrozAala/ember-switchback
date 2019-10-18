@@ -1,6 +1,8 @@
 {{#docs-demo as |demo|}}
   {{#demo.example name="radioset-block-usage.hbs"}}
-    <Radioset @value={{this.value}} as |r|>
+    <Radioset
+      @value={{this.value}}
+      @onChange={{fn (mut this.value)}} as |r|>
       <r.Option @value="email">
         Email address
         <P @textStyle="subtle">
@@ -13,7 +15,10 @@
       {{#animated-container}}
         {{#animated-if (eq this.value "email") duration=300}}
           <P @margin="left-2 bottom-2">
-            <TextInput @value={{this.email}} placeholder="Email address" />
+            <TextInput
+              @value={{this.email}}
+              @onChange={{fn (mut this.email)}}
+              placeholder="Email address" />
           </P>
         {{/animated-if}}
       {{/animated-container}}
@@ -29,7 +34,10 @@
       {{#animated-container}}
         {{#animated-if (eq this.value "text") duration=300}}
           <P @margin="left-2 bottom-2">
-            <TextInput @value={{this.phone}} placeholder="Phone number" />
+            <TextInput
+              @value={{this.phone}}
+              @onChange={{fn (mut this.phone)}}
+              placeholder="Phone number" />
           </P>
         {{/animated-if}}
       {{/animated-container}}
@@ -45,7 +53,10 @@
       {{#animated-container}}
         {{#animated-if (eq this.value "phone") duration=300}}
           <P @margin="left-2 bottom-2">
-            <TextInput @value={{this.phone}} placeholder="Phone number" />
+            <TextInput
+              @value={{this.phone}}
+              @onChange={{fn (mut this.phone)}}
+              placeholder="Phone number" />
           </P>
         {{/animated-if}}
       {{/animated-container}}

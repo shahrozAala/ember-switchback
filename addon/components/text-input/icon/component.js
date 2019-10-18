@@ -5,7 +5,9 @@ import { action } from '@ember/object';
  * Adds an icon to TextInput.
  *
  * ```handlebars
- * <TextInput @value={{this.value}} as |i|>
+ * <TextInput
+ *  @value={{this.value}}
+ *  @onChange={{fn (mut this.value)}} as |i|>
  *  <i.Icon>
  *    <svg>
  *  </i.Icon>

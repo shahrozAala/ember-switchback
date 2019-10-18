@@ -2,8 +2,14 @@
   {{#demo.example name="range-basic-usage.hbs"}}
     <Fieldset {{style margin="bottom-2"}} as |g|>
       <g.Row>
-        <TextInput @value={{this.min}} @unit="min" />
-        <TextInput @value={{this.max}} @unit="max" />
+        <TextInput
+          @value={{this.min}}
+          @onChange={{fn (mut this.min)}}
+          @unit="min" />
+        <TextInput
+          @value={{this.max}}
+          @onChange={{fn (mut this.max)}}
+          @unit="max" />
       </g.Row>
     </Fieldset>
 

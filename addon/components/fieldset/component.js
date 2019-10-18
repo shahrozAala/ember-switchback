@@ -12,6 +12,7 @@ import { A } from '@ember/array';
  *  <g.Row>
  *    <TextInput
  *      @value={{this.number}}
+ *      @onChange={{fn (mut this.number)}}
  *      @group={{g}}
  *      @label="Card number"
  *      placeholder="1234 1234 1234 1234" />
@@ -19,11 +20,13 @@ import { A } from '@ember/array';
  *  <g.Row>
  *    <TextInput
  *      @value={{this.expiry}}
+ *      @onChange={{fn (mut this.expiry)}}
  *      @group={{g}}
  *      @label="Expiry"
  *      placeholder="MM / YY" />
  *    <TextInput
  *      @value={{this.vcc}}
+ *      @onChange={{fn (mut this.vcc)}}
  *      @group={{g}}
  *      @label="CVV"
  *      placeholder="CVV" />

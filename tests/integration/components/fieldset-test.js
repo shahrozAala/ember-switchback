@@ -25,6 +25,7 @@ module('Integration | Component | Fieldset', function(hooks) {
             <TextInput
               @id="cardnumber"
               @value={{this.number}}
+              @onChange={{fn (mut this.number)}}
               @form={{f}}
               @group={{g}}
               @requirements={{hash required=true}}
@@ -36,6 +37,7 @@ module('Integration | Component | Fieldset', function(hooks) {
           <g.Row>
             <TextInput
               @value={{this.expiry}}
+              @onChange={{fn (mut this.expiry)}}
               @form={{f}}
               @group={{g}}
               @requirements={{hash required=true}}
@@ -44,6 +46,7 @@ module('Integration | Component | Fieldset', function(hooks) {
               placeholder="MM / YY" />
             <TextInput
               @value={{this.vcc}}
+              @onChange={{fn (mut this.vcc)}}
               @form={{f}}
               @group={{g}}
               @requirements={{hash required=true}}
@@ -54,10 +57,10 @@ module('Integration | Component | Fieldset', function(hooks) {
           <g.Row>
             <Select
               @value={{this.country}}
+              @onChange={{action this.onchange}}
               @form={{f}}
               @group={{g}}
               @options={{this.options}}
-              @onChange={{action this.onchange}}
               @placeholder="Country"
               @requirements={{hash required=true}} as |option|>
               {{option}}

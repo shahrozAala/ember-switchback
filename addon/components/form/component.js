@@ -14,6 +14,7 @@ import fade from 'ember-animated/transitions/fade';
  * <Form @onSubmit={{perform this.onSubmit}} as |f|>
  *  <TextInput
  *    @value={{this.name}}
+ *    @onChange={{fn (mut this.name)}}
  *    @form={{f}}
  *    @requirements={{hash required=true}} />
  *  <Button

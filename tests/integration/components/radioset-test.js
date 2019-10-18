@@ -14,7 +14,9 @@ module('Integration | Component | Radioset', function(hooks) {
 
     await render(hbs`
       <Frame @padding="all-1" @margin="all-1">
-        <Radioset @value={{this.value}} as |r|>
+        <Radioset
+          @value={{this.value}}
+          @onChange={{fn (mut this.value)}} as |r|>
           <r.Option @value="one">One</r.Option>
           <r.Option @value="two">Two</r.Option>
           <r.Option @value="three">Three</r.Option>
@@ -22,7 +24,9 @@ module('Integration | Component | Radioset', function(hooks) {
 
         <br>
 
-        <Radioset @value={{this.emptyValue}} as |r|>
+        <Radioset
+          @value={{this.emptyValue}}
+          @onChange={{fn (mut this.emptyValue)}} as |r|>
           <r.Option @value="one">One</r.Option>
           <r.Option @value="two">Two</r.Option>
           <r.Option @value="three">Three</r.Option>
@@ -33,6 +37,7 @@ module('Integration | Component | Radioset', function(hooks) {
 
         <Radioset
           @value={{this.emptyValue}}
+          @onChange={{fn (mut this.emptyValue)}}
           @requirements={{hash required=true}} as |r|>
           <r.Option @value="one" data-option>One</r.Option>
           <r.Option @value="two">Two</r.Option>
@@ -60,6 +65,7 @@ module('Integration | Component | Radioset', function(hooks) {
       <Frame @padding="all-1" @margin="all-1">
         <Radioset
           @value={{this.value}}
+          @onChange={{fn (mut this.value)}}
           @requirements={{hash required=true}}
           data-radioset as |r|>
           <r.Option @value="one" data-option-one>One</r.Option>

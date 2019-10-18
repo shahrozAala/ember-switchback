@@ -4,7 +4,9 @@ import FormInput from '../form-input/component';
  * An text input
  *
  * ```handlebars
- * <TextInput @value={{this.value}} />
+ * <TextInput
+ *  @value={{this.value}}
+ *  @onChange={{fn (mut this.value)}} />
  * ```
  * @public
  */

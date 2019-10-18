@@ -13,6 +13,7 @@ module('Integration | Component | TextInput/Icon', function(hooks) {
       <Frame @margin="all-1" @padding="all-1">
         <TextInput
           @value={{this.value}}
+          @onChange={{fn (mut this.value)}}
           placeholder="Medium Input and Icon"
           aria-label="medium" as |t|>
           <t.Icon>
@@ -24,6 +25,7 @@ module('Integration | Component | TextInput/Icon', function(hooks) {
 
         <TextInput
           @value={{this.value}}
+          @onChange={{fn (mut this.value)}}
           @margin="top-2"
           @size="large"
           placeholder="Large Input and Icon"

@@ -27,6 +27,7 @@ module('Integration | Component | Form', function(hooks) {
             <TextInput
               @id="name"
               @value={{this.name}}
+              @onChange={{fn (mut this.name)}}
               @form={{f}}
               @requirements={{hash required=true}}
               @margin="bottom-1" />
@@ -38,6 +39,7 @@ module('Integration | Component | Form', function(hooks) {
             <TextInput
               @id="email"
               @value={{this.email}}
+              @onChange={{fn (mut this.email)}}
               @form={{f}}
               @requirements={{hash
                 required=true
@@ -48,6 +50,7 @@ module('Integration | Component | Form', function(hooks) {
           <Field>
             <Checkbox
               @value={{this.terms}}
+              @onChange={{fn (mut this.terms)}}
               @form={{f}}
               @requirements={{hash required=true}}>
               I agree to the terms
@@ -71,6 +74,7 @@ module('Integration | Component | Form', function(hooks) {
             <TextInput
               @id="name2"
               @value={{this.name}}
+              @onChange={{fn (mut this.name)}}
               @form={{f}}
               @margin="bottom-1" />
           </Field>
@@ -114,6 +118,7 @@ module('Integration | Component | Form', function(hooks) {
             <TextInput
               @id="name"
               @value={{this.name}}
+              @onChange={{fn (mut this.name)}}
               @form={{f}}
               @requirements={{hash required=true}}
               @margin="bottom-1" />
@@ -125,6 +130,7 @@ module('Integration | Component | Form', function(hooks) {
             <TextInput
               @id="email"
               @value={{this.email}}
+              @onChange={{fn (mut this.email)}}
               @form={{f}}
               @requirements={{hash
                 required=true
@@ -135,6 +141,7 @@ module('Integration | Component | Form', function(hooks) {
           <Field>
             <Checkbox
               @value={{this.terms}}
+              @onChange={{fn (mut this.terms)}}
               @form={{f}}
               @requirements={{hash required=true}}>
               I agree to the terms
@@ -174,6 +181,7 @@ module('Integration | Component | Form', function(hooks) {
             <TextInput
               @id="name"
               @value={{this.name}}
+              @onChange={{fn (mut this.name)}}
               @form={{f}}
               @margin="bottom-1" />
           </Field>
@@ -239,6 +247,7 @@ module('Integration | Component | Form', function(hooks) {
             <TextInput
               @id="name"
               @value={{this.name}}
+              @onChange={{fn (mut this.name)}}
               @requirements={{hash required=true}}
               @disabled={{true}}
               @form={{f}}
@@ -281,6 +290,7 @@ module('Integration | Component | Form', function(hooks) {
               <TextInput
                 @id="name"
                 @value={{this.name}}
+                @onChange={{fn (mut this.name)}}
                 @requirements={{hash required=true}}
                 @form={{f}}
                 @margin="bottom-1" />

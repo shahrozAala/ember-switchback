@@ -15,6 +15,7 @@
   {{#demo.example name="input-icon-usage.hbs"}}
     <TextInput
       @value={{this.value}}
+      @onChange={{fn (mut this.value)}}
       placeholder="Medium" as |t|>
       <t.Icon>
         <svg>
@@ -25,6 +26,7 @@
 
     <TextInput
       @value={{this.value}}
+      @onChange={{fn (mut this.value)}}
       @margin="top-2"
       @size="large"
       placeholder="Large" as |t|>

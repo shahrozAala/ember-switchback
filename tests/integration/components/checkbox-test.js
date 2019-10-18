@@ -15,14 +15,29 @@ module('Integration | Component | Checkbox', function(hooks) {
 
     await render(hbs`
       <Frame @padding="all-1" @margin="all-1">
-        <Checkbox @value={{this.trueValue}}>True</Checkbox>
-        <Checkbox @value={{this.falseValue}}>False</Checkbox>
-        <Checkbox @value={{this.mixedValue}}>Mixed</Checkbox>
+        <Checkbox
+          @value={{this.trueValue}}
+          @onChange={{fn (mut this.trueValue)}}>
+          True
+        </Checkbox>
+
+        <Checkbox
+          @value={{this.falseValue}}
+          @onChange={{fn (mut this.falseValue)}}>
+          False
+        </Checkbox>
+
+        <Checkbox
+          @value={{this.mixedValue}}
+          @onChange={{fn (mut this.mixedValue)}}>
+          Mixed
+        </Checkbox>
 
         <br><br><br>
 
         <Checkbox
           @value={{this.falseValue}}
+          @onChange={{fn (mut this.falseValue)}}
           @requirements={{hash required=true}}
           data-test-checkbox-errored>
           Errored
@@ -49,6 +64,7 @@ module('Integration | Component | Checkbox', function(hooks) {
       <Frame @padding="all-1">
         <Checkbox
           @value={{this.value}}
+          @onChange={{fn (mut this.value)}}
           data-test-checkbox>
           Label
         </Checkbox>
@@ -75,6 +91,7 @@ module('Integration | Component | Checkbox', function(hooks) {
       <Frame @padding="all-1">
         <Checkbox
           @value={{this.value}}
+          @onChange={{fn (mut this.value)}}
           data-test-checkbox>
           Label
         </Checkbox>

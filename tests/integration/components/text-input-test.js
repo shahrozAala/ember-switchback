@@ -16,6 +16,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
       <Frame @padding="all-1" @margin="all-1">
         <TextInput
           @value={{this.emptyValue}}
+          @onChange={{fn (mut this.emptyValue)}}
           @size="small"
           aria-label="small"
           placeholder="small" />
@@ -24,6 +25,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextInput
           @value={{this.emptyValue}}
+          @onChange={{fn (mut this.emptyValue)}}
           @size="medium"
           aria-label="medium"
           placeholder="medium"
@@ -33,6 +35,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextInput
           @value={{this.emptyValue}}
+          @onChange={{fn (mut this.emptyValue)}}
           @size="large"
           aria-label="large"
           placeholder="large" />
@@ -41,6 +44,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextInput
           @value={{this.value}}
+          @onChange={{fn (mut this.value)}}
           @size="small"
           @unit="per day"
           aria-label="small"
@@ -50,6 +54,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextInput
           @value={{this.value}}
+          @onChange={{fn (mut this.value)}}
           @size="medium"
           @unit="per day"
           aria-label="medium"
@@ -59,6 +64,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextInput
           @value={{this.value}}
+          @onChange={{fn (mut this.value)}}
           @size="large"
           @unit="per day"
           aria-label="large"
@@ -68,6 +74,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextInput
           @value={{this.emptyValue}}
+          @onChange={{fn (mut this.emptyValue)}}
           @requirements={{hash required=true}}
           aria-label="large"
           placeholder="large"
@@ -77,6 +84,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextareaInput
           @value={{this.emptyValue}}
+          @onChange={{fn (mut this.emptyValue)}}
           @size="small"
           aria-label="small"
           placeholder="small" />
@@ -85,6 +93,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextareaInput
           @value={{this.emptyValue}}
+          @onChange={{fn (mut this.emptyValue)}}
           @size="medium"
           aria-label="medium"
           placeholder="medium" />
@@ -93,6 +102,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextareaInput
           @value={{this.emptyValue}}
+          @onChange={{fn (mut this.emptyValue)}}
           @size="large"
           aria-label="large"
           placeholder="large" />
@@ -101,6 +111,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextareaInput
           @value={{this.emptyValue}}
+          @onChange={{fn (mut this.emptyValue)}}
           @requirements={{hash required=true}}
           aria-label="large"
           placeholder="large"
@@ -110,6 +121,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextareaInput
           @value={{this.value}}
+          @onChange={{fn (mut this.value)}}
           @size="medium"
           aria-label="medium"
           placeholder="medium"
@@ -125,6 +137,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextareaInput
           @value={{this.value}}
+          @onChange={{fn (mut this.value)}}
           @size="medium"
           aria-label="medium"
           placeholder="medium"
@@ -140,6 +153,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <TextareaInput
           @value={{this.emptyValue}}
+          @onChange={{fn (mut this.emptyValue)}}
           aria-label="large"
           placeholder="large"
           data-test-textarea-block>
@@ -172,6 +186,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
         aria-label="medium" />
       <TextareaInput
         @value={{this.value}}
+        @onChange={{fn (mut this.value)}}
         aria-label="medium" />
     `);
 

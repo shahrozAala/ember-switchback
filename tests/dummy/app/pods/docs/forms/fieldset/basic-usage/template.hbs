@@ -7,6 +7,7 @@
           <TextInput
             @id="cardnumber"
             @value={{this.number}}
+            @onChange={{fn (mut this.number)}}
             @form={{f}}
             @group={{g}}
             @requirements={{hash required=true}}
@@ -17,6 +18,7 @@
         <g.Row>
           <TextInput
             @value={{this.expiry}}
+            @onChange={{fn (mut this.expiry)}}
             @form={{f}}
             @group={{g}}
             @requirements={{hash required=true}}
@@ -25,6 +27,7 @@
             placeholder="MM / YY" />
           <TextInput
             @value={{this.vcc}}
+            @onChange={{fn (mut this.vcc)}}
             @form={{f}}
             @group={{g}}
             @requirements={{hash required=true}}

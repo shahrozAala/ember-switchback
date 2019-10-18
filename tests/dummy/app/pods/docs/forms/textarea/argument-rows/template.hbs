@@ -2,6 +2,7 @@
   {{#demo.example name="textarea-argument-rows.hbs"}}
     <TextareaInput
       @value={{this.value}}
+      @onChange={{fn (mut this.value)}}
       @rows="7" />
   {{/demo.example}}
 
