@@ -119,12 +119,4 @@ export default class Radioset extends FormInput {
       nextOption.focus();
     }
   }
-
-  updateValue(update, value) {
-    if (this.args.onChange) {
-      this.args.onChange(value);
-    } else {
-      update(value);
-    }
-  }
 }

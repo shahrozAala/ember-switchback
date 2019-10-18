@@ -1,77 +1,75 @@
-{{#let (action (mut @value)) as |update|}}
-  <div
-    class={{@class}}
-    local-class="TextInput"
-    data-input="true"
-    data-margin={{@margin}}
-    data-size={{or @size "medium"}}
-    data-max-width={{@maxWidth}}
-    data-textarea={{to-string this.textarea}}
-    data-focused={{to-string this.inputHasFocus}}
-    data-errored={{to-string this.isErrored}}
-    data-disabled={{to-string @disabled}}
-    {{did-insert this.onDidInsert}}>
+<div
+  class={{@class}}
+  local-class="TextInput"
+  data-input="true"
+  data-margin={{@margin}}
+  data-size={{or @size "medium"}}
+  data-max-width={{@maxWidth}}
+  data-textarea={{to-string this.textarea}}
+  data-focused={{to-string this.inputHasFocus}}
+  data-errored={{to-string this.isErrored}}
+  data-disabled={{to-string @disabled}}
+  {{did-insert this.onDidInsert}}>
 
-    {{#unless this.textarea}}
-      {{yield (hash
-        Icon=(component "text-input/icon"
-          size=(or @size "medium")
-          inputId=(or @id this.inputId))
-      )}}
-    {{/unless}}
+  {{#unless this.textarea}}
+    {{yield (hash
+      Icon=(component "text-input/icon"
+        size=(or @size "medium")
+        inputId=(or @id this.inputId))
+    )}}
+  {{/unless}}
 
-    {{#if this.textarea}}
-      <textarea
-        id={{or @id this.inputId}}
-        aria-errormessage={{if this.showValidationErrors this.errorId}}
-        aria-invalid={{to-string this.isErrored}}
-        aria-required={{if @requirements.required "true" "false"}}
-        aria-label={{@label}}
-        rows={{or @rows "5"}}
-        oninput={{action this.onChange update}}
-        ...attributes
-        value={{@value}}
-        disabled={{@disabled}}
-        {{on "focus" (perform this.focusIn)}}
-        {{on "blur" (perform this.focusOut)}}/>
+  {{#if this.textarea}}
+    <textarea
+      id={{or @id this.inputId}}
+      aria-errormessage={{if this.showValidationErrors this.errorId}}
+      aria-invalid={{to-string this.isErrored}}
+      aria-required={{if @requirements.required "true" "false"}}
+      aria-label={{@label}}
+      rows={{or @rows "5"}}
+      oninput={{action @onChange value="target.value"}}
+      ...attributes
+      value={{@value}}
+      disabled={{@disabled}}
+      {{on "focus" (perform this.focusIn)}}
+      {{on "blur" (perform this.focusOut)}}/>
 
-      {{#if (has-block)}}
-        <div local-class="textarea-block-container">
+    {{#if (has-block)}}
+      <div local-class="textarea-block-container">
 
-          {{!--
-            `tagName` is being assign here because the component
-            helper is placing a wrapping div around the `textarea-input/footer`
-            component
-          --}}
-          {{yield (hash
-            Footer=(component "textarea-input/footer" tagName=""))}}
-        </div>
-      {{/if}}
-    {{else}}
-      <input
-        id={{or @id this.inputId}}
-        aria-errormessage={{if this.showValidationErrors this.errorId}}
-        aria-invalid={{to-string this.isErrored}}
-        aria-required={{if @requirements.required "true" "false"}}
-        aria-label={{@label}}
-        oninput={{action this.onChange update}}
-        ...attributes
-        value={{@value}}
-        disabled={{@disabled}}
-        {{on "focus" (perform this.focusIn)}}
-        {{on "blur" (perform this.focusOut)}}>
-    {{/if}}
-
-    {{#if (and @unit (not this.textarea))}}
-      <div local-class="unit">
-        {{@unit}}
+        {{!--
+          `tagName` is being assign here because the component
+          helper is placing a wrapping div around the `textarea-input/footer`
+          component
+        --}}
+        {{yield (hash
+          Footer=(component "textarea-input/footer" tagName=""))}}
       </div>
     {{/if}}
+  {{else}}
+    <input
+      id={{or @id this.inputId}}
+      aria-errormessage={{if this.showValidationErrors this.errorId}}
+      aria-invalid={{to-string this.isErrored}}
+      aria-required={{if @requirements.required "true" "false"}}
+      aria-label={{@label}}
+      oninput={{action @onChange value="target.value"}}
+      ...attributes
+      value={{@value}}
+      disabled={{@disabled}}
+      {{on "focus" (perform this.focusIn)}}
+      {{on "blur" (perform this.focusOut)}}>
+  {{/if}}
 
-    <InputError
-      @showWhen={{this.showValidationErrors}}
-      id={{this.errorId}}>
-      {{this.validationErrors.firstObject.message}}
-    </InputError>
-  </div>
-{{/let}}
+  {{#if (and @unit (not this.textarea))}}
+    <div local-class="unit">
+      {{@unit}}
+    </div>
+  {{/if}}
+
+  <InputError
+    @showWhen={{this.showValidationErrors}}
+    id={{this.errorId}}>
+    {{this.validationErrors.firstObject.message}}
+  </InputError>
+</div>

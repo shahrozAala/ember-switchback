@@ -177,28 +177,6 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('The value binds', async function(assert) {
-    this.set('value', 'some value');
-
-    await render(hbs`
-      <TextInput
-        @value={{this.value}}
-        aria-label="medium" />
-      <TextareaInput
-        @value={{this.value}}
-        @onChange={{fn (mut this.value)}}
-        aria-label="medium" />
-    `);
-
-    assert.dom('input').hasValue('some value');
-    assert.dom('textarea').hasValue('some value');
-
-    this.set('value', 'some new value');
-
-    assert.dom('input').hasValue('some new value');
-    assert.dom('textarea').hasValue('some new value');
-  });
-
   test('@onChange works', async function(assert) {
     let onChangeNoAction = function() {
       return;

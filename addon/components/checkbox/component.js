@@ -29,10 +29,8 @@ export default class Checkbox extends FormInput {
 
   /**
    * Updates the value of the checkbox
-   *
-   * @param {closure-action} update - Method that mutates the value to a new one
    */
-  toggleSelect(update) {
+  toggleSelect() {
     if (this.args.disabled) {
       return;
     }
@@ -42,22 +40,19 @@ export default class Checkbox extends FormInput {
 
     if (this.args.onChange) {
       this.args.onChange(value);
-    } else {
-      update(value);
     }
   }
 
   /**
    * Handles key presses so space selects this checkbox.
    *
-   * @param {closure-action} update - Method that mutates the value to a new one
    * @param {event} event - The key press event
    */
-  onKeyDown(update, event) {
+  onKeyDown(event) {
     /* Space */
     if (event.keyCode === 32) {
       event.preventDefault();
-      this.toggleSelect(update);
+      this.toggleSelect();
     }
   }
 }

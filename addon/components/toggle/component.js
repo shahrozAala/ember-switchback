@@ -46,10 +46,8 @@ export default class Toggle extends FormInput {
 
   /**
    * Updates the value of the toggle
-   *
-   * @param {closure-action} update - Method that mutates the value to a new one
    */
-  toggleSelect(update) {
+  toggleSelect() {
     if (this.args.disabled) {
       return;
     }
@@ -60,21 +58,18 @@ export default class Toggle extends FormInput {
     // only call the update function if no onChange action is provided
     if (this.args.onChange) {
       this.args.onChange(value);
-    } else {
-      update(value);
     }
   }
 
   /**
    * Handles key press events. Space changes value.
    *
-   * @param {closure-action} update - Method that mutates the value to a new one
    * @param {event} event - The key press event
    */
-  onKeyDown(update, event) {
+  onKeyDown(event) {
     if (event.keyCode === SPACEBAR_CODE) {
       event.preventDefault();
-      this.toggleSelect(update);
+      this.toggleSelect();
     }
   }
 }

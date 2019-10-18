@@ -90,29 +90,6 @@ module('Integration | Component | Radioset', function(hooks) {
     assert.dom('[data-option-three]').isFocused();
   });
 
-  test('Value binds', async function(assert) {
-    this.set('value', '');
-
-    await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
-        <Radioset
-          @value={{this.value}}
-          @requirements={{hash required=true}}
-          data-radioset as |r|>
-          <r.Option @value="one" data-option-one>One</r.Option>
-          <r.Option @value="two" data-option-two>Two</r.Option>
-          <r.Option @value="three" data-option-three>Three</r.Option>
-        </Radioset>
-      </Frame>
-    `);
-
-    await click('[data-option-one]');
-    assert.equal(this.value, 'one');
-
-    await click('[data-option-two]');
-    assert.equal(this.value, 'two');
-  });
-
   test('Can update value via @onChange', async function(assert) {
     let onChangeNoAction = function() {
       return;

@@ -68,7 +68,9 @@ module('Integration | Component | Toggle', function(hooks) {
 
     await render(hbs`
       <Frame @padding="all-1">
-        <Toggle @value={{this.value}}>
+        <Toggle
+        @value={{this.value}}
+        @onChange={{fn (mut this.value)}}>
           Label
         </Toggle>
       </Frame>
@@ -92,7 +94,9 @@ module('Integration | Component | Toggle', function(hooks) {
 
     await render(hbs`
       <Frame @padding="all-1">
-        <Toggle @value={{this.value}}>
+        <Toggle
+          @value={{this.value}}
+          @onChange={{fn (mut this.value)}}>
           Label
         </Toggle>
       </Frame>

@@ -1,40 +1,38 @@
-{{#let (action (mut @value)) as |update|}}
+<div
+  local-class="Toggle {{if @reverseLayout "reverse-label"}}"
+  {{did-insert this.onDidInsert}}
+  ...attributes>
   <div
-    local-class="Toggle {{if @reverseLayout "reverse-label"}}"
-    {{did-insert this.onDidInsert}}
-    ...attributes>
-    <div
-      id={{this.inputId}}
-      class={{@class}}
-      local-class="toggle-element"
-      tabindex="0"
-      role="checkbox"
-      aria-checked={{this.value}}
-      aria-disabled={{to-string @disabled}}
-      aria-labelledby={{this.labelId}}
-      data-errored={{to-string this.isErrored}}
-      {{on "click" (action this.toggleSelect update)}}
-      {{on "keydown" (action this.onKeyDown update)}}
-      {{on "focus" (perform this.focusIn)}}
-      {{on "blur" (perform this.focusOut)}}
-      data-test-toggle>
-      <span local-class="handle" role="presentation"></span>
-    </div>
-
-    <Label
-      id={{this.labelId}}
-      for={{this.inputId}}
-      local-class="toggle-label"
-      {{on "click" (action this.toggleSelect update)}}>
-      {{yield}}
-    </Label>
-
-    <InputError
-      @showWhen={{this.showValidationErrors}}
-      @align="left"
-      id={{this.errorId}}
-      data-test-toggle-error>
-      {{this.validationErrors.firstObject.message}}
-    </InputError>
+    id={{this.inputId}}
+    class={{@class}}
+    local-class="toggle-element"
+    tabindex="0"
+    role="checkbox"
+    aria-checked={{this.value}}
+    aria-disabled={{to-string @disabled}}
+    aria-labelledby={{this.labelId}}
+    data-errored={{to-string this.isErrored}}
+    {{on "click" (action this.toggleSelect)}}
+    {{on "keydown" (action this.onKeyDown)}}
+    {{on "focus" (perform this.focusIn)}}
+    {{on "blur" (perform this.focusOut)}}
+    data-test-toggle>
+    <span local-class="handle" role="presentation"></span>
   </div>
-{{/let}}
+
+  <Label
+    id={{this.labelId}}
+    for={{this.inputId}}
+    local-class="toggle-label"
+    {{on "click" (action this.toggleSelect)}}>
+    {{yield}}
+  </Label>
+
+  <InputError
+    @showWhen={{this.showValidationErrors}}
+    @align="left"
+    id={{this.errorId}}
+    data-test-toggle-error>
+    {{this.validationErrors.firstObject.message}}
+  </InputError>
+</div>

@@ -1,40 +1,38 @@
-{{#let (action (mut @value)) as |update|}}
-  <div
-    id={{this.inputId}}
-    class={{@class}}
-    local-class="Checkbox"
-    tabindex="0"
-    role="checkbox"
-    aria-checked={{this.value}}
-    aria-disabled={{to-string @disabled}}
-    data-margin={{@margin}}
-    data-max-width={{@maxWidth}}
-    data-errored={{to-string this.isErrored}}
-    {{on "click" (action this.toggleSelect update)}}
-    {{on "keydown" (action this.onKeyDown update)}}
-    {{on "focus" (perform this.focusIn)}}
-    {{on "blur" (perform this.focusOut)}}
-    {{did-insert this.onDidInsert}}
-    ...attributes>
+<div
+  id={{this.inputId}}
+  class={{@class}}
+  local-class="Checkbox"
+  tabindex="0"
+  role="checkbox"
+  aria-checked={{this.value}}
+  aria-disabled={{to-string @disabled}}
+  data-margin={{@margin}}
+  data-max-width={{@maxWidth}}
+  data-errored={{to-string this.isErrored}}
+  {{on "click" (action this.toggleSelect)}}
+  {{on "keydown" (action this.onKeyDown)}}
+  {{on "focus" (perform this.focusIn)}}
+  {{on "blur" (perform this.focusOut)}}
+  {{did-insert this.onDidInsert}}
+  ...attributes>
 
-    <div local-class="box" role="presentation">
-      <svg local-class="check" class="has-fill" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/>
-      </svg>
-      <svg local-class="mixed" class="has-fill" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-        <path fill="currentColor" d="M108.48 76.88H19.52c-2.76 0-5-2.24-5-5V56.12c0-2.76 2.24-5 5-5h88.96c2.76 0 5 2.24 5 5v15.75c0 2.77-2.24 5.01-5 5.01z"/>
-      </svg>
-    </div>
-
-    <div local-class="label">
-      {{yield}}
-    </div>
-
-    <InputError
-      @showWhen={{this.showValidationErrors}}
-      @align="left"
-      id={{this.errorId}}>
-      {{this.validationErrors.firstObject.message}}
-    </InputError>
+  <div local-class="box" role="presentation">
+    <svg local-class="check" class="has-fill" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/>
+    </svg>
+    <svg local-class="mixed" class="has-fill" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+      <path fill="currentColor" d="M108.48 76.88H19.52c-2.76 0-5-2.24-5-5V56.12c0-2.76 2.24-5 5-5h88.96c2.76 0 5 2.24 5 5v15.75c0 2.77-2.24 5.01-5 5.01z"/>
+    </svg>
   </div>
-{{/let}}
+
+  <div local-class="label">
+    {{yield}}
+  </div>
+
+  <InputError
+    @showWhen={{this.showValidationErrors}}
+    @align="left"
+    id={{this.errorId}}>
+    {{this.validationErrors.firstObject.message}}
+  </InputError>
+</div>

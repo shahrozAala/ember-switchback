@@ -42,7 +42,9 @@ export default class RadiosetOption extends Component {
       return;
     }
 
-    this.args.onChange(this.args.value);
+    if (this.args.onChange) {
+      this.args.onChange(this.args.value);
+    }
   }
 
   /**

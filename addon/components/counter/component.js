@@ -80,7 +80,7 @@ export default class Counter extends FormInput {
    * Sets the value to the one specified
    */
   set(value) {
-    if (value) {
+    if (value && this.args.onChange) {
       this.args.onChange(value);
     }
   }

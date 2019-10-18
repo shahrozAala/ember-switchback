@@ -32,7 +32,6 @@ export default class Range extends Component {
     super(owner, args);
     assert('You must provide a @min to Range', args.min !== undefined);
     assert('You must provide a @max to Range', args.max !== undefined);
-    assert('You must provide an @onChange action to Range', args.onChange);
   }
 
   get rangeSliderElement() {
@@ -130,7 +129,9 @@ export default class Range extends Component {
      */
     this.startDrag(key);
 
-    this.args.onChange(newValues);
+    if (this.args.onChange) {
+      this.args.onChange(newValues);
+    }
   }
 
   /**
@@ -177,7 +178,10 @@ export default class Range extends Component {
     }
 
     newValues = this.constrainValues(newValues, key);
-    this.args.onChange(newValues);
+
+    if (this.args.onChange) {
+      this.args.onChange(newValues);
+    }
   }
 
   /**
@@ -240,7 +244,9 @@ export default class Range extends Component {
     newValues[this.dragType] = Math.round((this.args.max - this.args.min) * percent);
     newValues = this.constrainValues(newValues, this.dragType);
 
-    this.args.onChange(newValues);
+    if (this.args.onChange) {
+      this.args.onChange(newValues);
+    }
   }
 
   /**
