@@ -1,4 +1,4 @@
-@value sm, md from "@outdoorsyco/ember-switchback/styles/breakpoints";
+@value sm, md, lg from "@outdoorsyco/ember-switchback/styles/breakpoints";
 
 /* stylelint-disable */
 $map: (
@@ -35,6 +35,13 @@ $map: (
   [data-max-width~="#{$attr}"] { max-width: #{$size}; }
 }
 [data-max-width~=none] { max-width: none; }
+
+@media (max-width: lg) {
+  @each $attr, $size in $map {
+    [data-max-width~=lg\:#{$attr}] { max-width: #{$size}; }
+  }
+  [data-max-width~=lg\:none] { max-width: none; }
+}
 
 @media (max-width: md) {
   @each $attr, $size in $map {

@@ -1,8 +1,14 @@
-@value sm, md from "@outdoorsyco/ember-switchback/styles/breakpoints";
+@value sm, md, lg from "@outdoorsyco/ember-switchback/styles/breakpoints";
 
 [data-align~=left]   { text-align: left;   }
 [data-align~=right]  { text-align: right;  }
 [data-align~=center] { text-align: center; }
+
+@media (max-width: lg) {
+  [data-align~=lg\:left]   { text-align: left;   }
+  [data-align~=lg\:right]  { text-align: right;  }
+  [data-align~=lg\:center] { text-align: center; }
+}
 
 @media (max-width: md) {
   [data-align~=md\:left]   { text-align: left;   }

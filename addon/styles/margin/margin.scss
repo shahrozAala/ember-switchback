@@ -1,6 +1,6 @@
 /* stylelint-disable selector-pseudo-class-no-unknown */
 
-@value sm, md from "@outdoorsyco/ember-switchback/styles/breakpoints";
+@value sm, md, lg from "@outdoorsyco/ember-switchback/styles/breakpoints";
 
 /* stylelint-disable */
 $map: (
@@ -54,6 +54,34 @@ $map: (
 :global(.margin-right-auto)   { margin-right: auto;   }
 :global(.margin-bottom-auto)  { margin-bottom: auto;  }
 :global(.margin-left-auto)    { margin-left: auto;    }
+
+@media (max-width: lg) {
+  @each $size, $attr in $map {
+    :global(.margin-lg\:all-#{$attr})     { margin: #{$size}rem;         }
+    :global(.margin-lg\:x-#{$attr})       { margin-left: #{$size}rem; margin-right: #{$size}rem;  }
+    :global(.margin-lg\:y-#{$attr})       { margin-top: #{$size}rem;  margin-bottom: #{$size}rem; }
+    :global(.margin-lg\:top-#{$attr})     { margin-top: #{$size}rem;     }
+    :global(.margin-lg\:right-#{$attr})   { margin-right: #{$size}rem;   }
+    :global(.margin-lg\:bottom-#{$attr})  { margin-bottom: #{$size}rem;  }
+    :global(.margin-lg\:left-#{$attr})    { margin-left: #{$size}rem;    }
+
+    :global(.margin-lg\:-all-#{$attr})     { margin: -#{$size}rem;       }
+    :global(.margin-lg\:-x-#{$attr})       { margin-left: -#{$size}rem; margin-right: -#{$size}rem;  }
+    :global(.margin-lg\:-y-#{$attr})       { margin-top: -#{$size}rem;  margin-bottom: -#{$size}rem; }
+    :global(.margin-lg\:-top-#{$attr})     { margin-top: -#{$size}rem;   }
+    :global(.margin-lg\:-right-#{$attr})   { margin-right: -#{$size}rem; }
+    :global(.margin-lg\:-bottom-#{$attr})  { margin-bottom: -#{$size}rem;}
+    :global(.margin-lg\:-left-#{$attr})    { margin-left: -#{$size}rem;  }
+  }
+
+  :global(.margin-lg\:all-auto)     { margin: auto;         }
+  :global(.margin-lg\:x-auto)       { margin-left: auto; margin-right: auto; }
+  :global(.margin-lg\:y-auto)       { margin: auto 0;       }
+  :global(.margin-lg\:top-auto)     { margin-top: auto;     }
+  :global(.margin-lg\:right-auto)   { margin-right: auto;   }
+  :global(.margin-lg\:bottom-auto)  { margin-bottom: auto;  }
+  :global(.margin-lg\:left-auto)    { margin-left: auto;    }
+}
 
 @media (max-width: md) {
   @each $size, $attr in $map {
@@ -109,4 +137,32 @@ $map: (
   :global(.margin-sm\:right-auto)   { margin-right: auto;   }
   :global(.margin-sm\:bottom-auto)  { margin-bottom: auto;  }
   :global(.margin-sm\:left-auto)    { margin-left: auto;    }
+}
+
+@media (max-width: lg) {
+  @each $size, $attr in $map {
+    :global(.margin-lg\:all-#{$attr})     { margin: #{$size}rem;         }
+    :global(.margin-lg\:x-#{$attr})       { margin-left: #{$size}rem; margin-right: #{$size}rem;  }
+    :global(.margin-lg\:y-#{$attr})       { margin-top: #{$size}rem;  margin-bottom: #{$size}rem; }
+    :global(.margin-lg\:top-#{$attr})     { margin-top: #{$size}rem;     }
+    :global(.margin-lg\:right-#{$attr})   { margin-right: #{$size}rem;   }
+    :global(.margin-lg\:bottom-#{$attr})  { margin-bottom: #{$size}rem;  }
+    :global(.margin-lg\:left-#{$attr})    { margin-left: #{$size}rem;    }
+
+    :global(.margin-lg\:-all-#{$attr})     { margin: -#{$size}rem;       }
+    :global(.margin-lg\:-x-#{$attr})       { margin-left: -#{$size}rem; margin-right: -#{$size}rem;  }
+    :global(.margin-lg\:-y-#{$attr})       { margin-top: -#{$size}rem;  margin-bottom: -#{$size}rem; }
+    :global(.margin-lg\:-top-#{$attr})     { margin-top: -#{$size}rem;   }
+    :global(.margin-lg\:-right-#{$attr})   { margin-right: -#{$size}rem; }
+    :global(.margin-lg\:-bottom-#{$attr})  { margin-bottom: -#{$size}rem;}
+    :global(.margin-lg\:-left-#{$attr})    { margin-left: -#{$size}rem;  }
+  }
+
+  :global(.margin-lg\:all-auto)     { margin: auto;         }
+  :global(.margin-lg\:x-auto)       { margin-left: auto; margin-right: auto; }
+  :global(.margin-lg\:y-auto)       { margin: auto 0;       }
+  :global(.margin-lg\:top-auto)     { margin-top: auto;     }
+  :global(.margin-lg\:right-auto)   { margin-right: auto;   }
+  :global(.margin-lg\:bottom-auto)  { margin-bottom: auto;  }
+  :global(.margin-lg\:left-auto)    { margin-left: auto;    }
 }

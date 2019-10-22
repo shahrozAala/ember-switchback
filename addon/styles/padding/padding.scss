@@ -1,6 +1,6 @@
 /* stylelint-disable selector-pseudo-class-no-unknown */
 
-@value sm, md from "@outdoorsyco/ember-switchback/styles/breakpoints";
+@value sm, md, lg from "@outdoorsyco/ember-switchback/styles/breakpoints";
 
 /* stylelint-disable */
 $map: (
@@ -39,6 +39,18 @@ $map: (
   :global(.padding-left-#{$attr})    { padding-left: #{$size}rem;    }
 }
 
+@media (max-width: lg) {
+  @each $size, $attr in $map {
+    :global(.padding-lg\:all-#{$attr})     { padding: #{$size}rem;         }
+    :global(.padding-lg\:x-#{$attr})       { padding-left: #{$size}rem; padding-right: #{$size}rem;  }
+    :global(.padding-lg\:y-#{$attr})       { padding-top: #{$size}rem;  padding-bottom: #{$size}rem; }
+    :global(.padding-lg\:top-#{$attr})     { padding-top: #{$size}rem;     }
+    :global(.padding-lg\:right-#{$attr})   { padding-right: #{$size}rem;   }
+    :global(.padding-lg\:bottom-#{$attr})  { padding-bottom: #{$size}rem;  }
+    :global(.padding-lg\:left-#{$attr})    { padding-left: #{$size}rem;    }
+  }
+}
+
 @media (max-width: md) {
   @each $size, $attr in $map {
     :global(.padding-md\:all-#{$attr})     { padding: #{$size}rem;         }
@@ -62,3 +74,4 @@ $map: (
     :global(.padding-sm\:left-#{$attr})    { padding-left: #{$size}rem;    }
   }
 }
+
