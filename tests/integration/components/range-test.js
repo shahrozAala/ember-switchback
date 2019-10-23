@@ -26,9 +26,23 @@ module('Integration | Component | Range', function(hooks) {
 
     await render(hbs`
       <Frame @padding="all-2" @margin="all-1">
+        <Heading {{style margin="bottom-1"}}>Normal</Heading>
+
         <Range
           @minValue={{this.minValue}}
           @maxValue={{this.maxValue}}
+          @min={{this.min}}
+          @max={{this.max}}
+          @minLabel="Minimum price"
+          @maxLabel="Maximum price"
+          @onChange={{action this.onChange}} />
+
+        <Heading {{style margin="y-1"}}>Disabled</Heading>
+
+        <Range
+          @minValue={{this.minValue}}
+          @maxValue={{this.maxValue}}
+          @disabled={{true}}
           @min={{this.min}}
           @max={{this.max}}
           @minLabel="Minimum price"

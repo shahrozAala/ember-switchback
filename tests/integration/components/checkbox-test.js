@@ -15,38 +15,90 @@ module('Integration | Component | Checkbox', function(hooks) {
 
     await render(hbs`
       <Frame @padding="all-1" @margin="all-1">
-        <Checkbox
-          @value={{this.trueValue}}
-          @onChange={{fn (mut this.trueValue)}}>
-          True
-        </Checkbox>
+        <Heading {{style margin="bottom-1"}}>Normal</Heading>
 
-        <Checkbox
-          @value={{this.falseValue}}
-          @onChange={{fn (mut this.falseValue)}}>
-          False
-        </Checkbox>
+        <Field>
+          <Checkbox
+            @value={{this.trueValue}}
+            @disabled={{false}}
+            @onChange={{fn (mut this.trueValue)}}>
+            True
+          </Checkbox>
+        </Field>
 
-        <Checkbox
-          @value={{this.mixedValue}}
-          @onChange={{fn (mut this.mixedValue)}}>
-          Mixed
-        </Checkbox>
+        <Field>
+          <Checkbox
+            @value={{this.falseValue}}
+            @onChange={{fn (mut this.falseValue)}}>
+            False
+          </Checkbox>
+        </Field>
 
-        <br><br><br>
+        <Field>
+          <Checkbox
+            @value={{this.mixedValue}}
+            @onChange={{fn (mut this.mixedValue)}}>
+            Mixed
+          </Checkbox>
+        </Field>
 
-        <Checkbox
-          @value={{this.falseValue}}
-          @onChange={{fn (mut this.falseValue)}}
-          @requirements={{hash required=true}}
-          data-test-checkbox-errored>
-          Errored
-        </Checkbox>
+        <Heading {{style margin="y-1"}}>Disabled</Heading>
+
+        <Field>
+          <Checkbox
+            @value={{this.trueValue}}
+            @disabled={{true}}
+            @onChange={{fn (mut this.trueValue)}}>
+            True
+          </Checkbox>
+        </Field>
+
+        <Field>
+          <Checkbox
+            @value={{this.falseValue}}
+            @disabled={{true}}
+            @onChange={{fn (mut this.falseValue)}}>
+            False
+          </Checkbox>
+        </Field>
+
+        <Field>
+          <Checkbox
+            @value={{this.mixedValue}}
+            @disabled={{true}}
+            @onChange={{fn (mut this.mixedValue)}}>
+            Mixed
+          </Checkbox>
+        </Field>
+
+        <Heading {{style margin="y-1"}}>Focused</Heading>
+
+        <Field>
+          <Checkbox
+            @value={{this.falseValue}}
+            @onChange={{fn (mut this.falseValue)}}
+            @requirements={{hash required=true}}
+            data-test-checkbox-focus>
+            Focused
+          </Checkbox>
+        </Field>
+
+        <Heading {{style margin="top-1 bottom-3"}}>Errored</Heading>
+
+        <Field>
+          <Checkbox
+            @value={{this.falseValue}}
+            @onChange={{fn (mut this.falseValue)}}
+            @requirements={{hash required=true}}
+            data-test-checkbox-errored>
+            Errored
+          </Checkbox>
+        </Field>
       </Frame>
     `);
 
-    document.querySelectorAll('[data-test-checkbox-errored')[0].focus();
-    document.querySelectorAll('[data-test-checkbox-errored')[0].blur();
+    document.querySelector('[data-test-checkbox-errored').focus();
+    document.querySelector('[data-test-checkbox-focus').focus();
 
     await settled();
 
