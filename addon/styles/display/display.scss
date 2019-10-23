@@ -2,28 +2,25 @@
 
 @value sm, md, lg from "@outdoorsyco/ember-switchback/styles/breakpoints";
 
+/* stylelint-disable */
+$breakpoints: (
+  sm: sm,
+  md: md,
+  lg: lg
+);
+/* stylelint-enable */
+
 :global(.display-block)         { display: block; }
 :global(.display-inline-block)  { display: inline-block; }
 :global(.display-flex)          { display: flex; }
 :global(.display-none)          { display: none; }
 
-@media (max-width: lg) {
-  :global(.display-lg\:block)         { display: block; }
-  :global(.display-lg\:inline-block)  { display: inline-block; }
-  :global(.display-lg\:flex)          { display: flex; }
-  :global(.display-lg\:none)          { display: none; }
-}
 
-@media (max-width: md) {
-  :global(.display-md\:block)         { display: block; }
-  :global(.display-md\:inline-block)  { display: inline-block; }
-  :global(.display-md\:flex)          { display: flex; }
-  :global(.display-md\:none)          { display: none; }
-}
-
-@media (max-width: sm) {
-  :global(.display-sm\:block)         { display: block; }
-  :global(.display-sm\:inline-block)  { display: inline-block; }
-  :global(.display-sm\:flex)          { display: flex; }
-  :global(.display-sm\:none)          { display: none; }
+@each $bp, $bpValue in $breakpoints {
+  @media (max-width: $bpValue) {
+    :global(.display-#{$bp}\:block)         { display: block; }
+    :global(.display-#{$bp}\:inline-block)  { display: inline-block; }
+    :global(.display-#{$bp}\:flex)          { display: flex; }
+    :global(.display-#{$bp}\:none)          { display: none; }
+  }
 }
