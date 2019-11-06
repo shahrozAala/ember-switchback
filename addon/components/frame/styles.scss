@@ -1,6 +1,6 @@
-@value white100, gray200, red500, green600, orange600, blue600 from "@outdoorsyco/ember-switchback/styles/color";
+@value white100, gray200, red500, green500, orange500, blue500 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedShadow200, raisedShadow300 from "@outdoorsyco/ember-switchback/styles/shadow";
-@value brand200, brand400, brand600 from "theme";
+@value brand200, brand400, brand500 from "theme";
 
 .Frame {
   position: relative;
@@ -13,17 +13,51 @@
   cursor: pointer;
 }
 
-.Frame[data-highlight=top-red] { border-top: solid 3px red500 !important; }
-.Frame[data-highlight=top-green] { border-top: solid 3px green600 !important; }
-.Frame[data-highlight=top-orange] { border-top: solid 3px orange600 !important; }
-.Frame[data-highlight=top-blue] { border-top: solid 3px blue600 !important; }
-.Frame[data-highlight=top-brand] { border-top: solid 3px brand600 !important; }
+/**
+ * Highlight
+ */
+.Frame[data-highlight]:before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-top-left-radius: inherit;
+}
 
-.Frame[data-highlight=left-red] { border-left: solid 3px red500 !important; }
-.Frame[data-highlight=left-green] { border-left: solid 3px green600 !important; }
-.Frame[data-highlight=left-orange] { border-left: solid 3px orange600 !important; }
-.Frame[data-highlight=left-blue] { border-left: solid 3px blue600 !important; }
-.Frame[data-highlight=left-brand] { border-left: solid 3px brand600 !important; }
+.Frame[data-highlight|=top] {
+  border-top-width: 0 !important;
+
+  .inner {
+    padding-top: 0.25rem;
+  }
+
+  &:before {
+    height: 0.25rem;
+    width: 100%;
+    border-top-right-radius: inherit;
+  }
+}
+
+.Frame[data-highlight|=left] {
+  border-left-width: 0 !important;
+
+  .inner {
+    padding-left: 0.25rem;
+  }
+
+  &:before {
+    height: 100%;
+    width: 0.25rem;
+    border-bottom-left-radius: inherit;
+  }
+}
+
+.Frame[data-highlight$=red]:before { background: red500; }
+.Frame[data-highlight$=green]:before { background: green500; }
+.Frame[data-highlight$=orange]:before { background: orange500; }
+.Frame[data-highlight$=blue]:before { background: blue500; }
+.Frame[data-highlight$=brand]:before { background: brand500; }
 
 /**
  * Variant: default

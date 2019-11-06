@@ -2,17 +2,18 @@
   {{#demo.example name="frame-advanced-usage.hbs"}}
     <Frame
       @highlight="left-red"
-      @padding="all-1"
-      @margin="bottom-1"
-      @onClick={{action "onClick"}}>
+      @onClick={{action this.onClick}}
+      {{style
+        padding="all-1"
+        margin="bottom-1"}}>
       Error banner
     </Frame>
 
     <Frame
       @highlight="top-green"
-      @padding="all-1"
-      @selected={{selected}}
-      @onClick={{action (mut selected) (not selected)}}>
+      @selected={{this.selected}}
+      @onClick={{fn (mut this.selected) (not this.selected)}}
+      {{style padding="all-1"}}>
       Selectable card
     </Frame>
   {{/demo.example}}

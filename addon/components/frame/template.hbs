@@ -12,6 +12,8 @@
     onKeyDown={{@onKeyDown}}
     tabindex={{if @onKeyDown "0" "-1"}}
     ...attributes>
-    {{yield}}
+    <div local-class="inner">
+      {{yield}}
+    </div>
   </Tag>
 {{/let}}

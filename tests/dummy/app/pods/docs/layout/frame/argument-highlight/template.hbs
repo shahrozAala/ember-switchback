@@ -1,7 +1,19 @@
 {{#docs-demo as |demo|}}
   {{#demo.example name="frame-argument-highlight.hbs"}}
-    <Frame @highlight="top-green" @margin="y-1" @padding="all-1">Content</Frame>
-    <Frame @highlight="left-red" @margin="y-1" @padding="all-1">Content</Frame>
+    <Frame
+      @highlight="top-green"
+      {{style
+        margin="y-1"
+        padding="all-1"}}>
+      Content
+    </Frame>
+    <Frame
+      @highlight="left-red"
+      {{style
+        margin="y-1"
+        padding="all-1"}}>
+      Content
+    </Frame>
   {{/demo.example}}
 
   {{demo.snippet "frame-argument-highlight.hbs"}}
