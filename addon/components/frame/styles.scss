@@ -28,10 +28,6 @@
 .Frame[data-highlight|=top] {
   border-top-width: 0 !important;
 
-  .inner {
-    padding-top: 0.25rem;
-  }
-
   &:before {
     height: 0.25rem;
     width: 100%;
@@ -41,10 +37,6 @@
 
 .Frame[data-highlight|=left] {
   border-left-width: 0 !important;
-
-  .inner {
-    padding-left: 0.25rem;
-  }
 
   &:before {
     height: 100%;
