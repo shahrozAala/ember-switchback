@@ -23,6 +23,8 @@
   {{/animated-container}}
 
   {{yield (hash
+    actions=(hash
+      onSubmit=(perform this.onSubmit))
     isLoading=this.onSubmit.isRunning
     registerInput=(action this.registerInput)
     unregisterInput=(action this.unregisterInput)
