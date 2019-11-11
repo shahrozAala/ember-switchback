@@ -5,7 +5,9 @@
   role="radiogroup"
   data-margin={{@margin}}
   data-max-width={{@maxWidth}}
-  onkeyDown={{action this.onKeyDown}}
+  {{on "keydown" this.onKeyDown}}
+  {{on "focusin" this.onFocusin}}
+  {{on "focusout" this.onFocusout}}
   {{did-insert this.onDidInsert}}
   ...attributes>
   {{! template-lint-enable no-invalid-interactive }}

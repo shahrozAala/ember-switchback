@@ -159,4 +159,39 @@ module('Integration | Component | Radioset', function(hooks) {
 
     assert.dom('[data-option-two]').isNotFocused();
   });
+
+  test('Validation works', async function(assert) {
+    let noop = () => {};
+
+    this.set('value', '');
+    this.set('onChange', noop);
+    this.set('onSubmit', noop);
+
+    await render(hbs`
+      <Frame @padding="all-1" @margin="all-1">
+        <Form @onSubmit={{this.onSubmit}} as |f|>
+          <Radioset
+            @value={{this.value}}
+            @onChange={{this.onChange}}
+            @form={{f}}
+            @requirements={{hash required=true}}
+            data-radioset as |r|>
+            <r.Option @value="one" >One</r.Option>
+            <r.Option @value="two" >Two</r.Option>
+            <r.Option @value="three" >Three</r.Option>
+          </Radioset>
+          <Button
+            @variant="brand-primary"
+            @loading={{f.isLoading}}
+            @type="submit"
+            data-test-submit>
+            Save Changes
+          </Button>
+        </Form>
+      </Frame>
+    `);
+
+    await click('[data-test-submit]');
+    assert.dom('[data-test-input-error]').exists();
+  });
 });

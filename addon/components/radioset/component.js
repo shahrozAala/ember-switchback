@@ -33,19 +33,6 @@ export default class Radioset extends FormInput {
    */
   @tracked optionRegistry = A();
 
-  /**
-   * TODO Remove this mess when the ember bug preventing binding directly
-   * to focusin and focusout gets fixed.
-   *
-   * https://github.com/emberjs/ember.js/issues/12676
-   */
-  @action
-  onDidInsert() {
-    let fieldset = document.getElementById(this.args.id || this.fieldsetId);
-    fieldset.addEventListener('focusin', this.onFocusin);
-    fieldset.addEventListener('focusout', this.onFocusout);
-  }
-
   @action
   onFocusin() {
     this.focusIn.perform();
@@ -85,6 +72,7 @@ export default class Radioset extends FormInput {
    * entire radioset can only have a single focusable element and you which
    * which element is focusable via arrow key navigation.
    */
+  @action
   onKeyDown(event) {
     const currentOption = this.optionRegistry.findBy('tabindex', '0');
     const currentIndex = this.optionRegistry.indexOf(currentOption);
