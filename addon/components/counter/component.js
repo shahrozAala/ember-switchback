@@ -111,10 +111,12 @@ export default class Counter extends FormInput {
       case 36:
         /* HOME */
         event.preventDefault();
+        // eslint-disable-next-line ember/classic-decorator-no-classic-methods
         return this.set(this.args.min);
       case 35:
         /* END */
         event.preventDefault();
+        // eslint-disable-next-line ember/classic-decorator-no-classic-methods
         return this.set(this.args.max);
     }
   }

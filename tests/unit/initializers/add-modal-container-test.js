@@ -9,6 +9,7 @@ module('Unit | Initializer | add-modal-container', function(hooks) {
   setupTest(hooks);
 
   hooks.beforeEach(function() {
+    // eslint-disable-next-line ember/no-classic-classes
     this.TestApplication = Application.extend();
     this.TestApplication.initializer({
       name: 'initializer under test',

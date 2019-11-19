@@ -83,7 +83,7 @@ export default class PromptService extends Service {
   removeFromRegistry(prompt) {
     let newRegistry = [...this.registry];
     newRegistry.splice(newRegistry.indexOf(prompt), 1);
-    this.set('registry', newRegistry);
+    this.registry = newRegistry;
   }
 
   /**
@@ -93,6 +93,6 @@ export default class PromptService extends Service {
    */
   addToRegistry(prompt) {
     let newRegistry = [...this.registry, prompt];
-    this.set('registry', newRegistry);
+    this.registry = newRegistry;
   }
 }
