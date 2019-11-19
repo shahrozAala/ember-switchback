@@ -1,10 +1,10 @@
 /* stylelint-disable font-family-no-missing-generic-family-keyword */
 /* stylelint-disable selector-pseudo-class-no-unknown */
 
-@value gray200, gray400, gray600, gray800, gray900, red400 from "@outdoorsyco/ember-switchback/styles/color";
+@value gray100, gray200, gray400, gray600, gray900, red400 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedShadow100, raisedShadow500, focusedShadow100, erroredShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 @value font300 from "@outdoorsyco/ember-switchback/styles/typography";
-@value brand100, brand200, brand400, brand500, brand800 from "theme";
+@value brand100, brand400, brand500, brand800 from "theme";
 
 .Select {
   position: relative;
@@ -55,11 +55,18 @@
   &[data-disabled] {
     cursor: default;
     pointer-events: none;
-    opacity: 0.6;
   }
 
   :global(.ember-power-select-trigger[aria-disabled=true]) {
-    background: inherit;
+    background: gray100;
+  }
+
+  :global(.ember-power-select-trigger[aria-disabled=true] .ember-power-select-selected-item) {
+    color: gray900;
+  }
+
+  :global(.ember-power-select-trigger[aria-disabled=true] .ember-power-select-placeholder) {
+    color: gray600;
   }
 
   :global(.ember-power-select-trigger) {

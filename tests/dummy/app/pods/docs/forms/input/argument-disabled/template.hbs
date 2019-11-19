@@ -1,10 +1,19 @@
 {{#docs-demo as |demo|}}
   {{#demo.example name="input-argument-disabled.hbs"}}
     <TextInput
-      @value={{this.value}}
+      @value="Sample text"
       @onChange={{fn (mut this.value)}}
       @disabled={{true}} />
   {{/demo.example}}
 
+  {{#demo.example name="input-argument-disabled-placeholder.hbs"}}
+    <TextInput
+      @value={{this.value}}
+      @onChange={{fn (mut this.value)}}
+      @disabled={{true}}
+      placeholder="Please enter a value" />
+  {{/demo.example}}
+
   {{demo.snippet "input-argument-disabled.hbs"}}
+  {{demo.snippet "input-argument-disabled-placeholder.hbs"}}
 {{/docs-demo}}

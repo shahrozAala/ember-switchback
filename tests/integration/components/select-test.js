@@ -78,8 +78,17 @@ module('Integration | Component | Select', function(hooks) {
           @options={{this.options}} as |option|>
           {{option}}
         </Select>
-      </Frame>
 
+        <Heading {{style margin="top-2 bottom-1"}}>Disabled Placeholder</Heading>
+
+        <Select
+          @disabled={{true}}
+          @onChange={{action this.onchange}}
+          @options={{this.options}}
+          @placeholder="Please select an option"  as |option|>
+          {{option}}
+        </Select>
+      </Frame>
     `);
 
     await click('[data-test-select] [role="button"]');

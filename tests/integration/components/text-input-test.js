@@ -82,6 +82,28 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
 
         <br />
 
+        <TextInput
+          @value={{this.value}}
+          @disabled={{true}}
+          @onChange={{fn (mut this.emptyValue)}}
+          @requirements={{hash required=true}}
+          aria-label="large"
+          placeholder="large"
+          data-validation-input />
+        
+        <br />
+
+        <TextInput
+          @value={{this.emptyValue}}
+          @disabled={{true}}
+          @onChange={{fn (mut this.emptyValue)}}
+          @requirements={{hash required=true}}
+          aria-label="large"
+          placeholder="large"
+          data-validation-input />
+
+        <br />
+
         <TextareaInput
           @value={{this.emptyValue}}
           @onChange={{fn (mut this.emptyValue)}}
@@ -113,6 +135,28 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
           @value={{this.emptyValue}}
           @onChange={{fn (mut this.emptyValue)}}
           @requirements={{hash required=true}}
+          aria-label="large"
+          placeholder="large"
+          data-validation-textarea />
+
+        <br />
+
+        <TextareaInput
+          @value={{this.value}}
+          @onChange={{fn (mut this.emptyValue)}}
+          @requirements={{hash required=true}}
+          @disabled={{true}}
+          aria-label="large"
+          placeholder="large"
+          data-validation-textarea />
+        
+        <br />
+
+        <TextareaInput
+          @value={{this.emptyValue}}
+          @onChange={{fn (mut this.emptyValue)}}
+          @requirements={{hash required=true}}
+          @disabled={{true}}
           aria-label="large"
           placeholder="large"
           data-validation-textarea />

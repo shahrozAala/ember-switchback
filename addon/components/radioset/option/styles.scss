@@ -12,7 +12,7 @@
 }
 
 @value brand400 from theme;
-@value gray300 from "@outdoorsyco/ember-switchback/styles/color";
+@value gray100, gray300, gray400, gray500, gray600 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 .radio {
   grid-area: radio;
@@ -86,6 +86,21 @@
 /* Disabled */
 .Option[aria-disabled=true] {
   pointer-events: none;
-  opacity: 0.6;
+
+  .radio {
+    background: gray100;
+  }
+}
+
+.Option[aria-checked=true][aria-disabled=true] {
+  .radio {
+    border-color: gray400;
+
+    &:before {
+      opacity: 1;
+      transform: scale(1);
+      background: gray500;
+    }
+  }
 }
 

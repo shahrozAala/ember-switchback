@@ -1,4 +1,4 @@
-@value gray100, gray200, gray300, gray500 from "@outdoorsyco/ember-switchback/styles/color";
+@value gray100, gray200, gray300, gray400, gray500 from "@outdoorsyco/ember-switchback/styles/color";
 @value brand200, brand400, brand500 from "theme";
 @value raisedGray100, raisedGray200, focusedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
@@ -59,9 +59,13 @@
   }
 
   &[disabled] {
-    background: gray100;
-    color: gray300;
+    background: gray200;
+    color: gray400;
     pointer-events: none;
+
+    .content {
+      background: gray100;
+    }
   }
 
   /* Hover */

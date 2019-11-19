@@ -1,7 +1,7 @@
 /* autoprefixer grid: autoplace */
 @value brand400 from theme;
 @value brand500 from theme;
-@value gray300 from "@outdoorsyco/ember-switchback/styles/color";
+@value gray100, gray200, gray300 from "@outdoorsyco/ember-switchback/styles/color";
 @value white100 from "@outdoorsyco/ember-switchback/styles/color";
 @value focusedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
@@ -73,7 +73,14 @@
 
 // disabled state
 .toggle-element[aria-disabled=true],
-.toggle-element[aria-disabled=true] + .toggle-label, {
+.toggle-element[aria-disabled=true] + .toggle-label {
   pointer-events: none;
-  opacity: 0.6;
+}
+
+.toggle-element[aria-disabled=true][aria-checked=true] .handle {
+  background: gray200;
+}
+
+.toggle-element[aria-disabled=true][aria-checked=false] .handle {
+  background: gray100;
 }

@@ -1,4 +1,9 @@
 /* autoprefixer grid: autoplace */
+
+@value brand500 from theme;
+@value gray100, gray300, gray400, gray500, gray600 from "@outdoorsyco/ember-switchback/styles/color";
+@value raisedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
+
 .Checkbox {
   position: relative;
   display: grid;
@@ -13,9 +18,6 @@
   line-height: 1.375rem;
 }
 
-@value brand500 from theme;
-@value gray300 from "@outdoorsyco/ember-switchback/styles/color";
-@value raisedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 .box {
   grid-area: box;
   width: 1.375rem;
@@ -93,6 +95,11 @@
 /* Disabled */
 .Checkbox[aria-disabled=true] {
   pointer-events: none;
-  opacity: 0.6;
+
+  .box {
+    border-color: gray400;
+    color: gray600;
+    background: gray100;
+  }
 }
 

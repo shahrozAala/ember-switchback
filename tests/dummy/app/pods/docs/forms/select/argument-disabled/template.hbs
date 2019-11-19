@@ -10,6 +10,18 @@
     </Select>
   {{/demo.example}}
 
+  {{#demo.example name="select-placeholder-disabled.hbs"}}
+    <Select
+      @value={{false}}
+      @onChange={{action (mut this.value)}}
+      @disabled={{true}}
+      @options={{array "Canada" "United States" "Mexico"}}
+      @placeholder="Select a country" as |option|>
+      {{option}}
+    </Select>
+  {{/demo.example}}
+
   {{demo.snippet "select-argument-disabled.hbs"}}
+  {{demo.snippet "select-placeholder-disabled.hbs"}}
 {{/docs-demo}}
 

@@ -1,7 +1,14 @@
 {{#docs-demo as |demo|}}
   {{#demo.example name="toggle-argument-disabled.hbs"}}
     <Toggle
-      @value={{this.value}}
+      @value={{true}}
+      @disabled={{true}}
+      {{style margin="bottom-0.5"}}>
+      Click to enable or disable the feature.
+    </Toggle>
+
+    <Toggle
+      @value={{false}}
       @disabled={{true}}>
       Click to enable or disable the feature.
     </Toggle>
