@@ -5538,14 +5538,14 @@ elliptic@^6.0.0:
     minimalistic-assert "^1.0.0"
     minimalistic-crypto-utils "^1.0.0"
 
-ember-a11y-testing@^1.1.1:
-  version "1.1.1"
-  resolved "https://registry.yarnpkg.com/ember-a11y-testing/-/ember-a11y-testing-1.1.1.tgz#2fd3d9a8343e0e1dd107fb819d4878b4a31f1dcb"
-  integrity sha512-4WPcznYO6jD6bi+och92lMUd6EdZTHIAFN4XTJ3DkTlIpXW2jH5GExX2/pZmz0QcTTfWry0VVjM5cq9xcFjeEA==
+ember-a11y-testing@^2.0.0:
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/ember-a11y-testing/-/ember-a11y-testing-2.0.0.tgz#e79151450d6e2a44e8c100bca532ab528c4434d6"
+  integrity sha512-om/fKLGDwm1VQ6+Ypl3WT93U+ZpaJkIVD8Xe0DT/oAfl5tU0DlLy/i5J1aQlRYGsljrsR/n9S14H1AjckWqYRw==
   dependencies:
     axe-core "^3.3.2"
     broccoli-funnel "^2.0.2"
-    ember-cli-babel "^6.8.2"
+    ember-cli-babel "^7.7.3"
     ember-cli-version-checker "^3.1.3"
     ember-get-config "^0.2.4"
 
