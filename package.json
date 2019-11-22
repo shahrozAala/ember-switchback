@@ -47,7 +47,7 @@
     "ember-power-select": "^3.0.4",
     "postcss-color-mod-function": "^3.0.3",
     "resize-observer-polyfill": "^1.5.1",
-    "stylelint-config-recommended-scss": "^4.0.0"
+    "stylelint-config-recommended-scss": "^4.1.0"
   },
   "peerDependencies": {
     "ember-wormhole": "^0.5.5"
