@@ -1251,7 +1251,7 @@
     ember-cli-babel "^6.16.0"
     ember-compatibility-helpers "^1.1.1"
 
-"@ember/render-modifiers@^1.0.0", "@ember/render-modifiers@^1.0.2":
+"@ember/render-modifiers@^1.0.2":
   version "1.0.2"
   resolved "https://registry.yarnpkg.com/@ember/render-modifiers/-/render-modifiers-1.0.2.tgz#2e87c48db49d922ce4850d707215caaac60d8444"
   integrity sha512-6tEnHl5+62NTSAG2mwhGMFPhUrJQjoVqV+slsn+rlTknm2Zik+iwxBQEbwaiQOU1FUYxkS8RWcieovRNMR8inQ==
@@ -5635,16 +5635,16 @@ ember-auto-import@^1.5.2, ember-auto-import@^1.5.3:
     walk-sync "^0.3.3"
     webpack "~4.28"
 
-ember-basic-dropdown@^2.0.5:
-  version "2.0.5"
-  resolved "https://registry.yarnpkg.com/ember-basic-dropdown/-/ember-basic-dropdown-2.0.5.tgz#72a8a9c1196d5f84f6b849aa21c3cf8ea7830668"
-  integrity sha512-wG7v9uk5uIozLFx919Wa40xmLXE5jL1d+HKkUxWQJ1vqZCh8S7MjmYIAuluxNFfegEnCtLd+9iDSdZzEEwTtPg==
+ember-basic-dropdown@^2.0.11:
+  version "2.0.11"
+  resolved "https://registry.yarnpkg.com/ember-basic-dropdown/-/ember-basic-dropdown-2.0.11.tgz#6bc3b4d9f35c3ee7d15632234865991ef0a8c34a"
+  integrity sha512-wU+AO3TojxFBFN2ZaS/XFQMiD3B92Ft90yLI9QVRBFvhY3z+0e77/OAUpqu1BpqmjKIWM0UGDIsupR6exBgDJQ==
   dependencies:
     "@ember-decorators/component" "^6.1.0"
-    "@ember/render-modifiers" "^1.0.0"
+    "@ember/render-modifiers" "^1.0.2"
     ember-cli-babel "^7.11.0"
-    ember-cli-htmlbars "^3.1.0"
-    ember-element-helper "^0.1.1"
+    ember-cli-htmlbars "^4.0.8"
+    ember-element-helper "^0.2.0"
     ember-maybe-in-element "^0.4.0"
     ember-truth-helpers "2.1.0"
 
@@ -6594,13 +6594,13 @@ ember-percy@^1.6.0:
     percy-client "^3.0.13"
     walk "^2.3.9"
 
-ember-power-select@^3.0.4:
-  version "3.0.4"
-  resolved "https://registry.yarnpkg.com/ember-power-select/-/ember-power-select-3.0.4.tgz#52700ecaa2053b0a20b4e5d0a6e63802346e52ad"
-  integrity sha512-+KS8GnKUuqsC725Ncv3NDz/fbVSYBFkRHPXYTtGSWUtpTkaY2ncSwBr6mIFPDNOr7isBvtUArXHvHCnz5O9xaQ==
+ember-power-select@^3.0.5:
+  version "3.0.5"
+  resolved "https://registry.yarnpkg.com/ember-power-select/-/ember-power-select-3.0.5.tgz#0ed1484732737d7f61947a48b6857548d9f3a3aa"
+  integrity sha512-QrKb5xZYzMpXJeCOvkUkJcuu/FAvZvlXUiYQFfZYM/uPHVXlGkQq86z1Ddfv1yn9R/XbmaCVFRvC/2PR7HItyw==
   dependencies:
     "@ember-decorators/component" "^6.1.0"
-    ember-basic-dropdown "^2.0.5"
+    ember-basic-dropdown "^2.0.11"
     ember-cli-babel "^7.11.0"
     ember-cli-htmlbars "^3.1.0"
     ember-concurrency "^1.0.0"
