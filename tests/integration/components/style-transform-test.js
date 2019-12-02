@@ -35,8 +35,8 @@ module('Integration | Component | style transform', function(hooks) {
     assert.dom('[data-test-element]').hasClass('text-font100');
     assert.dom('[data-test-element]').hasStyle({
       'font-weight': '700',
-      padding: '16px',
-      margin: '16px',
+      'padding': '16px',
+      'margin': '16px',
     });
 
     let element = document.querySelector('[data-test-element]');
