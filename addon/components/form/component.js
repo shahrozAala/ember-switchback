@@ -66,7 +66,10 @@ export default class Form extends Component {
    */
   @task()
   onSubmit = function*(event) {
-    event.preventDefault();
+    if (event) {
+      event.preventDefault();
+    }
+
     let invalidInput = A(this.inputRegistry).findBy('isInvalid', true);
 
     if (invalidInput) {
