@@ -38,6 +38,11 @@ module('Integration | Component | Counter', function(hooks) {
           aria-label="counter"
           @value={{this.value}}
           @max="2" />
+
+        <Counter
+          aria-label="counter"
+          @value={{this.value}}
+          @displayValue={{concat "$" this.value ".00"}} />
       </Frame>
     `);
 

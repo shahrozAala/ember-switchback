@@ -20,16 +20,16 @@
 
   <input
     id={{or @id this.inputId}}
-    value={{or @value 0}}
+    value={{this.displayValue}}
     local-class="value"
     readonly="true"
     disabled={{@disabled}}
-    type="number"
+    type={{if @displayValue "text" "number"}}
     role="spinbutton"
     aria-errormessage={{if this.showValidationErrors this.errorId}}
     aria-invalid={{to-string this.isErrored}}
     aria-required={{if @requirements.required "true" "false"}}
-    aria-valuenow={{or @value 0}}
+    aria-valuenow={{@value}}
     aria-valuemin={{@min}}
     aria-valuemax={{@max}}
     {{on "keydown" this.onKeyDown}}

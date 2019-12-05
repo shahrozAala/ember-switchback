@@ -16,6 +16,13 @@ Disables the counter.
 
 {{docs/forms/counter/argument-disabled}}
 
+### displayValue
+`{string}`
+
+Overrides the value for display purposes only.
+
+{{docs/forms/counter/argument-display-value}}
+
 ### errorMessages
 `{object}`
 

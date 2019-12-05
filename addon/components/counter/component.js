@@ -18,6 +18,10 @@ export default class Counter extends FormInput {
    */
   @tracked hasFocus = false;
 
+  get displayValue() {
+    return this.args.displayValue ? this.args.displayValue : this.args.value || 0;
+  }
+
   get addIsDisabled() {
     if (isEmpty(this.args.max)) {
       return this.args.disabled;
