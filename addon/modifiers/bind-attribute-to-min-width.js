@@ -46,7 +46,9 @@ export default class ScrollPositionModifier extends Modifier {
     const width =
       parseInt(computedStyles.width) +
       parseInt(computedStyles.marginLeft) +
-      parseInt(computedStyles.marginRight);
+      parseInt(computedStyles.marginRight) +
+      parseInt(computedStyles.paddingLeft) +
+      parseInt(computedStyles.paddingRight);
 
     return width;
   }
