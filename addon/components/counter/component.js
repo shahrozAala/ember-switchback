@@ -2,6 +2,7 @@ import FormInput from '../form-input/component';
 import { tracked } from '@glimmer/tracking';
 import { isEmpty } from '@ember/utils';
 import { action } from '@ember/object';
+import { assert } from '@ember/debug';
 
 /**
  * An counter
@@ -17,6 +18,18 @@ export default class Counter extends FormInput {
    * add and subtract buttons to indicate they are active..
    */
   @tracked hasFocus = false;
+
+  constructor() {
+    super(...arguments);
+    assert(
+      'The @step passed to Counter must be a number',
+      !this.args.step || typeof this.args.step === 'number',
+    );
+  }
+
+  get step() {
+    return this.args.step || 1;
+  }
 
   get displayValue() {
     return this.args.displayValue ? this.args.displayValue : this.args.value || 0;
@@ -45,13 +58,13 @@ export default class Counter extends FormInput {
   }
 
   /**
-   * Subtracts 1 from the value if it doesn't fall below the min.
+   * Subtracts the step from the value if it doesn't fall below the min.
    */
   @action
   subtract() {
     if (this.args.onChange) {
       let currentValue = parseInt(this.args.value) || 0;
-      let newValue = currentValue - 1;
+      let newValue = currentValue - this.step;
       let setValue = Math.max(newValue, this.args.min || newValue);
 
       if (this.args.max && this.args.max < setValue) {
@@ -63,13 +76,13 @@ export default class Counter extends FormInput {
   }
 
   /**
-   * Adds 1 to the value if it doesn't exceed the max.
+   * Adds the step to the value if it doesn't exceed the max.
    */
   @action
   add() {
     if (this.args.onChange) {
       let currentValue = parseInt(this.args.value) || 0;
-      let newValue = currentValue + 1;
+      let newValue = currentValue + this.step;
       let setValue = Math.min(newValue, this.args.max || newValue);
 
       if (this.args.min && this.args.min > setValue) {

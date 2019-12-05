@@ -52,6 +52,13 @@ Responsible for updating the value.
 
 Object describing the rules this counter must be validated against.
 
+### step
+`{number}`
+
+How much to increment or decrement the value by on each click.
+
+{{docs/forms/counter/argument-step}}
+
 ### value
 `{string}`
 

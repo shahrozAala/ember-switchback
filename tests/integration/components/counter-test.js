@@ -67,23 +67,35 @@ module('Integration | Component | Counter', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('It increments and decrements', async function(assert) {
+  test('It increments and decrements respecting the step value', async function(assert) {
     let onChange = async function(value) {
       this.set('value', value);
     };
 
     this.set('value', undefined);
+    this.set('step', undefined);
     this.set('onChange', onChange);
 
     await render(hbs`
       <Counter
         @value={{this.value}}
+        @step={{this.step}}
         @onChange={{action this.onChange}} />
     `);
 
     await click('[data-test-add-for]');
 
     assert.equal(this.value, 1);
+
+    await click('[data-test-subtract-for]');
+
+    assert.equal(this.value, 0);
+
+    this.set('step', 5);
+
+    await click('[data-test-add-for]');
+
+    assert.equal(this.value, 5);
 
     await click('[data-test-subtract-for]');
 
