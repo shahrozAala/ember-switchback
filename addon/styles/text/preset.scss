@@ -19,9 +19,22 @@
   color: brand600;
   transition: color 0.3s;
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
 
   &:hover {
     color: brand700;
+  }
+
+  &:focus {
+    outline: solid 5px transparent;
+  }
+
+  &:focus-visible {
+    outline: solid 5px transparent;
+    text-decoration: underline;
   }
 }
 
