@@ -95,6 +95,16 @@ export default class Form extends Component {
       }
 
       this.onSubmitError = get(error, 'message');
+
+      next(this, function() {
+        let errorElement = document.querySelector('[data-form-error]');
+
+        if (errorElement) {
+          errorElement.scrollIntoView({
+            behavior: 'smooth',
+          });
+        }
+      });
     }
   };
 }
