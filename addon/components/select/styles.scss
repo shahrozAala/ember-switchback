@@ -35,14 +35,12 @@
 
   /* Sizes */
   &[data-size=medium] :global(.ember-power-select-trigger) {
-    height: calc(3rem - 2px); // Removes height of border
-    line-height: calc(2.5rem - 2px); // Removes height of border
+    height: calc(2.5rem - 2px); // Removes height of border
   }
 
   &[data-size=large] :global(.ember-power-select-trigger) {
     font: font300;
-    height: calc(3.5rem - 2px); // Removes height of border
-    line-height: calc(3rem - 2px); // Removes height of border
+    height: calc(3rem - 2px); // Removes height of border
   }
 
   /* Active */
@@ -74,6 +72,8 @@
     width: 100%;
     border: none;
     background: none;
+    display: flex;
+    box-sizing: content-box;
   }
 
   :global(.ember-power-select-trigger:focus),
@@ -85,6 +85,7 @@
   :global(.ember-power-select-selected-item) {
     display: block;
     margin: 0;
+    align-self: center;
   }
 
   :global(.ember-power-select-status-icon) {
@@ -104,6 +105,7 @@
   :global(.ember-power-select-placeholder) {
     display: block;
     margin: 0;
+    align-self: center;
   }
 }
 
