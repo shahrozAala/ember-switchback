@@ -53,6 +53,7 @@ Router.map(function() {
       this.route('toggle');
       this.route('radioset');
       this.route('select');
+      this.route('select-time');
       this.route('counter');
       this.route('range');
       this.route('rater');

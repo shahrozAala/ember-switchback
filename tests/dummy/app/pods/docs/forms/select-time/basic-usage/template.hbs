@@ -1,0 +1,10 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="select-time-basic-usage.hbs"}}
+    <SelectTime
+      @value={{this.value}}
+      @onChange={{action (mut this.value)}} />
+  {{/demo.example}}
+
+  {{demo.snippet "select-time-basic-usage.hbs"}}
+{{/docs-demo}}
+

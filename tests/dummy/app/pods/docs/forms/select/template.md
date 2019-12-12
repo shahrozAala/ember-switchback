@@ -51,7 +51,7 @@ Called when the user selects an option.
 
 
 ### placeholder
-`{closure-action}`
+`{string}`
 
 The placeholder text to show when no option is selected.
 

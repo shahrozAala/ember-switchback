@@ -1,0 +1,21 @@
+<Select
+  @value={{@value}}
+  @options={{this.options}}
+  @onChange={{@onChange}}
+  @requirements={{@requirements}}
+  @errorMessages={{@errorMessages}}
+  @placeholder={{@placeholder}}
+  @disabled={{@disabled}}
+  @size={{@size}}
+  ...attributes as |option|>
+
+  {{#if (has-block)}}
+    {{yield option}}
+
+  {{else}}
+    <SelectTime::Label
+      @seconds={{option}}
+      @timezoneOffset={{this.timezoneOffset}} />
+  {{/if}}
+
+</Select>

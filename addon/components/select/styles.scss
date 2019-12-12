@@ -131,6 +131,10 @@
     animation: hideWindow 0.4s;
   }
 
+  :global(.ember-power-select-options) {
+    overscroll-behavior: contain;
+  }
+
   :global(.ember-power-select-option) {
     line-height: 2.5rem;
     height: 2.5rem;
