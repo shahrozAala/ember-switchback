@@ -8,7 +8,7 @@
         'ignoreAtRules': ['value']
       }],
     'no-descending-specificity': null,
-    'unit-whitelist': ['rem', '%', 's', 'px', 'em', 'vw', 'vh'],
+    'unit-whitelist': ['rem', '%', 's', 'px', 'em', 'vw', 'vh', 'ch'],
     'string-quotes': 'double',
     'selector-attribute-quotes': 'never',
     'function-url-quotes': 'always',

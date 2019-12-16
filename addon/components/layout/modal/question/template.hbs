@@ -10,13 +10,14 @@
         height="64px">
     </div>
 
-    <l.Heading
-      @textStyle="heading400">
+    <l.Heading {{style text="pre-heading400"}}>
       {{@data.title}}
     </l.Heading>
 
     {{#if @data.description}}
-      <P @margin="right-2">
+      <P
+        local-class="description"
+        {{style margin="right-2"}}>
         {{@data.description}}
       </P>
     {{/if}}
@@ -37,8 +38,8 @@
       data-test-accept
       @variant={{or @data.accept.variant "gray-secondary"}}
       @width="sm:full"
-      @margin="sm:top-0.5"
-      onclick={{@accept}}>
+      onclick={{@accept}}
+      {{style margin="sm:top-0.5"}}>
       {{@data.accept.label}}
     </Button>
   </l.ActionBar>
