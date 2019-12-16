@@ -66,7 +66,7 @@ export default class Form extends Component {
    */
   @task()
   onSubmit = function*(event) {
-    if (event) {
+    if (event && event.preventDefault) {
       event.preventDefault();
     }
 
@@ -81,7 +81,7 @@ export default class Form extends Component {
     this.onSubmitError = null;
 
     try {
-      yield this.args.onSubmit();
+      yield this.args.onSubmit(...arguments);
 
       /**
        * This resets the form so it can be reused without error
