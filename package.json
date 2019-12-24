@@ -29,7 +29,7 @@
   },
   "dependencies": {
     "@ember/render-modifiers": "^1.0.2",
-    "@glimmer/tracking": "^0.14.0-alpha.13",
+    "@glimmer/tracking": "^1.0.0",
     "autoprefixer": "^9.7.3",
     "broccoli-file-creator": "^2.1.1",
     "broccoli-merge-trees": "^3.0.0",
