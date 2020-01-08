@@ -86,6 +86,9 @@
     display: block;
     margin: 0;
     align-self: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   :global(.ember-power-select-status-icon) {
