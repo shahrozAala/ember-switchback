@@ -214,10 +214,7 @@ export default class Range extends Component {
   @action
   endDrag() {
     this.dragType = null;
-    document.body.removeEventListener('mouseup', this.endDrag);
-    document.body.removeEventListener('mousemove', this.onDrag);
-    document.body.removeEventListener('touchend', this.endDrag);
-    document.body.removeEventListener('touchmove', this.onDrag);
+    this.removeEventListeners();
   }
 
   /**
@@ -328,5 +325,21 @@ export default class Range extends Component {
     }
 
     return newValues;
+  }
+
+  /**
+   * Removes event listeners. Because they are manually attached to the body element
+   * they won't automatically get cleaned up when the Range component is removed
+   * from the dom.
+   */
+  removeEventListeners() {
+    document.body.removeEventListener('mouseup', this.endDrag);
+    document.body.removeEventListener('mousemove', this.onDrag);
+    document.body.removeEventListener('touchend', this.endDrag);
+    document.body.removeEventListener('touchmove', this.onDrag);
+  }
+
+  willDestroy() {
+    this.removeEventListeners();
   }
 }
