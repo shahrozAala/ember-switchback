@@ -7,6 +7,7 @@ import { loc } from '@ember/string';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency-decorators';
+import { getOwner } from '@ember/application';
 import { timeout } from 'ember-concurrency';
 
 import emailValidator from '@outdoorsyco/ember-switchback/validators/email';
@@ -59,6 +60,15 @@ export default class FormInput extends Component {
    * is open.
    */
   selectorIsVisible = false;
+
+  get isTesting() {
+    try {
+      return getOwner(this).resolveRegistration('config:environment').environment === 'test';
+    } catch (error) {
+      console.error(error);
+      return false;
+    }
+  }
 
   /**
    * If the input should be shown as errored.
@@ -185,10 +195,14 @@ export default class FormInput extends Component {
     /**
      * We want to make sure we don't trigger a focus out if we are also focusing in.
      * This allows for tabbing through compound inputs such as Radioset without
-     * showing the error message until you leave the Radioset as a wholoe.
+     * showing the error message until you leave the Radioset as a whole.
+     * Don't timeout at all in tests, otherwise slows things down
      */
     this.focusOut.cancelAll();
-    yield timeout(8);
+
+    if (!this.isTesting) {
+      yield timeout(8);
+    }
 
     this.inputHasFocus = true;
 
@@ -208,8 +222,11 @@ export default class FormInput extends Component {
      * Having a timeout ensures that compound fields such as Radioset can be tabbed
      * through without triggering the error message to show up until the Radioset as
      * a whole looses focus.
+     * Don't timeout at all in tests, otherwise slows things down
      */
-    yield timeout(8);
+    if (!this.isTesting) {
+      yield timeout(8);
+    }
 
     // If it is a compound component with a selector popover we should pretend
     // focus is maintained while the selector is open
