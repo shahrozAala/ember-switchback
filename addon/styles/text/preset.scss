@@ -14,18 +14,24 @@
 /**
 * link
 */
-@value brand600, brand700 from "theme";
+@value brand100, brand600, brand800 from "theme";
 :global(.text-pre-link) {
+  display: inline-block;
   color: brand600;
-  transition: color 0.3s;
+  transition: color 0.3s, background 0.3s;
   cursor: pointer;
   background: none;
   border: none;
-  padding: 0;
   text-align: left;
+  padding: 0 2px;
+  margin: 0 -2px;
+  border-radius: 0.25rem;
+  appearance: none;
+  line-height: inherit;
 
   &:hover {
-    color: brand700;
+    color: brand800;
+    background: brand100;
   }
 
   &:focus {
