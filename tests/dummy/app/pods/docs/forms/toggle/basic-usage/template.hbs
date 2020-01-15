@@ -1,6 +1,8 @@
 {{#docs-demo as |demo|}}
   {{#demo.example name="toggle-basic-usage.hbs"}}
-    <Toggle @value={{this.value}}>
+    <Toggle
+      @value={{this.value}}
+      @onChange={{fn (mut this.value)}}>
       Click to enable or disable the feature.
     </Toggle>
   {{/demo.example}}
