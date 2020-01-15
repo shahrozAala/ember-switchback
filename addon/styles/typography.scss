@@ -15,6 +15,7 @@
 html {
   /* stylelint-disable font-family-no-missing-generic-family-keyword */
   font: font200;
+  font-family: fontFamily; // IE11
   color: gray900;
 
   /** Override for boostrap */
