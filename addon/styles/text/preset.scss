@@ -16,15 +16,13 @@
 */
 @value brand100, brand600, brand800 from "theme";
 :global(.text-pre-link) {
-  display: inline-block;
+  display: inline;
   color: brand600;
-  transition: color 0.3s, background 0.3s;
+  transition: color 0.3s, background 0.3s, box-shadow 0.3s;
   cursor: pointer;
   background: none;
   border: none;
   text-align: left;
-  padding: 0 2px;
-  margin: 0 -2px;
   border-radius: 0.25rem;
   appearance: none;
   line-height: inherit;
@@ -32,6 +30,11 @@
   &:hover {
     color: brand800;
     background: brand100;
+    box-shadow:
+      0 -0.125rem 0 brand100,
+      0 0.125rem 0 brand100,
+      -0.125rem 0 0 brand100,
+      0.125rem 0 0 brand100;
   }
 
   &:focus {
