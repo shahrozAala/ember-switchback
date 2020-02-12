@@ -47,6 +47,11 @@
   }
 }
 
+:global(button.text-pre-link) {
+  padding: 0 0.25rem;
+  margin: 0 -0.25rem;
+}
+
 /**
 * Label
 */
