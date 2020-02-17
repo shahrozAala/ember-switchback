@@ -1,6 +1,6 @@
 {
   "name": "@outdoorsyco/ember-switchback",
-  "version": "10.1.0",
+  "version": "10.1.1",
   "description": "The Outdoorsy design system and component library.",
   "keywords": [
     "ember-addon"
@@ -44,6 +44,7 @@
     "ember-css-modules-sass": "^1.0.1",
     "ember-element-helper": "^0.2.0",
     "ember-functional-modifiers": "^0.5.0",
+    "ember-modifier": "^1.0.2",
     "ember-power-select": "^3.0.6",
     "postcss-color-mod-function": "^3.0.3",
     "resize-observer-polyfill": "^1.5.1",
@@ -78,7 +79,6 @@
     "ember-export-application-global": "^2.0.1",
     "ember-load-initializers": "^2.1.1",
     "ember-maybe-import-regenerator": "^0.1.6",
-    "ember-modifier": "^1.0.2",
     "ember-percy": "^1.6.0",
     "ember-qunit": "^4.6.0",
     "ember-resolver": "^7.0.0",
