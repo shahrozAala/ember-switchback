@@ -6,7 +6,6 @@
   aria-checked={{to-string this.isSelected}}
   aria-disabled={{to-string (or @disabled @radiosetDisabled)}}
   data-errored={{to-string @errored}}
-  data-margin={{@margin}}
   data-max-width={{@maxWidth}}
   {{on "click" this.select}}
   {{on "keypress" this.onKeyPress}}

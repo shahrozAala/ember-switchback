@@ -27,9 +27,9 @@
     <TextInput
       @value={{this.value}}
       @onChange={{fn (mut this.value)}}
-      @margin="top-2"
       @size="large"
-      placeholder="Large" as |t|>
+      placeholder="Large"
+      {{style margin="top-2"}} as |t|>
       <t.Icon>
         <svg>
           <use xlink:href="#icon-calendar" />

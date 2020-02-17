@@ -8,7 +8,7 @@ import { A } from '@ember/array';
  * a single label. This block will only show one validation error at a time.
  *
  * ```handlebars
- * <Fieldset @margin="bottom-1" as |g|>
+ * <Fieldset as |g|>
  *  <g.Row>
  *    <TextInput
  *      @value={{this.number}}

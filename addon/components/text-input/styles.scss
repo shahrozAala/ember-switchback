@@ -25,9 +25,11 @@
     width: 100%;
     border: none;
     padding: 0;
+    margin: 0;
     outline: none;
     background: none;
     display: block;
+    resize: none;
 
     &::placeholder {
       color: gray600;

@@ -13,7 +13,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
     this.set('value', '20.00');
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <TextInput
           @value={{this.emptyValue}}
           @onChange={{fn (mut this.emptyValue)}}
@@ -90,7 +90,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
           aria-label="large"
           placeholder="large"
           data-validation-input />
-        
+
         <br />
 
         <TextInput
@@ -149,7 +149,7 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
           aria-label="large"
           placeholder="large"
           data-validation-textarea />
-        
+
         <br />
 
         <TextareaInput

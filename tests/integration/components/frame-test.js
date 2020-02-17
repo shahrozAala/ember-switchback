@@ -18,7 +18,7 @@ module('Integration | Component | Frame', function(hooks) {
 
       <Frame
         @highlight="left-red"
-        @padding="all-1">
+        {{style padding="all-1"}}>
         left-red<br>
         padding=all-1
       </Frame>
@@ -27,7 +27,7 @@ module('Integration | Component | Frame', function(hooks) {
 
       <Frame
         @highlight="left-green"
-        @margin="all-1">
+        {{style margin="all-1"}}>
         left-green<br>
         margin=all-1
       </Frame>
@@ -143,18 +143,17 @@ module('Integration | Component | Frame', function(hooks) {
     await render(hbs`
       <Frame
         @variant="no-style"
-        @margin="all-1"
-        @padding="all-1"
         @highlight="left-red"
         @selected="true"
-        data-test-frame>
+        data-test-frame
+        {{style
+          padding="all-1"
+          margin="all-1"}}>
         Label
       </Frame>
     `);
 
     assert.dom('[data-test-frame').hasAttribute('data-variant', 'no-style', '@variant');
-    assert.dom('[data-test-frame').hasAttribute('data-margin', 'all-1', '@margin');
-    assert.dom('[data-test-frame').hasAttribute('data-padding', 'all-1', '@padding');
     assert.dom('[data-test-frame').hasAttribute('data-highlight', 'left-red', '@highlight');
     assert.dom('[data-test-frame').hasAttribute('data-selected', 'true', '@selected');
   });

@@ -5,7 +5,7 @@
       @onChange={{fn (mut this.value)}} as |r|>
       <r.Option @value="email">
         Email address
-        <P @textStyle="subtle">
+        <P {{style text="pre-subtle"}}>
           Mauris auctor tellus et urna dignissim mollis. Quisque accumsan, eros
           ac eleifend condimentum, justo nisl porta lorem, a accumsan dolor orci
           vitae massa.
@@ -14,7 +14,7 @@
 
       {{#animated-container}}
         {{#animated-if (eq this.value "email") duration=300}}
-          <P @margin="left-2 bottom-2">
+          <P {{style margin="left-2 bottom-2"}}>
             <TextInput
               @value={{this.email}}
               @onChange={{fn (mut this.email)}}
@@ -25,7 +25,7 @@
 
       <r.Option @value="text">
         Text message
-        <P @textStyle="subtle">
+        <P {{style text="pre-subtle"}}>
           Mauris auctor tellus et urna dignissim mollis. Nulla tempor porttitor
           tortor in elementum.
         </P>
@@ -33,7 +33,7 @@
 
       {{#animated-container}}
         {{#animated-if (eq this.value "text") duration=300}}
-          <P @margin="left-2 bottom-2">
+          <P {{style margin="left-2 bottom-2"}}>
             <TextInput
               @value={{this.phone}}
               @onChange={{fn (mut this.phone)}}
@@ -44,7 +44,7 @@
 
       <r.Option @value="phone">
         Phone
-        <P @textStyle="subtle">
+        <P {{style text="pre-subtle"}}>
           Quisque accumsan, eros ac eleifend condimentum, justo nisl porta lorem,
           a accumsan dolor orci vitae massa.
         </P>
@@ -52,7 +52,7 @@
 
       {{#animated-container}}
         {{#animated-if (eq this.value "phone") duration=300}}
-          <P @margin="left-2 bottom-2">
+          <P {{style margin="left-2 bottom-2"}}>
             <TextInput
               @value={{this.phone}}
               @onChange={{fn (mut this.phone)}}

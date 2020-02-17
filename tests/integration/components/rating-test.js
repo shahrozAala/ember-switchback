@@ -10,7 +10,7 @@ module('Integration | Component | rating', function(hooks) {
 
   test('Percy and a11y', async function(assert) {
     await render(hbs`
-      <Frame @padding="all-1.5">
+      <Frame {{style padding="all-1.5"}}>
         <Rating
           @rating={{0}}
           @count={{20}} />

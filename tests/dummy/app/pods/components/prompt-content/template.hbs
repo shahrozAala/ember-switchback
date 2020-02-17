@@ -1,10 +1,10 @@
 {{!-- BEGIN-SNIPPET prompt-content.hbs --}}
 <Layout::Modal::Default @modal={{modal}} as |l|>
-  <l.Heading>
+  <l.Heading {{style margin="bottom-0.5 right-2"}}>
     Add an additional driver to your rental
   </l.Heading>
 
-  <l.P>
+  <l.P {{style margin="right-2 bottom-1.5"}}>
     Additional drivers are allowed to drive the rental with full Outdoorsy protection coverage.
   </l.P>
 
@@ -12,7 +12,7 @@
     [form goes here]
   </div>
 
-  <l.ActionBar>
+  <l.ActionBar {{style margin="top-3"}}>
     <Button
       @variant="brand-primary"
       @width="sm:full"
@@ -23,8 +23,8 @@
 
     <Button
       @width="sm:full"
-      @margin="sm:top-0.5"
       {{on "click" (action @cancel (hash value="data"))}}
+      {{style margin="sm:top-0.5"}}
       data-test-cancel>
       Cancel
     </Button>

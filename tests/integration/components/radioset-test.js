@@ -13,7 +13,7 @@ module('Integration | Component | Radioset', function(hooks) {
     this.set('emptyValue', '');
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Radioset
           @value={{this.value}}
           @onChange={{fn (mut this.value)}} as |r|>
@@ -62,7 +62,7 @@ module('Integration | Component | Radioset', function(hooks) {
     this.set('value', '');
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Radioset
           @value={{this.value}}
           @onChange={{fn (mut this.value)}}
@@ -103,7 +103,7 @@ module('Integration | Component | Radioset', function(hooks) {
     this.set('onChange', onChangeNoAction);
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Radioset
           @value={{this.value}}
           @onChange={{action this.onChange}}
@@ -136,7 +136,7 @@ module('Integration | Component | Radioset', function(hooks) {
     this.set('onChange', onChangeNoAction);
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Radioset
           @value={{this.value}}
           @onChange={{action this.onChange}}
@@ -168,7 +168,7 @@ module('Integration | Component | Radioset', function(hooks) {
     this.set('onSubmit', noop);
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Form @onSubmit={{this.onSubmit}} as |f|>
           <Radioset
             @value={{this.value}}

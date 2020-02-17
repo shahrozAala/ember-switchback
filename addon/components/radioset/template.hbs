@@ -3,7 +3,6 @@
   id={{this.fieldsetId}}
   local-class="Radioset"
   role="radiogroup"
-  data-margin={{@margin}}
   data-max-width={{@maxWidth}}
   {{on "keydown" this.onKeyDown}}
   {{on "focusin" this.onFocusin}}
@@ -19,7 +18,6 @@
       unregisterOption=(action this.unregisterOption)
       onChange=@onChange
       errored=this.isErrored
-      margin="bottom-0.75"
       maxWidth="34"
     )
   )}}

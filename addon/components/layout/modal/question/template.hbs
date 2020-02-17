@@ -10,7 +10,9 @@
         height="64px">
     </div>
 
-    <l.Heading {{style text="pre-heading400"}}>
+    <l.Heading {{style
+      text="pre-heading400"
+      margin="bottom-0.5 right-2"}}>
       {{@data.title}}
     </l.Heading>
 
@@ -25,7 +27,9 @@
     {{yield}}
   </div>
 
-  <l.ActionBar @align="right">
+  <l.ActionBar {{style
+    text="right"
+    margin="top-3"}}>
     <Button
       data-test-cancel
       @variant={{or @data.cancel.variant "gray-secondary"}}

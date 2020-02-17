@@ -1,17 +1,17 @@
 {{#docs-demo as |demo|}}
   {{#demo.example name="grid-basic-usage.hbs"}}
 
-    <Frame @margin="bottom-1" @padding="all-1">
+    <Frame {{style margin="bottom-1" padding="all-1"}}>
       <Heading>Title</Heading>
-      <Hr @margin="y-1" />
-      <P @margin="all-0">
+      <Hr {{style margin="y-1"}} />
+      <P {{style margin="all-0"}}>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin metus ipsum, malesuada pellentesque ultrices euismod, varius sed nunc. Donec euismod egestas porta. Proin ullamcorper lorem non odio semper iaculis quis in arcu.
       </P>
     </Frame>
 
-    <Frame @margin="y-1" @padding="all-1">
+    <Frame {{style margin="y-1" padding="all-1"}}>
       <Button @variant="brand-primary">Save Changes</Button>
-      <Button @margin="left-1">Cancel</Button>
+      <Button {{style margin="left-1"}}>Cancel</Button>
     </Frame>
   {{/demo.example}}
 

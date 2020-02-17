@@ -20,7 +20,7 @@ module('Integration | Component | Form', function(hooks) {
     this.set('onSubmit', onSubmit);
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Form @onSubmit={{action this.onSubmit}} as |f|>
           <Field>
             <Label for="name">Name</Label>
@@ -30,7 +30,7 @@ module('Integration | Component | Form', function(hooks) {
               @onChange={{fn (mut this.name)}}
               @form={{f}}
               @requirements={{hash required=true}}
-              @margin="bottom-1" />
+              {{style margin="bottom-1"}} />
           </Field>
 
           <Field>
@@ -44,7 +44,7 @@ module('Integration | Component | Form', function(hooks) {
               @requirements={{hash
                 required=true
                 email=true}}
-              @margin="bottom-1" />
+              {{style margin="bottom-1"}} />
           </Field>
 
           <Field>
@@ -67,7 +67,7 @@ module('Integration | Component | Form', function(hooks) {
         </Form>
       </Frame>
 
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Form @onSubmit={{action this.onSubmit}} as |f|>
           <Field>
             <Label for="name2">Name</Label>
@@ -76,7 +76,7 @@ module('Integration | Component | Form', function(hooks) {
               @value={{this.name}}
               @onChange={{fn (mut this.name)}}
               @form={{f}}
-              @margin="bottom-1" />
+              {{style margin="bottom-1"}} />
           </Field>
 
           <Button
@@ -111,7 +111,7 @@ module('Integration | Component | Form', function(hooks) {
     this.set('onSubmit', onSubmit);
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Form @onSubmit={{action this.onSubmit}} as |f|>
           <Field>
             <Label for="name">Name</Label>
@@ -121,7 +121,7 @@ module('Integration | Component | Form', function(hooks) {
               @onChange={{fn (mut this.name)}}
               @form={{f}}
               @requirements={{hash required=true}}
-              @margin="bottom-1" />
+              {{style margin="bottom-1"}} />
           </Field>
 
           <Field>
@@ -135,7 +135,7 @@ module('Integration | Component | Form', function(hooks) {
               @requirements={{hash
                 required=true
                 email=true}}
-              @margin="bottom-1" />
+              {{style margin="bottom-1"}} />
           </Field>
 
           <Field>
@@ -174,7 +174,7 @@ module('Integration | Component | Form', function(hooks) {
     this.set('onSubmit', onSubmit);
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Form @onSubmit={{action this.onSubmit}} as |f|>
           <Field>
             <Label for="name">Name</Label>
@@ -183,7 +183,7 @@ module('Integration | Component | Form', function(hooks) {
               @value={{this.name}}
               @onChange={{fn (mut this.name)}}
               @form={{f}}
-              @margin="bottom-1" />
+              {{style margin="bottom-1"}} />
           </Field>
 
           <Button
@@ -212,7 +212,7 @@ module('Integration | Component | Form', function(hooks) {
     this.set('onSubmit', onSubmit);
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Form @onSubmit={{action this.onSubmit}} as |f|>
           <Button
             @variant="brand-primary"
@@ -240,7 +240,7 @@ module('Integration | Component | Form', function(hooks) {
     this.set('onSubmit', onSubmit);
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Form @onSubmit={{action this.onSubmit}} as |f|>
           <Field>
             <Label for="name">Name</Label>
@@ -251,7 +251,7 @@ module('Integration | Component | Form', function(hooks) {
               @requirements={{hash required=true}}
               @disabled={{true}}
               @form={{f}}
-              @margin="bottom-1" />
+              {{style margin="bottom-1"}} />
           </Field>
 
           <Button
@@ -282,7 +282,7 @@ module('Integration | Component | Form', function(hooks) {
     this.set('name', '');
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Form @onSubmit={{action this.onSubmit}} as |f|>
           {{#if this.showInput}}
             <Field>
@@ -293,7 +293,7 @@ module('Integration | Component | Form', function(hooks) {
                 @onChange={{fn (mut this.name)}}
                 @requirements={{hash required=true}}
                 @form={{f}}
-                @margin="bottom-1" />
+                {{style margin="bottom-1"}} />
             </Field>
           {{/if}}
 

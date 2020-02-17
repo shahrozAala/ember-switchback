@@ -17,18 +17,4 @@ module('Integration | Component | P', function(hooks) {
     await a11yAudit();
     assert.ok(true, 'No a11y errors found.');
   });
-
-  test('Arguments get applied as data attributes', async function(assert) {
-    await render(hbs`
-      <P
-        @textStyle="no-style"
-        @margin="all-1"
-        data-test-p>
-        template block text
-      </P>
-    `);
-
-    assert.dom('[data-test-p').hasAttribute('data-text-style', 'no-style', '@textStyle');
-    assert.dom('[data-test-p').hasAttribute('data-margin', 'all-1', '@margin');
-  });
 });

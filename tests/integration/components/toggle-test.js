@@ -14,7 +14,7 @@ module('Integration | Component | Toggle', function(hooks) {
     this.set('nonbooleanValue', 'foo');
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Toggle @value={{this.trueValue}}>
           True
         </Toggle>
@@ -67,7 +67,7 @@ module('Integration | Component | Toggle', function(hooks) {
     this.set('value', 'foo');
 
     await render(hbs`
-      <Frame @padding="all-1">
+      <Frame {{style padding="all-1"}}>
         <Toggle
         @value={{this.value}}
         @onChange={{fn (mut this.value)}}>
@@ -93,7 +93,7 @@ module('Integration | Component | Toggle', function(hooks) {
     this.set('value', 'foo');
 
     await render(hbs`
-      <Frame @padding="all-1">
+      <Frame {{style padding="all-1"}}>
         <Toggle
           @value={{this.value}}
           @onChange={{fn (mut this.value)}}>
@@ -125,7 +125,7 @@ module('Integration | Component | Toggle', function(hooks) {
     });
 
     await render(hbs`
-      <Frame @padding="all-1">
+      <Frame {{style padding="all-1"}}>
         <Toggle
           @value={{this.value}}
           @onChange={{action onChange}}>
@@ -149,7 +149,7 @@ module('Integration | Component | Toggle', function(hooks) {
     });
 
     await render(hbs`
-      <Frame @padding="all-1">
+      <Frame {{style padding="all-1"}}>
         <Toggle
           @value={{this.value}}
           @disabled={{this.disabled}}

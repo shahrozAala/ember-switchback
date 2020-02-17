@@ -14,7 +14,7 @@ module('Integration | Component | Select Time', function(hooks) {
 
     await render(hbs`
       <Switchback />
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Heading {{style margin="bottom-15"}}>Open Select</Heading>
 
         <SelectTime
@@ -79,7 +79,7 @@ module('Integration | Component | Select Time', function(hooks) {
 
     await render(hbs`
       <Switchback />
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <SelectTime
           @value={{this.value}}
           @min={{this.min}}
@@ -104,7 +104,7 @@ module('Integration | Component | Select Time', function(hooks) {
 
     await render(hbs`
       <Switchback />
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <SelectTime
           @value={{this.value}}
           @min={{this.min}}

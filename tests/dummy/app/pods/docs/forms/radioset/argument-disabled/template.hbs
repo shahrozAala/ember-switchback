@@ -3,7 +3,7 @@
     <Radioset
       @value={{this.value}}
       @onChange={{fn (mut this.value)}}
-      @margin="bottom-2" as |r|>
+      {{style margin="bottom-2"}} as |r|>
       <r.Option @value="one">One</r.Option>
       <r.Option @value="two">Two</r.Option>
       <r.Option

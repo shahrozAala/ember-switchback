@@ -1,5 +1,26 @@
 /* stylelint-disable selector-pseudo-class-no-unknown */
 
+@value sm, md, lg from "@outdoorsyco/ember-switchback/styles/breakpoints";
+
 :global(.text-left)     { text-align: left; }
 :global(.text-center)   { text-align: center; }
 :global(.text-right)    { text-align: right; }
+
+// The !important deals with Boostrap collisions by overriding them
+@media (max-width: lg) {
+  :global(.text-lg\:left)     { text-align: left !important; }
+  :global(.text-lg\:center)   { text-align: center !important; }
+  :global(.text-lg\:right)    { text-align: right !important; }
+}
+
+@media (max-width: md) {
+  :global(.text-md\:left)     { text-align: left !important; }
+  :global(.text-md\:center)   { text-align: center !important; }
+  :global(.text-md\:right)    { text-align: right !important; }
+}
+
+@media (max-width: sm) {
+  :global(.text-sm\:left)     { text-align: left !important; }
+  :global(.text-sm\:center)   { text-align: center !important; }
+  :global(.text-sm\:right)    { text-align: right !important; }
+}

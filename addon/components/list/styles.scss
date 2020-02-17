@@ -4,6 +4,11 @@
 }
 /* stylelint-enable selector-pseudo-class-no-unknown */
 
+.List {
+  margin: 0;
+  padding: 0;
+}
+
 /**
  * Variant: default
  */
@@ -16,7 +21,6 @@
  */
 .List[data-variant=inline] {
   list-style: none;
-  padding: 0;
 
   li {
     display: inline-block;

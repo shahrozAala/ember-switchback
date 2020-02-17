@@ -3,14 +3,17 @@
     {{#demo.example name="modal-layout-default-basic-usage.hbs"}}
       <Layout::Modal::Default
         @modal={{this.modalStub}} as |l|>
-        <l.Heading>
+        <l.Heading {{style margin="bottom-0.5 right-2"}}>
           Add an additional driver to your rental
         </l.Heading>
-        <l.P @margin="bottom-1.5">
+
+        <l.P {{style margin="bottom-1.5"}}>
           Additional drivers are allowed to drive the rental with full Outdoorsy protection coverage.
         </l.P>
+
         [form]
-        <l.ActionBar>
+
+        <l.ActionBar {{style margin="top-3"}}>
           <Button @variant="brand-primary">
             Add Driver
           </Button>

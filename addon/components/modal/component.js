@@ -19,7 +19,7 @@ const ESC = 27;
  * ```handlebars
  * <Modal
  *  @onClose={{action "continue"}}
- *  @padding="all-1.5" as |m|>
+ *  {{style padding="all-1.5"}} as |m|>
  *
  *  <Heading id={{m.labelledbyId}}>
  *    Sample modal

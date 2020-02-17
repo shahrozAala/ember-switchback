@@ -16,7 +16,7 @@ module('Integration | Component | Button', function(hooks) {
         </symbol>
       </svg>
 
-      <Frame @padding="all-1">
+      <Frame {{style padding="all-1"}}>
         <Heading {{style margin="y-1"}}>gray-secondary</Heading>
 
         <Button @size="tiny">
@@ -410,13 +410,13 @@ module('Integration | Component | Button', function(hooks) {
         @variant="brand-primary"
         @size="small"
         @width="full"
-        @margin="all-1"
         @disabled={{true}}
         @active={{true}}
         @focused={{true}}
         @errored={{true}}
         @type="submit"
-        data-test-button>
+        data-test-button
+        {{style margin="all-1"}}>
         Label
       </Button>
     `);
@@ -424,7 +424,6 @@ module('Integration | Component | Button', function(hooks) {
     assert.dom('button').hasAttribute('data-variant', 'brand-primary', '@variant');
     assert.dom('button').hasAttribute('data-size', 'small', '@size');
     assert.dom('button').hasAttribute('data-width', 'full', '@width');
-    assert.dom('button').hasAttribute('data-margin', 'all-1', '@margin');
     assert.dom('button').hasAttribute('disabled', '', '@disabled');
     assert.dom('button').hasAttribute('aria-disabled', 'true', '@disabled (ARIA)');
     assert.dom('button').hasAttribute('data-active', 'true', '@active');

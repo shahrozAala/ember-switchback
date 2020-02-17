@@ -10,18 +10,21 @@ module('Integration | Component | Modal', function(hooks) {
 
   test('Percy and a11y', async function(assert) {
     await render(hbs`
-      <Modal @padding="all-1.5" @maxWidth="30" as |m|>
+      <Modal {{style padding="all-1.5"}} @maxWidth="30" as |m|>
         <Layout::Modal::Default @modal={{m}} as |l|>
-          <l.Heading>
+          <l.Heading {{style margin="bottom-0.5 right-2"}}>
             Add an additional driver to your rental
           </l.Heading>
-          <l.P>
+
+          <l.P {{style margin="bottom-1.5"}}>
             Additional drivers are allowed to drive the rental with full Outdoorsy protection coverage.
           </l.P>
+
           <div>
             [form goes here]
           </div>
-          <l.ActionBar>
+
+          <l.ActionBar {{style margin="top-3"}}>
             <Button @variant="brand-primary">Add Driver</Button>
             <Button>Cancel</Button>
           </l.ActionBar>

@@ -10,13 +10,13 @@ module('Integration | Component | list', function(hooks) {
 
   test('Percy and a11y', async function(assert) {
     await render(hbs`
-      <List @margin="all-1" as |l|>
+      <List {{style margin="all-1"}} as |l|>
         <l.Item>Item</l.Item>
         <l.Item>Item</l.Item>
         <l.Item>Item</l.Item>
       </List>
 
-      <List @margin="all-1" @variant="inline" as |l|>
+      <List {{style margin="all-1"}} @variant="inline" as |l|>
         <l.Item>Item</l.Item>
         <l.Item>Item</l.Item>
         <l.Item>Item</l.Item>

@@ -12,7 +12,7 @@ module('Integration | Component | Counter', function(hooks) {
     this.set('value', '2');
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Counter
           aria-label="counter"
           @value={{this.value}}

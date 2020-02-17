@@ -6,7 +6,7 @@
       @onChange={{action (mut this.value)}}
       @options={{array "" "Canada" "United States" "Mexico"}}
       @placeholder="Medium"
-      @margin="bottom-1" as |option|>
+      {{style margin="bottom-1"}} as |option|>
       {{option}}
     </Select>
 

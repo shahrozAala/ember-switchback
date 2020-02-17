@@ -18,9 +18,9 @@ module('Integration | Component | Fieldset', function(hooks) {
 
     await render(hbs`
       <Switchback />
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Label for="cardnumber">Credit card</Label>
-        <Fieldset @margin="bottom-1" as |g|>
+        <Fieldset {{style margin="bottom-1"}} as |g|>
           <g.Row>
             <TextInput
               @id="cardnumber"

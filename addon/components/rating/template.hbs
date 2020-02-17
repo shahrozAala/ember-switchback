@@ -1,6 +1,5 @@
 <div
   local-class="Rating"
-  data-margin={{@margin}}
   aria-label={{concat @rating " stars."}}
   ...attributes>
   <div local-class="stars">
@@ -13,8 +12,8 @@
 
   {{#if @count}}
     <Text
-      @textStyle={{or @textStyle "subtle"}}
-      aria-hidden="true">
+      aria-hidden="true"
+      {{style text="pre-subtle"}}>
       ({{@count}})
     </Text>
   {{/if}}

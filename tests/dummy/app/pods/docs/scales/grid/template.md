@@ -17,14 +17,11 @@ Layout components such as `<Frame>` support the `padding` argument where it make
 
 ## How to use
 
-The `margin` and `padding` arguments takes a value in the following structure: `{breakpoint?}:{side}-{size}`. You may also specify multiple arguments separated by a space.
+The `margin` and `padding` arguments for the `style` helper takes a value in the following structure: `{breakpoint?}:{side}-{size}`. You may also specify multiple arguments separated by a space.
 
 {{docs/scales/grid/spacing-options}}
 
 If you wish to have negative margin prefix the `side` with a `-`.
-
-You can also use the `margin` and `padding` utility classes manually on any element by assigning a `data-margin` or `data-padding` attribute with the same value as above. This should be avoided though if at all possible.
-
 
 ## Example
 

@@ -13,7 +13,7 @@ module('Integration | Component | Rater', function(hooks) {
     this.set('midRating', 2);
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Heading {{style margin="bottom-1"}}>Ratings</Heading>
 
         <Rater

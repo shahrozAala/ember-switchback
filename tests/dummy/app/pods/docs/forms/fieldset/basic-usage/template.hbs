@@ -2,7 +2,7 @@
   {{#demo.example name="fieldset-basic-usage.hbs"}}
     <Form @onSubmit={{perform this.onSubmit}} as |f|>
       <Label for="cardnumber">Credit card</Label>
-      <Fieldset @margin="bottom-1" as |g|>
+      <Fieldset {{style margin="bottom-1"}} as |g|>
         <g.Row>
           <TextInput
             @id="cardnumber"

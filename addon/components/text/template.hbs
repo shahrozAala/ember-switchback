@@ -1,11 +1,7 @@
 {{#let (element (or @tagName this.tagName "span")) as |Tag|}}
   <Tag
     local-class="Text"
-    data-text-style={{@textStyle}}
     data-color={{@color}}
-    data-margin={{@margin}}
-    data-padding={{@padding}}
-    data-align={{@align}}
     data-max-width={{@maxWidth}}
     ...attributes>
     {{yield}}

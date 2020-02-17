@@ -36,10 +36,6 @@ Router.map(function() {
       this.route('list');
     });
 
-    this.route('cards', function() {
-      this.route('product');
-    });
-
     this.route('buttons', function() {
       this.route('button');
     });

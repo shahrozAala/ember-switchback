@@ -25,7 +25,7 @@ module('Integration | Component | Range', function(hooks) {
     this.set('onChange', onChange);
 
     await render(hbs`
-      <Frame @padding="all-2" @margin="all-1">
+      <Frame {{style padding="all-2" margin="all-1"}}>
         <Heading {{style margin="bottom-1"}}>Normal</Heading>
 
         <Range

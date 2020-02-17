@@ -8,16 +8,18 @@
       <Modal
         @onClose={{action (mut this.showModal) false}}
         @maxWidth="40"
-        @padding="all-1.5" as |m|>
+        {{style padding="all-1.5"}} as |m|>
 
         <Layout::Modal::Default @modal={{m}} as |l|>
-          <l.Heading>
+          <l.Heading {{style margin="bottom-0.5 right-2"}}>
             Modal title
           </l.Heading>
-          <P @margin="bottom-1.5">
+
+          <P {{style margin="bottom-1.5"}}>
             Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
           </P>
-          <l.ActionBar>
+
+          <l.ActionBar {{style margin="top-3"}}>
             <Button {{on "click" m.close}}>
               Close
             </Button>

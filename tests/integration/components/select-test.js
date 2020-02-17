@@ -15,7 +15,7 @@ module('Integration | Component | Select', function(hooks) {
 
     await render(hbs`
       <Switchback />
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Heading {{style margin="bottom-15"}}>Open Select</Heading>
 
         <Select
@@ -33,7 +33,7 @@ module('Integration | Component | Select', function(hooks) {
           @value={{this.novalue}}
           @options={{this.options}}
           @onChange={{action this.onchange}}
-          @margin="bottom-1" as |option|>
+          {{style margin="bottom-1"}} as |option|>
           {{option}}
         </Select>
 
@@ -44,7 +44,7 @@ module('Integration | Component | Select', function(hooks) {
           @options={{this.options}}
           @onChange={{action this.onchange}}
           @placeholder="Please select an option"
-          @margin="bottom-1" as |option|>
+          {{style margin="bottom-1"}} as |option|>
           {{option}}
         </Select>
 
@@ -65,7 +65,7 @@ module('Integration | Component | Select', function(hooks) {
           @value={{this.value}}
           @options={{this.options}}
           @onChange={{action this.onchange}}
-          @margin="bottom-1" as |option|>
+          {{style margin="bottom-1"}} as |option|>
           {{option}}
         </Select>
 

@@ -2,7 +2,7 @@
   <div
     local-class="icon"
     aria-hidden="true"
-    data-align="center">
+    {{style text="center"}}>
     <img
       src={{or @data.iconUrl "/@outdoorsyco/ember-switchback/images/mountain.svg"}}
       alt=""
@@ -10,24 +10,23 @@
       height="64px">
   </div>
 
-  <l.Heading
-    @textStyle="heading400"
-    @align="center"
-    @margin="top-1 bottom-0.5">
+  <l.Heading {{style
+    text="pre-heading400 center"
+    margin="top-1 bottom-0.5"}}>
     {{@data.title}}
   </l.Heading>
 
   {{#if @data.description}}
-    <P @align="center">
+    <P {{style text="center"}}>
       {{@data.description}}
     </P>
   {{/if}}
 
   {{yield}}
 
-  <l.ActionBar
-    @align="center"
-    @margin="top-2">
+  <l.ActionBar {{style
+    text="center"
+    margin="top-2"}}>
     <Button
       data-test-accept
       @variant={{or @data.close.variant "gray-secondary"}}

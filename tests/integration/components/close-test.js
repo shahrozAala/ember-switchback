@@ -10,7 +10,7 @@ module('Integration | Component | Close', function(hooks) {
 
   test('Percy and a11y', async function(assert) {
     await render(hbs`
-      <Frame @padding="all-2" @margin="all-1">
+      <Frame {{style padding="all-2" margin="all-1"}}>
         <Close />
       </Frame>
     `);

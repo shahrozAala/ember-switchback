@@ -15,16 +15,4 @@ module('Integration | Component | Loading', function(hooks) {
     await a11yAudit();
     assert.ok(true, 'No a11y errors found.');
   });
-
-  test('Arguments get applied as data attributes', async function(assert) {
-    await render(hbs`
-      <Loading
-        @variant="no-style"
-        @margin="all-1"
-        data-test-loading />
-    `);
-
-    assert.dom('[data-test-loading').hasAttribute('data-variant', 'no-style', '@variant');
-    assert.dom('[data-test-loading').hasAttribute('data-margin', 'all-1', '@margin');
-  });
 });

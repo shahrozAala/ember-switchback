@@ -14,7 +14,7 @@ module('Integration | Component | Checkbox', function(hooks) {
     this.set('mixedValue', 'mixed');
 
     await render(hbs`
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame {{style padding="all-1" margin="all-1"}}>
         <Heading {{style margin="bottom-1"}}>Normal</Heading>
 
         <Field>
@@ -113,7 +113,7 @@ module('Integration | Component | Checkbox', function(hooks) {
     this.set('value', 'mixed');
 
     await render(hbs`
-      <Frame @padding="all-1">
+      <Frame {{style padding="all-1"}}>
         <Checkbox
           @value={{this.value}}
           @onChange={{fn (mut this.value)}}
@@ -140,7 +140,7 @@ module('Integration | Component | Checkbox', function(hooks) {
     this.set('value', 'mixed');
 
     await render(hbs`
-      <Frame @padding="all-1">
+      <Frame {{style padding="all-1"}}>
         <Checkbox
           @value={{this.value}}
           @onChange={{fn (mut this.value)}}
@@ -176,7 +176,7 @@ module('Integration | Component | Checkbox', function(hooks) {
     this.set('onChange', onChangeNoAction);
 
     await render(hbs`
-      <Frame @padding="all-1">
+      <Frame {{style padding="all-1"}}>
         <Checkbox
           @value={{this.value}}
           @onChange={{action this.onChange}}
