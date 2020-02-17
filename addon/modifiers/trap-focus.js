@@ -1,6 +1,6 @@
 import makeFunctionalModifier from 'ember-functional-modifiers';
-import getTabableElements from '@outdoorsyco/ember-switchback/utils/get-tabable-elements';
-const TAB = 9;
+import { TAB } from '@outdoorsyco/ember-switchback/utils/key-codes';
+import { focusNextElement, focusPreviousElement } from '@outdoorsyco/ember-switchback/utils/focus';
 
 /**
  * This modifiers ensures that the focus cannot leave the element it
@@ -10,31 +10,16 @@ const TAB = 9;
  * @param {HTMLElement} element - The element to constrain focus to
  */
 export default makeFunctionalModifier(element => {
-  element.setAttribute('tabindex', '0');
+  setElementFocus(element);
 
   let keydown = event => {
     if (event.which === TAB) {
-      const tabables = getTabableElements(element);
-      const activeElementPosition = tabables.indexOf(document.activeElement) + 1;
+      event.preventDefault();
 
-      // Handle Tab at end of element
-      if (activeElementPosition === tabables.length) {
-        event.preventDefault();
-        const element = tabables[0];
-
-        if (element) {
-          element.focus();
-        }
-      }
-
-      // Handle Shift + Tab at start of element
-      if (activeElementPosition === 1 && event.shiftKey) {
-        event.preventDefault();
-        const element = tabables.pop();
-
-        if (element) {
-          element.focus();
-        }
+      if (event.shiftKey) {
+        focusPreviousElement({ scope: element });
+      } else {
+        focusNextElement({ scope: element });
       }
     }
   };
@@ -47,3 +32,19 @@ export default makeFunctionalModifier(element => {
     }
   };
 });
+
+/**
+ * Sets the focus to an element and ensures the window does not scroll
+ * while doing so.
+ *
+ * @param {HTMLElement} element - The element to focus
+ */
+let setElementFocus = function(element) {
+  element.setAttribute('tabindex', '0');
+
+  let x = window.scrollX,
+    y = window.scrollY;
+
+  element.focus();
+  window.scrollTo(x, y);
+};

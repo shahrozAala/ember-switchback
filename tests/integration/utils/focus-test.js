@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
-import getTabableElements from '@outdoorsyco/ember-switchback/utils/get-tabable-elements';
+import { getTabableElements } from '@outdoorsyco/ember-switchback/utils/focus';
 import hbs from 'htmlbars-inline-precompile';
 
 module('Integration | Component | Button', function(hooks) {

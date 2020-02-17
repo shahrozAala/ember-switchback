@@ -1,0 +1,14 @@
+<Dropdown as |dd|>
+  {{yield (hash
+    open=dd.open
+    Button=(component "menu-button/button"
+      open=dd.open
+      isOpen=dd.isOpen
+      menuId=this.menuId)
+    Options=(component "menu-button/options"
+      options=@options
+      menuId=this.menuId
+      Container=dd.Container)
+    Option=(component "menu-button/option")
+  )}}
+</Dropdown>

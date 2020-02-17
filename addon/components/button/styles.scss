@@ -27,6 +27,7 @@ button.Button {
   align-self: start;
   justify-self: left;
   vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
 
   /* Override for outdoorsy-dashboard */
   &:hover {

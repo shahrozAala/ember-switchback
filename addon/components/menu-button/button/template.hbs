@@ -1,0 +1,13 @@
+<Button
+  @variant={{@variant}}
+  @size={{@size}}
+  @disabled={{@disabled}}
+  aria-haspopup="menu"
+  aria-expanded={{to-string @isOpen}}
+  aria-controls={{@menuId}}
+  {{on "click" @open}}
+  ...attributes>
+
+  {{yield}}
+
+</Button>

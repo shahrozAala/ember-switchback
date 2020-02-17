@@ -1,0 +1,12 @@
+@value white100, gray200 from "@outdoorsyco/ember-switchback/styles/color";
+@value raisedGray500 from "@outdoorsyco/ember-switchback/styles/shadow";
+
+.Popup {
+  position: absolute;
+  z-index: 100;
+  background: white100;
+  border: solid 1px gray200;
+  box-shadow: raisedGray500;
+  border-radius: 0.5rem;
+  outline: none;
+}

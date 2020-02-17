@@ -10,8 +10,7 @@ import fade from 'ember-animated/transitions/fade';
 import scaleAndFade from '@outdoorsyco/ember-switchback/transitions/scale-and-fade';
 import { assert, warn } from '@ember/debug';
 import { getOwner } from '@ember/application';
-
-const ESC = 27;
+import { ESC } from '@outdoorsyco/ember-switchback/utils/key-codes';
 
 /**
  * A modal dialog.

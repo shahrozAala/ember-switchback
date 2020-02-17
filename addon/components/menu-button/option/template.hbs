@@ -1,0 +1,12 @@
+<div
+  local-class="option"
+  role="menuitem"
+  tabindex="0"
+  ...attributes
+  {{on "mouseenter" this.focus}}
+  {{on "mouseleave" this.blur}}
+  {{on "keydown" this.onKeyDown}}>
+
+  {{yield}}
+
+</div>

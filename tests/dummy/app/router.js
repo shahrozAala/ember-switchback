@@ -38,6 +38,7 @@ Router.map(function() {
 
     this.route('buttons', function() {
       this.route('button');
+      this.route('menu-button');
     });
 
     this.route('forms', function() {
@@ -58,6 +59,9 @@ Router.map(function() {
     this.route('modals', function() {
       this.route('modal');
       this.route('prompts');
+      this.route('popup');
+      this.route('slideup');
+      this.route('dropdown');
       this.route('layout-default');
       this.route('layout-inform');
       this.route('layout-question');

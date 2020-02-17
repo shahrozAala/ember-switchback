@@ -1,0 +1,26 @@
+{{#ember-wormhole to="switchback-modals"}}
+  <div
+    {{swipe-down-to-dismiss
+      targetElementId=(or @id "slideup")
+      onDismiss=@onDismiss}}>
+
+    {{#animated-if @show use=this.slideupTransition duration=200}}
+      <div
+        id={{or @id "slideup"}}
+        local-class="Slideup"
+        {{trap-focus}}
+        {{on-click-outside @onDismiss}}
+        ...attributes>
+        {{yield (hash
+          close=@onDismiss
+          )}}
+      </div>
+    {{/animated-if}}
+
+    {{#animated-if @show use=this.overlayTransition duration=200}}
+      <div
+        local-class="overlay"
+        data-test-overlay></div>
+    {{/animated-if}}
+  </div>
+{{/ember-wormhole}}

@@ -1,0 +1,14 @@
+@value red100, red600 from "@outdoorsyco/ember-switchback/styles/color";
+
+.new {
+  text-transform: uppercase;
+  color: red600;
+  background: red100;
+  letter-spacing: 0.5px;
+  border-radius: 0.25rem;
+  padding: 0 0.25rem;
+  float: right;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}

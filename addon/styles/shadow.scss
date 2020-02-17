@@ -17,6 +17,8 @@
 @value raisedGray400: 0 10px 15px -3px hsla(207, 6%, 23%, 0.1), 0 4px 6px -2px hsla(207, 6%, 23%, 0.05);
 @value raisedGray500: 0 15px 25px -5px hsla(207, 6%, 23%, 0.1), 0 10px 10px -5px hsla(207, 6%, 23%, 0.04);
 @value raisedGray600: 0 15px 35px -7px hsla(207, 6%, 23%, 0.25);
+
+@value negativeGray500: 0 -15px 25px -5px hsla(207, 6%, 23%, 0.1), 0 -10px 10px -5px hsla(207, 6%, 23%, 0.04);
 /* stylelint-enable */
 
 @value focusedShadow100: 0px 0px 0px 2px color-mod(green500 a(20%));

@@ -1,0 +1,22 @@
+<@Container
+  @id={{@menuId}}
+  local-class="options"
+  role="menu"
+  ...attributes
+  {{on "keydown" this.onKeyDown}} as |w|>
+  {{#each @options as |option|}}
+    {{yield option w.close}}
+  {{/each}}
+
+  {{#if (eq this.switchback.layout "mobile")}}
+    <div {{style
+      padding="x-1"
+      margin="top-1"}}>
+      <Button
+        @width="full"
+        {{on "click" w.close}}>
+        {{this.switchback.labelForCancel}}
+      </Button>
+    </div>
+  {{/if}}
+</@Container>

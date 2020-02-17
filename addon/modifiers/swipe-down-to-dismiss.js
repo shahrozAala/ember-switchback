@@ -1,0 +1,130 @@
+import Modifier from 'ember-modifier';
+import { action } from '@ember/object';
+import { next } from '@ember/runloop';
+
+export const REM_MULTIPLIER = parseInt(getComputedStyle(document.body).fontSize);
+
+/**
+ * Calls an action if the user swipes to dismiss the element.
+ * It assigns css variables to the element to allow for style
+ * to match the movement of the user's swipe.
+ *
+ * TODO: Support velocity swipes
+ */
+export default class SwipeDownToDismissModifier extends Modifier {
+  /**
+   * Initial touch position when user started swiping
+   */
+  yStart;
+
+  /**
+   * Distance the user moved their finger
+   */
+  offset;
+
+  get targetElement() {
+    return document.getElementById(this.args.named.targetElementId);
+  }
+
+  get targetElementHeight() {
+    return this.targetElement.getBoundingClientRect().height;
+  }
+
+  get percentageSwiped() {
+    return (this.offset / this.targetElementHeight) * 100;
+  }
+
+  didReceiveArguments() {
+    this.removeEventListener();
+    this.addEventListener();
+  }
+
+  willRemove() {
+    this.removeEventListener();
+  }
+
+  addEventListener() {
+    this.element.addEventListener('touchmove', this.onTouchMove);
+    this.element.addEventListener('touchend', this.onTouchEnd);
+  }
+
+  removeEventListener() {
+    this.element.removeEventListener('touchmove', this.onTouchMove);
+    this.element.addEventListener('touchend', this.onTouchEnd);
+  }
+
+  /**
+   * Called when the users performs a swipe movement. Keeps track of
+   * how far the user has swiped and stores it in a css variable for
+   * use by child elements.
+   *
+   * @param {object} event - Touchmove event
+   */
+  @action
+  onTouchMove(event) {
+    event.preventDefault();
+    let yPosition = event.touches[0].clientY;
+
+    if (!this.yStart) {
+      this.yStart = yPosition;
+    } else {
+      this.updateOffset(this.yStart, yPosition);
+      this.updateCss();
+    }
+  }
+
+  /**
+   * Called when the swipe ends and is responsible for deciding if this
+   * swipe should be considered a dismissal.
+   */
+  @action
+  onTouchEnd() {
+    if (this.percentageSwiped > 30) {
+      this.args.named.onDismiss();
+    }
+
+    let element = this.element;
+
+    /**
+     * We need to schedule the clearing of the css properties so
+     * ember-animated has a chance to start animating out else
+     * there will be a flash as the element moves back to its original
+     * position before animating down.
+     */
+    next(this, () => {
+      element.style.setProperty('--swipe-distance-completed', null);
+      element.style.setProperty('--swipe-distance-remaining', null);
+    });
+
+    this.yStart = null;
+  }
+
+  /**
+   * Sets a css variable so child elements can use this to position
+   * elements as the swipe moves.
+   *
+   * @param {boolean} options.clear - If the css variable should be removed
+   */
+  updateCss({ clear } = {}) {
+    if (clear) {
+      this.element.style.setProperty('--swipe-distance-completed', null);
+      this.element.style.setProperty('--swipe-distance-remaining', null);
+      return;
+    }
+
+    this.element.style.setProperty('--swipe-distance-completed', `${this.percentageSwiped}`);
+    this.element.style.setProperty('--swipe-distance-remaining', `${100 - this.percentageSwiped}`);
+  }
+
+  /**
+   * Calculates what the offset should be given the swipe distance
+   * that will dismiss the element.
+   *
+   * @param {number} start - Start Y position
+   * @param {number} stop - Stop Y position
+   */
+  updateOffset(start, stop) {
+    let offset = (start - stop) * -1;
+    this.offset = Math.max(offset, 0);
+  }
+}

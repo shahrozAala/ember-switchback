@@ -11,7 +11,7 @@ export default makeFunctionalModifier((element, [action]) => {
   assert('You must pass an action to `on-click-outside`', typeof action === 'function');
 
   let onClick = event => {
-    !element.contains(event.target) ? action() : '';
+    !element.contains(event.target) ? action(event) : '';
   };
 
   document.body.addEventListener('click', onClick, true);

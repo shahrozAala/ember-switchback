@@ -1,0 +1,22 @@
+{{#ember-wormhole to="switchback-modals"}}
+  <div>
+    {{#animated-if @show use=this.transition duration=200}}
+      {{! template-lint-disable no-invalid-interactive }}
+      <div
+        id={{@id}}
+        local-class="Popup"
+        {{on "keydown" this.onKeyDown}}
+        {{trap-focus}}
+        {{on-click-outside this.dismiss}}
+        {{position-relative-to @relativeTo
+          align=(or @align "right")
+          offset=(hash top="4")}}
+        ...attributes>
+        {{yield (hash
+          close=this.dismiss
+          )}}
+      </div>
+      {{! template-lint-enable no-invalid-interactive }}
+    {{/animated-if}}
+  </div>
+{{/ember-wormhole}}

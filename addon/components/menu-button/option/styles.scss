@@ -1,0 +1,51 @@
+@value sm from "@outdoorsyco/ember-switchback/styles/breakpoints";
+@value gray100, gray600, gray900, white100 from "@outdoorsyco/ember-switchback/styles/color";
+@value brand100, brand500, brand700 from "theme";
+
+.option {
+  display: grid;
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: left;
+  font-style: normal;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  height: calc(2.5rem - 2px);
+  line-height: calc(2.5rem - 2px);
+  padding: 0 2rem 0 0.75rem;
+  grid-gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  -webkit-tap-highlight-color: gray100;
+
+  svg {
+    color: gray600;
+    fill: gray600;
+    width: 1.25em;
+    height: 1.25em;
+    vertical-align: middle; /* IE11 */
+  }
+
+  &:focus {
+    background: gray100;
+  }
+}
+
+@media (max-width: sm) {
+  .option {
+    height: calc(3rem - 2px);
+    line-height: calc(3rem - 2px);
+    padding: 0 2rem 0 1.5rem;
+    grid-gap: 1rem;
+
+    &:active,
+    &:focus {
+      background: gray100;
+    }
+  }
+}

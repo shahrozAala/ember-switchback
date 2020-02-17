@@ -1,0 +1,13 @@
+{{yield (hash
+  open=this.open
+  isOpen=this.isOpen
+  Container=(if (eq this.switchback.layout "desktop")
+    (component "popup"
+      align=@align
+      show=this.isOpen
+      relativeTo=this.targetElement
+      onDismiss=this.close)
+    (component "slideup"
+      show=this.isOpen
+      onDismiss=this.close))
+    )}}
