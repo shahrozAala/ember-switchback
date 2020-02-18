@@ -37,3 +37,17 @@
     display: none;
   }
 }
+
+/**
+ * Variant: checks
+ */
+ .List[data-variant=checks] {
+  list-style: none;
+
+  li {
+    padding-left: 1.75rem;
+    background: no-repeat url("/@outdoorsyco/ember-switchback/images/check.svg");
+    background-position: 0.25rem 0.25rem;
+    background-size: 1rem;
+  }
+}

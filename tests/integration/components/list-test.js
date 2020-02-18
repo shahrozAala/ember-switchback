@@ -21,6 +21,12 @@ module('Integration | Component | list', function(hooks) {
         <l.Item>Item</l.Item>
         <l.Item>Item</l.Item>
       </List>
+
+      <List {{style margin="all-1"}} @variant="checks" as |l|>
+        <l.Item>Item</l.Item>
+        <l.Item>Item</l.Item>
+        <l.Item>Item</l.Item>
+      </List>
     `);
 
     assert.ok(true, 'Percy screenshot taken.');
