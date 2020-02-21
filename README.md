@@ -31,3 +31,21 @@ See https://github.com/prettier/prettier-vscode/issues/323
 ### Beta feature
 
 You can do a `ember-deploy-production` at any time on a branch to deploy a version of the docs to production. The branch name will show up as a version you can select.
+
+### Debugging the Build
+
+#### In vscode 
+Open up **Preferences > Settings** and in the search box type in "node debug". Under the Extensions tab there should be one extension titled "Node debug". From here, click the first box: **Debug > Node: Auto Attach** and set the drop down to "on".
+
+Add a breakpoint in the index.js file. 
+
+In the vscode terminal run
+
+```
+node --inspect node_modules/ember-cli/bin/ember build
+```
+
+Running the broccoli debug will give you debug information at built time also.
+```
+  BROCCOLI_DEBUG=ember-switchback:* ember build
+```

@@ -6,6 +6,9 @@ const autoprefixer = require('autoprefixer');
 const postcssColorMod = require('postcss-color-mod-function');
 const defaultOptions = require('./config/switchback');
 
+const BroccoliDebug = require('broccoli-debug');
+const debugTree = BroccoliDebug.buildDebugCallback(`ember-switchback:${this.name}`);
+
 /*
  * Finds the host given an addon's context by climbing
  * up the parent/app hierarchy.
@@ -98,6 +101,10 @@ module.exports = {
       content,
     );
 
-    return mergeTrees([registerVersionTree]);
+    return debugTree(mergeTrees([registerVersionTree]), 'tree-for-vendor');
+  },
+
+  treeForStyles(tree) {
+    return debugTree(mergeTrees([tree]), 'tree-for-styles');
   },
 };
