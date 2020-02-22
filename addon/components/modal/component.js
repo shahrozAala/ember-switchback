@@ -138,7 +138,7 @@ export default class Modal extends Component {
     );
 
     // Only make page scrollable if no other modals are visible
-    if (document.getElementById('switchback-modals').children.length === 1) {
+    if (document.querySelectorAll('#switchback-modals [data-modal]').length === 1) {
       document.body.style.overflow = '';
     }
   }
