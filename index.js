@@ -64,12 +64,6 @@ module.exports = {
     let hostApp = findHost(this);
     let parentOptions = (hostApp.options && hostApp.options['ember-switchback']) || {};
 
-    if (parentOptions.includeSentinel) {
-      this.options.cssModules.headerModules.push(
-        '@outdoorsyco/ember-switchback/styles/fonts/sentinel',
-      );
-    }
-
     if (parentOptions.virtualModules && parentOptions.virtualModules.theme) {
       this.options.cssModules.virtualModules.theme = Object.assign(
         {},

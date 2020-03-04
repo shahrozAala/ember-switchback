@@ -42,15 +42,3 @@ cssModules: {
     }
   }
 ```
-
-The font stack for levels 800 to 900 makes use of a custom font called Sentinel:
-
-`Sentinel, Georgia, Cambria, Times New Roman, Times, serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;`
-
-Sentinel is **not** loaded by default and needs to be manually enabled. You can tell switchback to load the Sentinel font files via the the consuming app's `ember-cli-build.js`:
-
-```js
-'ember-switchback': {
-  includeSentinel: true
-}
-```

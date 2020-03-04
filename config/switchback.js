@@ -3,8 +3,6 @@
 const theme = {
   fontFamily:
     '-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;',
-  brandedFontFamily:
-    'Sentinel, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;',
   contentBackground: 'hsl(0, 0%, 100%)',
   brand100: 'hsl(100, 63%, 92%)',
   brand200: 'hsl(103, 54%, 83%)',

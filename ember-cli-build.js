@@ -4,10 +4,7 @@ const EmberAddon = require('ember-cli/lib/broccoli/ember-addon');
 
 module.exports = function(defaults) {
   let app = new EmberAddon(defaults, {
-    'ember-switchback': {
-      includeSentinel: true,
-    },
-    'snippetSearchPaths': ['tests/dummy/app', 'addon-test-support'],
+    snippetSearchPaths: ['tests/dummy/app', 'addon-test-support'],
   });
 
   /*
