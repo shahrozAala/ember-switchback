@@ -96,7 +96,7 @@
     "install": "^0.13.0",
     "loader.js": "^4.7.0",
     "prettier": "^1.19.1",
-    "qunit-dom": "^1.0.0",
+    "qunit-dom": "^1.1.0",
     "sass": "^1.26.2",
     "stylelint": "^13.0.0",
     "stylelint-scss": "^3.14.2"
