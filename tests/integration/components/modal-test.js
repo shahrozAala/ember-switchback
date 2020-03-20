@@ -10,6 +10,7 @@ module('Integration | Component | Modal', function(hooks) {
 
   test('Percy and a11y', async function(assert) {
     await render(hbs`
+      <Switchback />
       <Modal {{style padding="all-1.5"}} @maxWidth="30" as |m|>
         <Layout::Modal::Default @modal={{m}} as |l|>
           <l.Heading {{style margin="bottom-0.5 right-2"}}>
@@ -50,6 +51,7 @@ module('Integration | Component | Modal', function(hooks) {
     });
 
     await render(hbs`
+      <Switchback />
       <Modal @onClose={{action onClose}}>
         content
       </Modal>
@@ -70,6 +72,7 @@ module('Integration | Component | Modal', function(hooks) {
     });
 
     await render(hbs`
+      <Switchback />
       <Modal @onClose={{action onClose}}>
         content
       </Modal>
@@ -88,6 +91,7 @@ module('Integration | Component | Modal', function(hooks) {
     });
 
     await render(hbs`
+      <Switchback />
       <Modal @onClose={{action onClose}} as |m|>
         content
         <button {{on "click" m.close}} data-test-button>Close</button>
@@ -104,6 +108,7 @@ module('Integration | Component | Modal', function(hooks) {
 
   test('closeOnEsc disables closing modal via clicking on overlay', async function(assert) {
     await render(hbs`
+      <Switchback />
       <Modal @closeOnEsc={{false}}>
         content
       </Modal>
@@ -116,6 +121,7 @@ module('Integration | Component | Modal', function(hooks) {
 
   test('Verify binding of size (fullscreen=false)', async function(assert) {
     await render(hbs`
+      <Switchback />
       <Modal @minWidth={{1}}>
         content
       </Modal>
@@ -128,6 +134,7 @@ module('Integration | Component | Modal', function(hooks) {
 
   test('Verify binding of size (fullscreen=true)', async function(assert) {
     await render(hbs`
+      <Switchback />
       <Modal @minWidth={{200}} @maxWidth={{200}}>
         <div style="width: 2000px">
           test
@@ -142,6 +149,7 @@ module('Integration | Component | Modal', function(hooks) {
 
   test('Verify tabbing wraps around', async function(assert) {
     await render(hbs`
+      <Switchback />
       <Modal>
         <button data-test-button>test</button>
         <input data-test-input />

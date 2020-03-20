@@ -4,6 +4,8 @@ import { next } from '@ember/runloop';
 
 export const REM_MULTIPLIER = parseInt(getComputedStyle(document.body).fontSize);
 
+let hasDOM = typeof document !== 'undefined';
+
 /**
  * Calls an action if the user swipes to dismiss the element.
  * It assigns css variables to the element to allow for style
@@ -35,11 +37,19 @@ export default class SwipeDownToDismissModifier extends Modifier {
   }
 
   didReceiveArguments() {
+    if (!hasDOM) {
+      return;
+    }
+
     this.removeEventListener();
     this.addEventListener();
   }
 
   willRemove() {
+    if (!hasDOM) {
+      return;
+    }
+
     this.removeEventListener();
   }
 

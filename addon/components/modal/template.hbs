@@ -3,7 +3,7 @@
     {{did-insert this.onDidInsert}}
     local-class="Modal"
     data-modal>
-    {{#animated-if this.renderModal use=this.fadeTransition duration=animationDuration}}
+    {{#animated-if this.renderModal use=this.fadeTransition duration=this.animationDuration}}
       {{! template-lint-disable no-invalid-interactive }}
       {{! This has to be a div for accessibility reasons}}
       <div
@@ -14,7 +14,7 @@
       {{! template-lint-enable no-invalid-interactive }}
     {{/animated-if}}
 
-    {{#animated-if this.renderModal use=this.scaleAndFadeTransition duration=animationDuration}}
+    {{#animated-if this.renderModal use=this.scaleAndFadeTransition duration=this.animationDuration}}
       <div
         data-test-modal
         id={{this.windowId}}

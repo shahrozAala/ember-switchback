@@ -1,5 +1,7 @@
 import { modifier } from 'ember-modifier';
 
+let hasDOM = typeof document !== 'undefined';
+
 /**
  * Positions an element relative to another element
  *
@@ -8,6 +10,10 @@ import { modifier } from 'ember-modifier';
  */
 export default modifier((element, [relativeToElement], { align = 'left', offset = {} }) => {
   let updatePosition = function() {
+    if (!hasDOM) {
+      return;
+    }
+
     if (typeof relativeToElement === 'string') {
       relativeToElement = document.querySelector(relativeToElement);
     }

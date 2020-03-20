@@ -1,5 +1,7 @@
-import makeFunctionalModifier from 'ember-functional-modifiers';
+import { modifier } from 'ember-modifier';
 import { assert } from '@ember/debug';
+
+let hasDOM = typeof document !== 'undefined';
 
 /**
  * This modifiers captures all clicks on the body and if the click is not inside
@@ -7,7 +9,11 @@ import { assert } from '@ember/debug';
  *
  * @param {HTMLElement} element - The element that must contain the click to not trigger the action
  */
-export default makeFunctionalModifier((element, [action]) => {
+export default modifier((element, [action]) => {
+  if (!hasDOM) {
+    return;
+  }
+
   assert('You must pass an action to `on-click-outside`', typeof action === 'function');
 
   let onClick = event => {
@@ -16,9 +22,7 @@ export default makeFunctionalModifier((element, [action]) => {
 
   document.body.addEventListener('click', onClick, true);
 
-  return isRemoving => {
-    if (isRemoving) {
-      document.body.removeEventListener('click', onClick, true);
-    }
+  return () => {
+    document.body.removeEventListener('click', onClick, true);
   };
 });

@@ -34,8 +34,10 @@ import { ESC } from '@outdoorsyco/ember-switchback/utils/key-codes';
  * ```
  * @public
  */
+let hasDOM = typeof document !== 'undefined';
+
 export default class Modal extends Component {
-  @tracked renderModal;
+  @tracked renderModal = !hasDOM;
 
   fadeTransition = fade;
   scaleAndFadeTransition = scaleAndFade;
@@ -54,8 +56,20 @@ export default class Modal extends Component {
   }
 
   get animationDuration() {
-    const { environment } = getOwner(this).resolveRegistration('config:environment');
-    return environment === 'test' ? 0 : 200;
+    if (!hasDOM) {
+      return 0;
+    }
+
+    let { environment } = getOwner(this).resolveRegistration('config:environment');
+
+    /**
+     * If the window is not yet in the DOM and we aren't trying to hide it then
+     * we can assume it was not rendered in fastboot.
+     */
+    let wasRenderedInFastboot =
+      Boolean(document.querySelector('[role=dialog]')) && !this.hide.isRunning;
+
+    return environment === 'test' || wasRenderedInFastboot ? 0 : 200;
   }
 
   get minWidth() {
@@ -94,6 +108,11 @@ export default class Modal extends Component {
    */
   show() {
     this.renderModal = true;
+
+    if (!hasDOM) {
+      return;
+    }
+
     this.previousFocusElement = document.activeElement;
 
     // Prevents the page from scrolling behind the modal
@@ -128,6 +147,10 @@ export default class Modal extends Component {
 
   willDestroy() {
     super.willDestroy(...arguments);
+
+    if (!hasDOM) {
+      return;
+    }
 
     warn(
       'You must close <Modal> using the yielded `close` method. You most likely used an {{if}} statement to remove the modal.',

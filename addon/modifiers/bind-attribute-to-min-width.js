@@ -1,18 +1,16 @@
-import Modifier from 'ember-class-based-modifier';
+import Modifier from 'ember-modifier';
 import ResizeObserver from 'resize-observer-polyfill';
 
-export const REM_MULTIPLIER = parseInt(getComputedStyle(document.body).fontSize);
+let hasDOM = typeof document !== 'undefined';
+
+export const REM_MULTIPLIER = hasDOM ? parseInt(getComputedStyle(document.body).fontSize) : 16;
 
 /**
  * Creates an observer that watches the element for resizes and sets a data attribute
  * to true or false based on the bounds passed in.
  */
 export default class ScrollPositionModifier extends Modifier {
-  resizeObserver = new ResizeObserver(() => {
-    requestAnimationFrame(() => {
-      this.updateAttribute();
-    });
-  });
+  resizeObserver;
 
   get attribute() {
     return this.args.named.attribute;
@@ -32,8 +30,8 @@ export default class ScrollPositionModifier extends Modifier {
       return null;
     }
 
-    const computedStyles = getComputedStyle(this.element);
-    const xMargin = parseInt(computedStyles.marginLeft) + parseInt(computedStyles.marginRight);
+    let computedStyles = getComputedStyle(this.element);
+    let xMargin = parseInt(computedStyles.marginLeft) + parseInt(computedStyles.marginRight);
     return this.lowerBound + Math.ceil(xMargin / REM_MULTIPLIER);
   }
 
@@ -42,8 +40,8 @@ export default class ScrollPositionModifier extends Modifier {
       return null;
     }
 
-    const computedStyles = getComputedStyle(this.element);
-    const width =
+    let computedStyles = getComputedStyle(this.element);
+    let width =
       parseInt(computedStyles.width) +
       parseInt(computedStyles.marginLeft) +
       parseInt(computedStyles.marginRight) +
@@ -53,7 +51,19 @@ export default class ScrollPositionModifier extends Modifier {
     return width;
   }
 
-  didInstall() {
+  didReceiveArguments() {
+    if (!hasDOM) {
+      return;
+    }
+
+    if (!this.resizeObserver) {
+      this.resizeObserver = new ResizeObserver(() => {
+        requestAnimationFrame(() => {
+          this.updateAttribute();
+        });
+      });
+    }
+
     /**
      * We need to update the data attribute as soon as possible so it is updated
      * before any animations are done playing else there may be a pop. We also need
@@ -66,6 +76,10 @@ export default class ScrollPositionModifier extends Modifier {
   }
 
   willRemove() {
+    if (!hasDOM) {
+      return;
+    }
+
     this.resizeObserver.unobserve(this.element);
   }
 
@@ -76,13 +90,13 @@ export default class ScrollPositionModifier extends Modifier {
    * it to get reset to false.
    */
   updateAttribute() {
-    if (!this.element) {
+    if (!hasDOM || !this.element) {
       return;
     }
 
-    const windowWidth = window.innerWidth;
-    const width = this.outerWidth;
-    const upperBound = this.upperBound;
+    let windowWidth = window.innerWidth;
+    let width = this.outerWidth;
+    let upperBound = this.upperBound;
 
     if (width >= windowWidth && width < this.lowerBound * REM_MULTIPLIER) {
       this.element.setAttribute(this.attribute, 'true');

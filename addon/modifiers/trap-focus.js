@@ -1,6 +1,8 @@
-import makeFunctionalModifier from 'ember-functional-modifiers';
+import { modifier } from 'ember-modifier';
 import { TAB } from '@outdoorsyco/ember-switchback/utils/key-codes';
 import { focusNextElement, focusPreviousElement } from '@outdoorsyco/ember-switchback/utils/focus';
+
+let hasDOM = typeof document !== 'undefined';
 
 /**
  * This modifiers ensures that the focus cannot leave the element it
@@ -9,7 +11,11 @@ import { focusNextElement, focusPreviousElement } from '@outdoorsyco/ember-switc
  *
  * @param {HTMLElement} element - The element to constrain focus to
  */
-export default makeFunctionalModifier(element => {
+export default modifier(element => {
+  if (!hasDOM) {
+    return;
+  }
+
   setElementFocus(element);
 
   let keydown = event => {
@@ -26,10 +32,8 @@ export default makeFunctionalModifier(element => {
 
   element.addEventListener('keydown', keydown);
 
-  return isRemoving => {
-    if (isRemoving) {
-      element.removeEventListener('keydown', keydown);
-    }
+  return () => {
+    element.removeEventListener('keydown', keydown);
   };
 });
 
