@@ -1,8 +1,9 @@
 @value green600 from "@outdoorsyco/ember-switchback/styles/color";
 
 :root {
- --brand-primary: green600;
+  --brand-primary: green600;
 }
 
 @import "hero";
 @import "ember-power-select";
+@import "ember-switchback";

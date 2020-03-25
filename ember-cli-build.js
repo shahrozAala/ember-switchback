@@ -4,6 +4,14 @@ const EmberAddon = require('ember-cli/lib/broccoli/ember-addon');
 
 module.exports = function(defaults) {
   let app = new EmberAddon(defaults, {
+    cssModules: {
+      intermediateOutputPath: 'app/styles/app.scss',
+      extension: 'scss',
+      postcssOptions: {
+        syntax: require('postcss-scss'),
+      },
+    },
+
     snippetSearchPaths: ['tests/dummy/app', 'addon-test-support'],
   });
 

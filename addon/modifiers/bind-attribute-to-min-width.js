@@ -72,6 +72,7 @@ export default class ScrollPositionModifier extends Modifier {
      */
     this.updateAttribute();
 
+    this.resizeObserver.unobserve(this.element);
     this.resizeObserver.observe(this.element);
   }
 

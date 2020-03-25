@@ -1,0 +1,10 @@
+@value white100, gray100 from "@outdoorsyco/ember-switchback/styles/color";
+
+.shadow-docs :global(.docs-p-4) {
+  background: gray100;
+}
+
+.shadow-docs :global(.docs-p-4) div {
+  background: white100;
+  padding: 2rem;
+}

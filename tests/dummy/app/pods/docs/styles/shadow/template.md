@@ -6,4 +6,4 @@ Add a shadow of an element.
 
 Can be any {{link-to "value" "docs.scales.shadows"}} from the shadow scale.
 
-{{docs/styles/shadow/value-shodow}}
+{{docs/styles/shadow/value-shadow}}

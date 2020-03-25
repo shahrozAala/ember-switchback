@@ -92,6 +92,12 @@
   }
 
   :global(.ember-power-select-status-icon) {
+    position: absolute;
+    display: inline-block;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    right: 5px;
     width: 1.75rem;
     height: 100%;
     border: none;
@@ -106,6 +112,7 @@
   }
 
   :global(.ember-power-select-placeholder) {
+    color: gray600;
     display: block;
     margin: 0;
     align-self: center;
@@ -114,6 +121,9 @@
 
 :global(#switchback-select) {
   :global(.ember-basic-dropdown-content) {
+    position: absolute;
+    width: auto;
+    background-color: hsl(0, 100%, 100%);
     border-radius: 0.5rem;
     margin: 0.5rem 0;
     border: solid 1px gray200;
@@ -136,8 +146,13 @@
     animation: hideWindow 0.4s;
   }
 
-  :global(.ember-power-select-options) {
+  :global(.ember-power-select-options[role=listbox]) {
+    overflow-y: auto;
     overscroll-behavior: contain;
+    padding: 0;
+    margin: 0;
+    -webkit-overflow-scrolling: touch;
+    max-height: 12.25em;
   }
 
   :global(.ember-power-select-option) {

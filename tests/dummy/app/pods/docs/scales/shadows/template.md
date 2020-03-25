@@ -15,7 +15,7 @@ Similar to colors, there is a palette of nine shadows going from small to large.
     {{#each set as |shadow index|}}
       <div
         local-class="swatch"
-        style="box-shadow: {{shadow.boxShadow}}">
+        style="box-shadow: {{shadow.boxShadow}};">
         {{shadow.level}}
       </div>
     {{/each}}
