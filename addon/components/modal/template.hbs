@@ -1,8 +1,7 @@
 {{#ember-wormhole to="switchback-modals"}}
   <div
     {{did-insert this.onDidInsert}}
-    local-class="Modal"
-    data-modal>
+    local-class="Modal">
     {{#animated-if this.renderModal use=this.fadeTransition duration=this.animationDuration}}
       {{! template-lint-disable no-invalid-interactive }}
       {{! This has to be a div for accessibility reasons}}

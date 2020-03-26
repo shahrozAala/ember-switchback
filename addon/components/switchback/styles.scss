@@ -1,0 +1,11 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+:global(#switchback-modals) {
+  position: relative;
+  z-index: 10000 /* Needs to be higher than addon-docs */;
+}
+
+:global(#switchback-slideups) {
+  position: relative;
+  z-index: 10000 /* Needs to be higher than addon-docs */;
+}
+/* stylelint-enable selector-pseudo-class-no-unknown */

@@ -1,12 +1,5 @@
 @value raisedShadow600 from "@outdoorsyco/ember-switchback/styles/shadow";
 
-/* stylelint-disable selector-pseudo-class-no-unknown */
-:global(#switchback-modals) {
-  position: relative;
-  z-index: 10000 /* Needs to be higher than addon-docs */;
-}
-/* stylelint-enable selector-pseudo-class-no-unknown */
-
 .Modal {
   width: 100vw;
   height: 100vh;
