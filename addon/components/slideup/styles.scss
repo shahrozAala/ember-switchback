@@ -34,6 +34,11 @@
   }
 }
 
+.content {
+  overflow: auto;
+  max-height: calc((var(--vh, 1vh) * 100) - 2rem);
+}
+
 .overlay {
   position: fixed;
   top: 0;

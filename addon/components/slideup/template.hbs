@@ -9,11 +9,16 @@
         id={{or @id "slideup"}}
         local-class="Slideup"
         {{trap-focus}}
-        {{on-click-outside @onDismiss}}
-        ...attributes>
-        {{yield (hash
-          close=@onDismiss
-          )}}
+        {{on-click-outside @onDismiss}}>
+        <div
+          local-class="content"
+          ...attributes>
+
+          {{yield (hash
+            close=@onDismiss
+            )}}
+
+        </div>
       </div>
     {{/animated-if}}
 
