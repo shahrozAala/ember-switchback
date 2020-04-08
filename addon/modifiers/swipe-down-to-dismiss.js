@@ -17,12 +17,18 @@ export default class SwipeDownToDismissModifier extends Modifier {
   /**
    * Initial touch position when user started swiping
    */
-  yStart;
+  yStart = null;
 
   /**
    * Distance the user moved their finger
    */
   offset;
+
+  /**
+   * I this swipe is scrolling the container and thus should not
+   * be able to dismiss the Slideup
+   */
+  isScrollingContainer = false;
 
   get targetElement() {
     return document.getElementById(this.args.named.targetElementId);
@@ -72,15 +78,40 @@ export default class SwipeDownToDismissModifier extends Modifier {
    */
   @action
   onTouchMove(event) {
-    event.preventDefault();
+    if (this.isScrollingContainer) {
+      return;
+    }
+
     let yPosition = event.touches[0].clientY;
 
+    /**
+     * First touch remember Y position for where the user put
+     * their finder down.
+     */
     if (!this.yStart) {
       this.yStart = yPosition;
-    } else {
-      this.updateOffset(this.yStart, yPosition);
-      this.updateCss();
+      return;
     }
+
+    /**
+     * If the user is trying to scroll the scroll area we abort
+     */
+    let scrollArea = event.target.closest('[data-slideup-scroll-area]');
+    let canScrollUp = scrollArea && scrollArea.scrollTop > 0;
+    let isScrollingDown = yPosition <= this.yStart;
+
+    if (canScrollUp || isScrollingDown) {
+      this.isScrollingContainer = true;
+      return;
+    }
+
+    /**
+     * Second touch, ie. on drag
+     */
+    event.preventDefault();
+
+    this.updateOffset(this.yStart, yPosition);
+    this.updateCss();
   }
 
   /**
@@ -107,6 +138,8 @@ export default class SwipeDownToDismissModifier extends Modifier {
     });
 
     this.yStart = null;
+    this.offset = null;
+    this.isScrollingContainer = false;
   }
 
   /**

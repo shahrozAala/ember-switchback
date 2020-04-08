@@ -16,7 +16,7 @@
   border-top: solid 1px gray200;
   border-top-left-radius: 0.5rem;
   border-top-right-radius: 0.5rem;
-  transform: translateY(calc(var(--swipe-distance-completed, 1) * 1%));
+  transform: translateY(calc(var(--swipe-distance-completed, 0) * 1%));
   transition: transform 0.2s;
   outline: none;
   user-select: none;
@@ -36,7 +36,8 @@
 
 .content {
   overflow: auto;
-  max-height: calc((var(--vh, 1vh) * 100) - 2rem);
+  max-height: calc((var(--vh, 1vh) * 100) - 4rem);
+  -webkit-overflow-scrolling: touch;
 }
 
 .overlay {
