@@ -32,3 +32,10 @@ Utility argument. Adds margin to the component. See the {{link-to "grid" "docs.s
 `{number} '1 - 5'`
 
 You rating you wish to show. Can be any number between 1 and 5 with as many decimal places as you want, but will get rounded to the nearest half value.
+
+### size
+`{string} 'small | medium'`
+
+Size of the stars. Defaults to small.
+
+{{docs/utility/rating/argument-size}}

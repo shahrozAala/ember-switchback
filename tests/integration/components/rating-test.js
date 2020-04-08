@@ -50,6 +50,60 @@ module('Integration | Component | rating', function(hooks) {
         <Rating
           @rating={{5}}
           @count={{20}} />
+
+        <Heading {{style margin="top-2 bottom-1"}}>
+          Medium Size
+        </Heading>
+
+        <Rating
+          @size="medium"
+          @rating={{0}}
+          @count={{20}} />
+
+        <Rating
+          @size="medium"
+          @rating={{0.5}}
+          @count={{20}} />
+
+        <Rating
+          @size="medium"
+          @rating={{1}}
+          @count={{20}} />
+
+        <Rating
+          @size="medium"
+          @rating={{1.5}}
+          @count={{20}} />
+
+        <Rating
+          @size="medium"
+          @rating={{1.9}}
+          @count={{20}} />
+
+        <Rating
+          @size="medium"
+          @rating={{2.4}}
+          @count={{20}} />
+
+        <Rating
+          @size="medium"
+          @rating={{3}}
+          @count={{20}} />
+
+        <Rating
+          @size="medium"
+          @rating={{3.499}}
+          @count={{20}} />
+
+        <Rating
+          @size="medium"
+          @rating={{4.5}}
+          @count={{20}} />
+
+        <Rating
+          @size="medium"
+          @rating={{5}}
+          @count={{20}} />
       </Frame>
     `);
 

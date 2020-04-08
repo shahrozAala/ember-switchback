@@ -1,0 +1,17 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="rating-argument-size.hbs"}}
+    <Rating
+      {{style margin="all-1"}}
+      @size="small"
+      @rating={{4}}
+      @count={{17}} />
+
+    <Rating
+      {{style margin="all-1"}}
+      @size="medium"
+      @rating={{3.5}}
+      @count={{9}} />
+  {{/demo.example}}
+
+  {{demo.snippet "rating-argument-size.hbs"}}
+{{/docs-demo}}
