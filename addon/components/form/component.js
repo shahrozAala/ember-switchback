@@ -56,7 +56,9 @@ export default class Form extends Component {
     @param {component} child A child input component to unregister
   */
   unregisterInput(child) {
-    this.inputRegistry = A([...this.inputRegistry]).removeObject(child);
+    next(() => {
+      this.inputRegistry = A([...this.inputRegistry]).removeObject(child);
+    });
   }
 
   /**
