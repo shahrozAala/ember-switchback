@@ -2,7 +2,7 @@ import { module, test } from 'qunit';
 import { percySnapshot } from 'ember-percy';
 import hbs from 'htmlbars-inline-precompile';
 import { setupRenderingTest } from 'ember-qunit';
-import { render, click, waitFor, settled } from '@ember/test-helpers';
+import { render, click, waitFor } from '@ember/test-helpers';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import { setupAnimationTest } from 'ember-animated/test-support';
 
@@ -310,7 +310,6 @@ module('Integration | Component | Form', function(hooks) {
 
     this.set('showInput', false);
 
-    await settled();
     await click('[data-submit-button]');
 
     assert.dom('[data-test-form-error]').hasText('Error saving form');

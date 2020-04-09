@@ -46,9 +46,7 @@ export default class Form extends Component {
    * @param {component} child - A child input component to register
    */
   registerInput(child) {
-    next(() => {
-      this.inputRegistry = [...this.inputRegistry, child];
-    });
+    this.inputRegistry = [...this.inputRegistry, child];
   }
 
   /**
@@ -56,9 +54,7 @@ export default class Form extends Component {
     @param {component} child A child input component to unregister
   */
   unregisterInput(child) {
-    next(() => {
-      this.inputRegistry = A([...this.inputRegistry]).removeObject(child);
-    });
+    this.inputRegistry = A([...this.inputRegistry]).removeObject(child);
   }
 
   /**
