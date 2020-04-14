@@ -323,6 +323,8 @@ button.Button {
 @value insetShadow100, raisedGray100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
 .Button[data-variant=brand-secondary] {
+  --button-loading-background: contentBackground;
+
   color: brand600;
   background: brand500;
   box-shadow: raisedGray100;
@@ -357,6 +359,7 @@ button.Button {
   /* Loading */
   &[data-loading=true] .loading {
     background: contentBackground;
+    background: var(--button-loading-background);
   }
 }
 
