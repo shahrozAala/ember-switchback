@@ -73,6 +73,7 @@ Router.map(function() {
     });
 
     this.route('utility', function() {
+      this.route('badge');
       this.route('close');
       this.route('like');
       this.route('loading');
