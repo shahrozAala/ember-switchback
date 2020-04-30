@@ -1,36 +1,33 @@
-{{#ember-wormhole to="switchback-popups"}}
-  <div>
-    {{#if @show use=this.transition duration=200}}
-      {{! template-lint-disable no-invalid-interactive }}
+{{#-in-element this.popupElement}}
+  {{#if @show use=this.transition duration=200}}
+    {{! template-lint-disable no-invalid-interactive }}
+    <div
+      local-class="Popup"
+      {{tether-to @relativeTo
+        placement=(or @placement "auto")
+        strategy=(or @strategy "absolute")
+        modifiers=this.modifiers}}>
       <div
-        local-class="Popup"
-        {{tether-to @relativeTo
-          placement=(or @placement "auto")
-          strategy=(or @strategy "absolute")
-          modifiers=this.modifiers}}>
-        <div
-          local-class="content"
-          id={{@id}}
-          data-animate={{if this.dismissTask.isRunning "out" "in"}}
-          {{on "keydown" this.onKeyDown}}
-          {{trap-focus}}
-          {{on-click-outside (perform this.dismissTask)}}
-          ...attributes>
-          {{#if @enableArrow}}
-            <div
-              id={{this.arrowId}}
-              local-class="arrow-wrapper">
-              <div local-class="arrow"></div>
-            </div>
-          {{/if}}
+        local-class="content"
+        id={{@id}}
+        data-animate={{if this.dismissTask.isRunning "out" "in"}}
+        {{on "keydown" this.onKeyDown}}
+        {{trap-focus disabled=(eq @trapFocus false)}}
+        {{on-click-outside (perform this.dismissTask)}}
+        ...attributes>
+        {{#if @enableArrow}}
+          <div
+            id={{this.arrowId}}
+            local-class="arrow-wrapper">
+            <div local-class="arrow"></div>
+          </div>
+        {{/if}}
 
-          {{yield (hash
-            closeTask=this.dismissTask
-            )}}
-        </div>
+        {{yield (hash
+          closeTask=this.dismissTask
+          )}}
       </div>
-      {{! template-lint-enable no-invalid-interactive }}
-    {{/if}}
-
-  </div>
-{{/ember-wormhole}}
+    </div>
+    {{! template-lint-enable no-invalid-interactive }}
+  {{/if}}
+{{/-in-element}}

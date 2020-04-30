@@ -59,14 +59,14 @@ When set to true the Popup will be rendered.
 
 
 ### spacing
-`{number} `**`8`**`
+`{number} `**`8`**
 
 How much empty space to put between the Popup and its target.
 
 
 ## Yields
 
-### close
-`{closure-action}`
+### closeTask
+`{task}`
 
-Call this action to manually hide the Popup.
+Call this task to manually hide the Popup.

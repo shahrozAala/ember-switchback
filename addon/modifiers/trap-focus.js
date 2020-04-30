@@ -11,8 +11,8 @@ let hasDOM = typeof document !== 'undefined';
  *
  * @param {HTMLElement} element - The element to constrain focus to
  */
-export default modifier(element => {
-  if (!hasDOM) {
+export default modifier((element, args, { disabled = false }) => {
+  if (!hasDOM || disabled) {
     return;
   }
 

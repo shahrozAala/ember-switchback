@@ -59,6 +59,10 @@ export default class Popup extends Component {
     return this.args.spacing || this.args.enableArrow ? 16 : 8;
   }
 
+  get popupElement() {
+    return document.getElementById('switchback-popups');
+  }
+
   @task
   dismissTask = function*(event) {
     yield timeout(200);

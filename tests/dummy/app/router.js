@@ -62,6 +62,7 @@ Router.map(function() {
       this.route('popup');
       this.route('slideup');
       this.route('dropdown');
+      this.route('help');
       this.route('layout-default');
       this.route('layout-inform');
       this.route('layout-question');

@@ -8,7 +8,7 @@
         <div {{style padding="all-4"}}>
           Test content<br>
 
-          <Button @size="small" {{on "click" w.close}} >
+          <Button @size="small" {{on "click" (perform w.closeTask)}} >
             Close
           </Button>
         </div>
