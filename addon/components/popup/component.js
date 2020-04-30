@@ -70,6 +70,11 @@ export default class Popup extends Component {
   };
 
   @action
+  dismiss(event) {
+    this.dismissTask.perform(event);
+  }
+
+  @action
   onKeyDown(event) {
     if (event.which === ESC) {
       this.dismissTask.perform();

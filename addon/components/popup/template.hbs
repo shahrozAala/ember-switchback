@@ -1,5 +1,5 @@
-{{#-in-element this.popupElement}}
-  {{#if @show use=this.transition duration=200}}
+{{#if @show}}
+  {{#-in-element this.popupElement}}
     {{! template-lint-disable no-invalid-interactive }}
     <div
       local-class="Popup"
@@ -24,10 +24,10 @@
         {{/if}}
 
         {{yield (hash
-          closeTask=this.dismissTask
+          close=this.dismiss
           )}}
       </div>
     </div>
     {{! template-lint-enable no-invalid-interactive }}
-  {{/if}}
-{{/-in-element}}
+  {{/-in-element}}
+{{/if}}
