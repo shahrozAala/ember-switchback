@@ -73,7 +73,12 @@
     border: none;
     background: none;
     display: flex;
+    align-items: center;
     box-sizing: content-box;
+  }
+
+  :global(.ember-power-select-trigger > .ember-view) {
+    display: flex;
   }
 
   :global(.ember-power-select-trigger:focus),
