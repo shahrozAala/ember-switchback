@@ -5,6 +5,7 @@
 
   <button
     local-class="button"
+    type="button"
     data-value={{to-string @value}}
     aria-label={{if @value (or @labelLike "Save") (or @labelUnlike "Unsave")}}
     disabled={{not @onLike}}
