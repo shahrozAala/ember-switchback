@@ -1,22 +1,36 @@
 {{#ember-wormhole to="switchback-popups"}}
   <div>
-    {{#animated-if @show use=this.transition duration=200}}
+    {{#if @show use=this.transition duration=200}}
       {{! template-lint-disable no-invalid-interactive }}
       <div
-        id={{@id}}
         local-class="Popup"
-        {{on "keydown" this.onKeyDown}}
-        {{trap-focus}}
-        {{on-click-outside this.dismiss}}
-        {{position-relative-to @relativeTo
-          align=(or @align "right")
-          offset=(hash top="4")}}
-        ...attributes>
-        {{yield (hash
-          close=this.dismiss
-          )}}
+        {{tether-to @relativeTo
+          placement=(or @placement "auto")
+          strategy=(or @strategy "absolute")
+          modifiers=this.modifiers}}>
+        <div
+          local-class="content"
+          id={{@id}}
+          data-animate={{if this.dismissTask.isRunning "out" "in"}}
+          {{on "keydown" this.onKeyDown}}
+          {{trap-focus}}
+          {{on-click-outside (perform this.dismissTask)}}
+          ...attributes>
+          {{#if @enableArrow}}
+            <div
+              id={{this.arrowId}}
+              local-class="arrow-wrapper">
+              <div local-class="arrow"></div>
+            </div>
+          {{/if}}
+
+          {{yield (hash
+            closeTask=this.dismissTask
+            )}}
+        </div>
       </div>
       {{! template-lint-enable no-invalid-interactive }}
-    {{/animated-if}}
+    {{/if}}
+
   </div>
 {{/ember-wormhole}}

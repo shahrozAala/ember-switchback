@@ -66,6 +66,7 @@ button.Button {
     height: 1.1em;
     vertical-align: middle; /* IE11 */
     opacity: 0.9;
+    pointer-events: none;
   }
 }
 

@@ -1,12 +1,190 @@
-@value white100, gray200 from "@outdoorsyco/ember-switchback/styles/color";
-@value raisedGray500 from "@outdoorsyco/ember-switchback/styles/shadow";
+@value white100, gray200, gray300 from "@outdoorsyco/ember-switchback/styles/color";
+@value raisedGray400 from "@outdoorsyco/ember-switchback/styles/shadow";
 
 .Popup {
   position: absolute;
   z-index: 100;
+}
+
+.content {
   background: white100;
   border: solid 1px gray200;
-  box-shadow: raisedGray500;
+  box-shadow: raisedGray400;
   border-radius: 0.5rem;
   outline: none;
+}
+
+/** ARROW **/
+.arrow {
+  background: white100;
+}
+
+/* right side of target, left side of popup */
+.Popup[data-popper-placement=left] .arrow-wrapper {
+  right: -7px;
+  filter: drop-shadow(1px 0px 0px gray300);
+}
+
+.Popup[data-popper-placement=left] .arrow {
+  width: 8px;
+  height: 16px;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* left side of target, right side of popup */
+.Popup[data-popper-placement=right] .arrow-wrapper {
+  left: -7px;
+  filter: drop-shadow(-1px 0px 0px gray300);
+}
+
+.Popup[data-popper-placement=right] .arrow {
+  width: 8px;
+  height: 16px;
+  clip-path: polygon(100% 0, 10% 50%, 100% 100%);
+}
+
+/* bottom side of target, top side of popup */
+.Popup[data-popper-placement=top] .arrow-wrapper {
+  bottom: -7px;
+  filter: drop-shadow(0px 1px 0px gray300);
+}
+
+.Popup[data-popper-placement=top] .arrow {
+  width: 16px;
+  height: 8px;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+}
+
+/* top side of target, bottom side of popup */
+.Popup[data-popper-placement=bottom] .arrow-wrapper {
+  top: -7px;
+  filter: drop-shadow(0px -1px 0px gray300);
+}
+
+.Popup[data-popper-placement=bottom] .arrow {
+  width: 16px;
+  height: 8px;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+/** ANIMATIONS **/
+
+.Popup[data-popper-placement=left] .content[data-animate=in] {
+  animation: Popup-left-show ease-in-out 0.2s;
+}
+
+.Popup[data-popper-placement=right] .content[data-animate=in] {
+  animation: Popup-right-show ease-in-out 0.2s;
+}
+
+.Popup[data-popper-placement=top] .content[data-animate=in] {
+  animation: Popup-top-show ease-in-out 0.2s;
+}
+
+.Popup[data-popper-placement=bottom] .content[data-animate=in] {
+  animation: Popup-bottom-show ease-in-out 0.2s;
+}
+
+.Popup[data-popper-placement=left] .content[data-animate=out] {
+  animation: Popup-left-hide ease-in-out 0.2s reverse;
+}
+
+.Popup[data-popper-placement=right] .content[data-animate=out] {
+  animation: Popup-right-hide ease-in-out 0.2s reverse;
+}
+
+.Popup[data-popper-placement=top] .content[data-animate=out] {
+  animation: Popup-top-hide ease-in-out 0.2s reverse;
+}
+
+.Popup[data-popper-placement=bottom] .content[data-animate=out] {
+  animation: Popup-bottom-hide ease-out 0.2s reverse;
+}
+
+@keyframes Popup-top-show {
+  0% {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes Popup-bottom-show {
+  0% {
+    opacity: 0;
+    transform: translateY(-2rem) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes Popup-left-show {
+  0% {
+    opacity: 0;
+    transform: translateX(2rem) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes Popup-right-show {
+  0% {
+    opacity: 0;
+    transform: translateX(-2rem) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes Popup-top-hide {
+  0% {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes Popup-bottom-hide {
+  0% {
+    opacity: 0;
+    transform: translateY(-2rem) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes Popup-left-hide {
+  0% {
+    opacity: 0;
+    transform: translateX(2rem) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes Popup-right-hide {
+  0% {
+    opacity: 0;
+    transform: translateX(-2rem) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

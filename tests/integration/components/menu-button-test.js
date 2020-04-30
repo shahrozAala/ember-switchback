@@ -20,8 +20,15 @@ module('Integration | Component | Menu Button', function(hooks) {
     await render(hbs`
       <Switchback />
       <Icons />
-      <Frame @padding="all-1" @margin="all-1">
-        <Heading {{style margin="top-10"}}>Open</Heading>
+
+      <style>
+        .padding-all-12 {
+          padding: 12rem;
+        }
+      </style>
+
+      <Frame {{style padding="all-12" margin="all-1"}}>
+        <Heading>Open</Heading>
 
         <MenuButton
           @options={{this.options}}
@@ -40,7 +47,9 @@ module('Integration | Component | Menu Button', function(hooks) {
             </m.Option>
           </m.Options>
         </MenuButton>
+      </Frame>
 
+      <Frame {{style padding="all-10" margin="all-1"}}>
         <Heading {{style margin="bottom-1"}}>Default</Heading>
 
         <MenuButton

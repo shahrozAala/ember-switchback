@@ -1,10 +1,15 @@
 import Component from '@glimmer/component';
+import flip from '@popperjs/core/lib/modifiers/flip';
+import offset from '@popperjs/core/lib/modifiers/offset';
+import arrow from '@popperjs/core/lib/modifiers/arrow';
+import preventOverflow from '@popperjs/core/lib/modifiers/preventOverflow';
 import { action } from '@ember/object';
 import { tryInvoke } from '@ember/utils';
 import { ESC } from '@outdoorsyco/ember-switchback/utils/key-codes';
-import scale from '@outdoorsyco/ember-switchback/motions/scale';
-import opacity from 'ember-animated/motions/opacity';
-import { easeOut, easeIn } from 'ember-animated/easings/cosine';
+import { assert } from '@ember/debug';
+import { guidFor } from '@ember/object/internals';
+import { task } from 'ember-concurrency-decorators';
+import { timeout } from 'ember-concurrency';
 
 /**
  * Positions and shows a popup window relative to an element.
@@ -13,7 +18,7 @@ import { easeOut, easeIn } from 'ember-animated/easings/cosine';
  * <Popup
  *   @show={{this.show}}
  *   @relativeTo="#target"
- *   @align="center"
+ *   @placement="bottom"
  *   @onDismiss={{fn (mut this.show) false}}>
  *   Content
  * </Popup>
@@ -21,30 +26,49 @@ import { easeOut, easeIn } from 'ember-animated/easings/cosine';
  * @public
  */
 export default class Popup extends Component {
-  // eslint-disable-next-line require-yield
-  transition = function*({ removedSprites, insertedSprites, keptSprites, duration }) {
-    removedSprites.forEach(sprite => {
-      if (sprite.revealed) {
-        opacity(sprite, { to: 0, duration, easing: easeIn });
-        scale(sprite, { from: 1, to: 0.6, duration, easing: easeIn });
-      }
+  arrowId = `${guidFor(this)}--arrow`;
+
+  get modifiers() {
+    let offsetWithOptions = Object.assign({}, offset, {
+      options: {
+        offset: [0, this.spacing],
+      },
     });
 
-    insertedSprites.concat(keptSprites).forEach(sprite => {
-      opacity(sprite, { to: 1, duration, easing: easeOut });
-      scale(sprite, { from: 0.6, to: 1, duration, easing: easeOut });
-    });
-  };
+    let modifiers = [flip, preventOverflow, offsetWithOptions];
 
-  @action
-  dismiss(event) {
-    tryInvoke(this.args, 'onDismiss', [event]);
+    if (this.args.enableArrow) {
+      let arrowWithOptions = Object.assign({}, arrow, {
+        options: {
+          element: `#${this.arrowId}`,
+          padding: 12,
+        },
+      });
+
+      modifiers.push(arrowWithOptions);
+    }
+
+    return modifiers;
   }
+
+  get spacing() {
+    assert(
+      '<Popup /> requires @spacing to be a number',
+      !this.args.spacing || typeof this.args.spacing === 'number',
+    );
+    return this.args.spacing || this.args.enableArrow ? 16 : 8;
+  }
+
+  @task
+  dismissTask = function*(event) {
+    yield timeout(200);
+    tryInvoke(this.args, 'onDismiss', [event]);
+  };
 
   @action
   onKeyDown(event) {
     if (event.which === ESC) {
-      this.dismiss();
+      this.dismissTask.perform();
     }
   }
 }

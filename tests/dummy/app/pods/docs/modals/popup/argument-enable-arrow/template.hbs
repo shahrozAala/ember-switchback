@@ -1,0 +1,22 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="popup-argument-enable-arrow.hbs"}}
+    <Button
+      id="target2"
+      {{on "click" (fn (mut this.show) true)}}>
+      Show
+    </Button>
+
+    <Popup
+      @show={{this.show}}
+      @relativeTo="#target2"
+      @placement="right"
+      @enableArrow={{true}}
+      @onDismiss={{fn (mut this.show) false}}>
+      <div {{style padding="all-2"}}>
+        Content
+      </div>
+    </Popup>
+  {{/demo.example}}
+
+  {{demo.snippet "popup-argument-enable-arrow.hbs"}}
+{{/docs-demo}}

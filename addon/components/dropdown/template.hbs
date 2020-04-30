@@ -3,7 +3,7 @@
   isOpen=this.isOpen
   Container=(if (eq this.switchback.layout "desktop")
     (component "popup"
-      align=@align
+      placement=(or @placement "bottom-end")
       show=this.isOpen
       relativeTo=this.targetElement
       onDismiss=this.close)

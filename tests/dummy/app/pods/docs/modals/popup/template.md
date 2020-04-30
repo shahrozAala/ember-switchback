@@ -9,10 +9,12 @@ Shows a popup window attached to an element. If the window is resized the Popup 
 
 ## Arguments
 
-### align
-`{string} `**`right`**` | left | center`
+### enableArrow
+`{boolean} `**`false`**` | true`
 
-How you want to align the Popup horizontally relative to the target.
+If the popup should have an arrow pointing towards its target.
+
+{{docs/modals/popup/argument-enable-arrow}}
 
 
 ### onDismiss
@@ -20,6 +22,29 @@ How you want to align the Popup horizontally relative to the target.
 
 This action gets called after the Popup is closed.
 
+
+### placement
+`{string} `**`bottom`**
+
+Where you want to position the Popup relative to the target. Possible options are:
+
+```
+  auto
+  auto-start
+  auto-end
+  top
+  top-start
+  top-end
+  bottom
+  bottom-start
+  bottom-end
+  right
+  right-start
+  right-end
+  left
+  left-start
+  left-end
+```
 
 ### relativeTo
 `{DOMElement | string}`
@@ -31,6 +56,12 @@ The DOM element that this popup needs to be positioned relative to. If you pass 
 `{boolean} `**`true`**` | false`
 
 When set to true the Popup will be rendered.
+
+
+### spacing
+`{number} `**`8`**`
+
+How much empty space to put between the Popup and its target.
 
 
 ## Yields
