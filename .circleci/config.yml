@@ -92,9 +92,7 @@ jobs:
     steps:
       - *restore_repo
       - *restore_node_modules
-      - run: yarn lint:js
-      - run: yarn lint:hbs
-      - run: yarn lint:css
+      - run: yarn lint
 
   test-release:
     <<: *container_config
