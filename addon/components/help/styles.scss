@@ -10,6 +10,7 @@
   color: hsl(210, 10%, 42%);
   transition: color 0.2s, background 0.2s;
   background: white100;
+  box-sizing: border-box;
 }
 
 .Help:hover,
