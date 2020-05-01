@@ -8,4 +8,9 @@
   position: relative;
   z-index: 10000 /* Needs to be higher than addon-docs */;
 }
+
+:global(#switchback-popups) {
+  position: relative;
+  z-index: 10001 /* Needs to be higher than switchback modals and slideups */;
+}
 /* stylelint-enable selector-pseudo-class-no-unknown */
