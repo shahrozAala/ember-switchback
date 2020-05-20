@@ -73,9 +73,9 @@ module('Integration | Component | Select Time', function(hooks) {
 
   test('Min and max adjusts options', async function(assert) {
     this.set('onchange', () => {});
-    this.set('value', 9000); // 2:30am
-    this.set('min', 7200); // 2:00am
-    this.set('max', 14400); // 4:00am
+    this.set('value', 2.5 * 60 * 60); // 2:30am
+    this.set('min', 2 * 60 * 60); // 2:00am
+    this.set('max', 4 * 60 * 60); // 4:00am
 
     await render(hbs`
       <Switchback />
@@ -92,7 +92,7 @@ module('Integration | Component | Select Time', function(hooks) {
 
     await click('[data-test-select] [role="button"]');
 
-    assert.dom('.ember-power-select-option').exists({ count: 8 }, 'Min and max works');
+    assert.dom('.ember-power-select-option').exists({ count: 9 }, 'Min and max works');
   });
 
   test('Increment works', async function(assert) {
@@ -118,6 +118,38 @@ module('Integration | Component | Select Time', function(hooks) {
 
     await click('[data-test-select] [role="button"]');
 
-    assert.dom('.ember-power-select-option').exists({ count: 24 }, 'Increment works');
+    assert.dom('.ember-power-select-option').exists({ count: 25 }, 'Increment works');
+  });
+
+  test('Selection values are correct', async function(assert) {
+    this.set('onchange', () => {});
+    this.set('value', 9000); // 2:30am
+    this.set('min', 7200); // 2:00am
+    this.set('max', 14400); // 4:00am
+    this.set('increment', 300); // 5 minutes
+
+    await render(hbs`
+      <Switchback />
+      <Frame {{style padding="all-1" margin="all-1"}}>
+        <SelectTime
+          @value={{this.value}}
+          @min={{this.min}}
+          @max={{this.max}}
+          @increment={{this.increment}}
+          @onChange={{fn (mut this.value)}}
+          {{style margin="y-15"}}
+          data-test-select />
+      </Frame>
+    `);
+
+    await click('[data-test-select] [role="button"]');
+    await click('[data-option-index]:first-child');
+
+    assert.equal(this.value, 2 * 60 * 60, 'First option in seconds is correct');
+
+    await click('[data-test-select] [role="button"]');
+    await click('[data-option-index]:last-child');
+
+    assert.equal(this.value, 4 * 60 * 60, 'Last option in seconds is correct');
   });
 });

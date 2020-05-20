@@ -8,8 +8,9 @@ import Component from '@glimmer/component';
  */
 export default class SelectTime extends Component {
   get label() {
-    let date = new Date(Date.UTC(null));
-    date.setSeconds(this.args.seconds + this.args.timezoneOffset);
+    let date = new Date(null);
+    date.setHours(0, 0, 0, 0);
+    date.setSeconds(this.args.seconds);
 
     return new Intl.DateTimeFormat(undefined, {
       hour: 'numeric',

@@ -42,12 +42,10 @@ export default class SelectTime extends FormInput {
     let increment = this.incrementInSeconds;
     let options = [];
 
-    for (let i = min; i < max; i += increment) {
+    for (let i = min; i <= max; i += increment) {
       options.push(i);
     }
 
     return options;
   }
-
-  timezoneOffset = new Date().getTimezoneOffset() * 60;
 }
