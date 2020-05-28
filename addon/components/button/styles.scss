@@ -276,14 +276,14 @@ button.Button {
 /**
   * Variant: brand-primary
   */
-@value brand100, brand500, brand600, brand700 from "theme";
+@value brand100, brand800, brand800, brand800 from "theme";
 
 .Button[data-variant=brand-primary] {
   color: hsl(0, 0%, 100%);
-  background: brand600;
+  background: brand800;
 
   .content {
-    background: brand600;
+    background: brand800;
   }
 
   /* Errored */
@@ -295,11 +295,11 @@ button.Button {
   /* Active */
   &:active,
   &[data-active] {
-    background: brand700;
+    background: brand800;
     box-shadow: none;
 
     .content {
-      background: brand700;
+      background: brand800;
       box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.10);
     }
   }
@@ -307,27 +307,27 @@ button.Button {
   /* Disabled */
   &[disabled] .content {
     color: brand100;
-    background: brand500;
+    background: brand800;
     box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.1);
   }
 
   /* Loading */
   &[data-loading=true] .loading {
-    background: brand500;
+    background: brand800;
   }
 }
 
 /**
   * Variant: brand-secondary
   */
-@value brand100, brand500, brand600 from "theme";
+@value brand100, brand800, brand800 from "theme";
 @value insetShadow100, raisedGray100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
 .Button[data-variant=brand-secondary] {
   --button-loading-background: contentBackground;
 
-  color: brand600;
-  background: brand500;
+  color: brand800;
+  background: brand800;
   box-shadow: raisedGray100;
 
   .content {
@@ -343,7 +343,7 @@ button.Button {
   /* Active */
   &:active,
   &[data-active] {
-    background: brand500;
+    background: brand800;
     box-shadow: none;
 
     .content {
@@ -354,7 +354,7 @@ button.Button {
 
   /* Disabled */
   &[disabled] .content {
-    color: brand500;
+    color: brand800;
   }
 
   /* Loading */
@@ -368,10 +368,10 @@ button.Button {
 * Variant: brand-tertiary
 */
 @value gray200, gray300, gray500, gray700 from "@outdoorsyco/ember-switchback/styles/color";
-@value contentBackground, brand500, brand700 from "theme";
+@value contentBackground, brand800, brand800 from "theme";
 
 .Button[data-variant=brand-tertiary] {
-  color: brand700;
+  color: brand800;
   background: contentBackground;
 
   .content {
@@ -379,7 +379,7 @@ button.Button {
   }
 
   svg {
-    fill: brand500;
+    fill: brand800;
   }
 
   /* Focused */
@@ -398,7 +398,7 @@ button.Button {
 
   /* Disabled */
   &[disabled] .content {
-    color: brand500;
+    color: brand800;
   }
 
   /* Loading */
@@ -501,18 +501,18 @@ button.Button {
 /**
   * Variant: filter-activated
   */
-@value brand100, brand300, brand500, brand700 from theme;
+@value brand100, brand300, brand800, brand800 from theme;
 
 .Button[data-variant=filter-activated] {
-  color: brand700;
-  background: brand500;
+  color: brand800;
+  background: brand800;
 
   .content {
     background: brand100;
   }
 
   svg {
-    fill: brand500;
+    fill: brand800;
   }
 
   /* Focused */

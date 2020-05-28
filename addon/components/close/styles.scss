@@ -1,5 +1,5 @@
 @value gray900 from "@outdoorsyco/ember-switchback/styles/color";
-@value brand500 from "theme";
+@value brand800 from "theme";
 
 .Close {
   width: 2rem;
@@ -21,7 +21,7 @@
 
   &:hover,
   &:focus {
-    color: brand500;
+    color: brand800;
   }
 
   svg {

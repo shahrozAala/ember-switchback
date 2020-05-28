@@ -1,10 +1,10 @@
 /* stylelint-disable font-family-no-missing-generic-family-keyword */
 /* stylelint-disable selector-pseudo-class-no-unknown */
 
-@value gray100, gray200, gray400, gray600, gray900, red400 from "@outdoorsyco/ember-switchback/styles/color";
+@value gray100, gray200, gray400, gray600, gray800, gray900, red400 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedShadow100, raisedShadow500, focusedShadow100, erroredShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 @value font300 from "@outdoorsyco/ember-switchback/styles/typography";
-@value brand100, brand400, brand500, brand800 from "theme";
+@value brand100, brand800 from "theme";
 
 .Select {
   position: relative;
@@ -28,7 +28,7 @@
 
    /* Focused */
    &[data-focused=true] {
-    border-color: brand400;
+    border-color: brand800;
     box-shadow: focusedShadow100;
     z-index: 2 !important;
   }
@@ -176,12 +176,13 @@
 
     &[aria-selected=true]:before {
       content: "";
+      display: block;
       width: 2rem;
       height: 100%;
       position: absolute;
       top: 0px;
       left: 0px;
-      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="brand500" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg>');
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="brand800" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg>');
       background-repeat: no-repeat;
       background-position: center center;
       background-size: 0.9rem;

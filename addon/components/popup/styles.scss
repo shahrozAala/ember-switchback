@@ -1,4 +1,4 @@
-@value white100, gray200, gray300 from "@outdoorsyco/ember-switchback/styles/color";
+@value white, gray200, gray300 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedGray400 from "@outdoorsyco/ember-switchback/styles/shadow";
 
 .Popup {
@@ -7,7 +7,7 @@
 }
 
 .content {
-  background: white100;
+  background: white;
   border: solid 1px gray200;
   box-shadow: raisedGray400;
   border-radius: 0.5rem;
@@ -16,7 +16,7 @@
 
 /** ARROW **/
 .arrow {
-  background: white100;
+  background: white;
 }
 
 /* right side of target, left side of popup */

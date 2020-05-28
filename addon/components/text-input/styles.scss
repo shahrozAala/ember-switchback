@@ -3,7 +3,7 @@
 @value gray100, gray200, gray600, gray800, gray900, red400 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedShadow100, focusedShadow100, erroredShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 @value font300 from "@outdoorsyco/ember-switchback/styles/typography";
-@value brand200, brand400 from "theme";
+@value brand100, brand800 from "theme";
 
 
 .TextInput {
@@ -79,7 +79,7 @@
 
    /* Focused */
    &[data-focused=true] {
-    border-color: brand400;
+    border-color: brand800;
     box-shadow: focusedShadow100;
     z-index: 2 !important;
   }

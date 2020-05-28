@@ -12,7 +12,7 @@
   transition: color 0.3s;
 }
 
-@value brand400 from theme;
+@value brand800 from theme;
 @value gray100, gray300, gray400, gray500, gray600 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 .radio {
@@ -36,7 +36,7 @@
     width: 40%;
     height: 40%;
     border-radius: 100%;
-    background: brand400;
+    background: brand800;
     transform: scale(0.1);
     opacity: 0;
     transition: transform 0.3s, opacity 0.3s;
@@ -57,9 +57,9 @@
 
 /* Focused */
 @value focusedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
-@value brand400 from theme;
+@value brand800 from theme;
 .Option:focus .radio {
-  border-color: brand400;
+  border-color: brand800;
   box-shadow: focusedShadow100;
 }
 
@@ -72,10 +72,10 @@
 }
 
 /* Selected */
-@value brand400 from theme;
+@value brand800 from theme;
 .Option[aria-checked=true] {
   .radio {
-    border-color: brand400;
+    border-color: brand800;
 
     &:before {
       opacity: 1;

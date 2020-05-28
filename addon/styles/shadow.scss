@@ -1,4 +1,4 @@
-@value red500, green500 from "@outdoorsyco/ember-switchback/styles/color";
+@value red500, green800 from "@outdoorsyco/ember-switchback/styles/color";
 
 @value insetShadow100: inset 0px 1px 2px hsla(0, 0, 0, 0.1);
 
@@ -21,6 +21,6 @@
 @value negativeGray500: 0 -15px 25px -5px hsla(207, 6%, 23%, 0.1), 0 -10px 10px -5px hsla(207, 6%, 23%, 0.04);
 /* stylelint-enable */
 
-@value focusedShadow100: 0px 0px 0px 2px color-mod(green500 a(20%));
+@value focusedShadow100: 0px 0px 0px 2px color-mod(green800 a(20%));
 
 @value erroredShadow100: 0px 0px 0px 2px color-mod(red500 a(20%));

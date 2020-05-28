@@ -14,10 +14,10 @@
 /**
 * link
 */
-@value brand100, brand600, brand800 from "theme";
+@value brand100, brand800, brand800 from "theme";
 :global(.text-pre-link) {
   display: inline;
-  color: brand600;
+  color: brand800;
   transition: color 0.3s, background 0.3s, box-shadow 0.3s;
   cursor: pointer;
   background: none;
@@ -79,13 +79,13 @@
  * headings
  */
 @value font200 from "@outdoorsyco/ember-switchback/styles/typography";
-@value brand400 from theme;
+@value brand800 from theme;
 :global(.text-pre-heading100) {
   font: font200;
   text-transform: uppercase;
   letter-spacing: 0.025rem;
   font-weight: 600;
-  color: brand400;
+  color: brand800;
   transition: color 0.3s;
 }
 

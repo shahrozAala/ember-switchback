@@ -1,5 +1,5 @@
 @value gray100, gray200, gray300, gray400, gray500 from "@outdoorsyco/ember-switchback/styles/color";
-@value brand200, brand400, brand500 from "theme";
+@value brand100, brand800 from "theme";
 @value raisedGray100, raisedGray200, focusedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
 .Range {
@@ -23,7 +23,7 @@
   top: 0;
   height: 0.15rem;
   border-radius: 0.15rem;
-  background: brand400;
+  background: brand800;
   pointer-events: none;
 }
 
@@ -79,9 +79,9 @@
   &:focus,
   &[data-focused=true] {
     outline: solid 5px transparent;
-    background: brand400;
+    background: brand800;
     box-shadow: focusedShadow100;
-    color: brand500;
+    color: brand800;
   }
 }
 

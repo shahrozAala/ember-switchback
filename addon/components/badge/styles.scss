@@ -1,4 +1,4 @@
-@value brand100, brand700 from "theme";
+@value brand100, brand800 from "theme";
 
 .Badge {
   display: inline-block;
@@ -14,5 +14,5 @@
 
 .Badge[data-variant=brand] {
   background: brand100;
-  color: brand700;
+  color: brand800;
 }

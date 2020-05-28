@@ -1,5 +1,5 @@
-@value white100 from "@outdoorsyco/ember-switchback/styles/color";
-@value brand100, brand600 from "theme";
+@value white from "@outdoorsyco/ember-switchback/styles/color";
+@value brand100, brand800 from "theme";
 
 .Help {
   display: inline-flex;
@@ -9,13 +9,13 @@
   cursor: pointer;
   color: hsl(210, 10%, 42%);
   transition: color 0.2s, background 0.2s;
-  background: white100;
+  background: white;
   box-sizing: border-box;
 }
 
 .Help:hover,
 .Help:focus {
-  color: brand600;
+  color: brand800;
   background: brand100;
   outline: none;
 }

@@ -1,4 +1,4 @@
-@value white100: hsl(255, 100%, 100%);
+@value white: hsl(255, 100%, 100%);
 
 @value gray100: hsl(220, 20%, 97%);
 @value gray200: hsl(204, 14%, 89%);
@@ -30,15 +30,11 @@
 @value orange800: hsl(30, 92%, 33%);
 @value orange900: hsl(28, 93%, 18%);
 
-@value green100: hsl(104, 73%, 97%);
-@value green200: hsl(103, 64%, 88%);
-@value green300: hsl(103, 58%, 72%);
-@value green400: hsl(103, 52%, 58%);
-@value green500: hsl(103, 48%, 48%);
-@value green600: hsl(103, 52%, 40%);
-@value green700: hsl(103, 55%, 34%);
-@value green800: hsl(103, 68%, 26%);
-@value green900: hsl(103, 78%, 18%);
+@value green100: hsl(154, 70%, 94%);
+@value green300: hsl(143, 56%, 79%);
+@value green400: hsl(149, 50%, 64%);
+@value green800: hsl(172, 50%, 28%);
+@value green900: hsl(172, 51%, 22%);
 
 @value blue100: hsl(210, 88%, 97%);
 @value blue200: hsl(210, 86%, 88%);
@@ -50,7 +46,7 @@
 @value blue800: hsl(210, 84%, 30%);
 @value blue900: hsl(210, 87%, 18%);
 
-[data-color=white100] { color: white100 !important; }
+[data-color=white] { color: white !important; }
 
 [data-color=gray100] { color: gray100 !important; }
 [data-color=gray200] { color: gray200 !important; }
@@ -83,12 +79,8 @@
 [data-color=orange900] { color: orange900 !important; }
 
 [data-color=green100] { color: green100 !important; }
-[data-color=green200] { color: green200 !important; }
 [data-color=green300] { color: green300 !important; }
 [data-color=green400] { color: green400 !important; }
-[data-color=green500] { color: green500 !important; }
-[data-color=green600] { color: green600 !important; }
-[data-color=green700] { color: green700 !important; }
 [data-color=green800] { color: green800 !important; }
 [data-color=green900] { color: green900 !important; }
 

@@ -1,6 +1,6 @@
 /* autoprefixer grid: autoplace */
 
-@value brand500 from theme;
+@value brand800 from theme;
 @value gray100, gray300, gray400, gray500, gray600 from "@outdoorsyco/ember-switchback/styles/color";
 @value raisedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
@@ -31,7 +31,7 @@
   transition: border 0.3s, box-shadow 0.3s;
   box-sizing: border-box;
   transform: translateY(-1px);
-  color: brand500;
+  color: brand800;
 
   svg {
     width: 65%;
@@ -59,9 +59,8 @@
 
 /* Focused */
 @value focusedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
-@value brand400 from theme;
 .Checkbox:focus .box {
-  border-color: brand400;
+  border-color: brand800;
   box-shadow: focusedShadow100;
 }
 
@@ -74,11 +73,11 @@
 }
 
 /* Selected */
-@value brand400 from theme;
+@value brand800 from theme;
 .Checkbox[aria-checked=true],
 .Checkbox[aria-checked=mixed] {
   .box {
-    border-color: brand400;
+    border-color: brand800;
   }
 }
 

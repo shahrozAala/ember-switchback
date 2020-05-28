@@ -1,8 +1,7 @@
 /* autoprefixer grid: autoplace */
-@value brand400 from theme;
-@value brand500 from theme;
+@value brand800 from theme;
 @value gray100, gray200, gray300 from "@outdoorsyco/ember-switchback/styles/color";
-@value white100 from "@outdoorsyco/ember-switchback/styles/color";
+@value white from "@outdoorsyco/ember-switchback/styles/color";
 @value focusedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
 .Toggle {
@@ -42,7 +41,7 @@
     height: 1.5rem;
     width: 1.5rem;
     transition: all 0.2s ease-in-out;
-    background: white100;
+    background: white;
   }
 }
 
@@ -57,7 +56,7 @@
 
 // checked state
 .toggle-element[aria-checked=true] {
-  background: brand500;
+  background: brand800;
 
   .handle {
     left: 36px;
@@ -66,7 +65,7 @@
 
 // focused state
 .toggle-element:focus {
-  border-color: brand400;
+  border-color: brand800;
   box-shadow: focusedShadow100;
   outline: none;
 }

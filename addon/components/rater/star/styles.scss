@@ -1,7 +1,7 @@
 
 @value gray200, gray400, orange300, orange500, orange600, red400, red500 from "@outdoorsyco/ember-switchback/styles/color";
 @value erroredShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
-@value brand400, brand500 from "theme";
+@value brand800 from "theme";
 
 .Star {
   --stop-color-1: gray200;
@@ -19,13 +19,13 @@
 
 .state-shadow {
   opacity: 0;
-  fill: brand500;
+  fill: brand800;
   transition: opacity 0.3s;
 }
 
 .state-border {
   opacity: 0;
-  fill: brand400;
+  fill: brand800;
   transition: opacity 0.3s;
 }
 
@@ -60,12 +60,12 @@
 
 /* Focused */
 .Star[data-focused=true] .state-shadow {
-  fill: brand500;
+  fill: brand800;
   opacity: 0.2;
 }
 
 .Star[data-focused=true] .state-border {
-  fill: brand400;
+  fill: brand800;
   opacity: 1;
 }
 

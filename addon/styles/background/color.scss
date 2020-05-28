@@ -3,7 +3,7 @@
 @value gray100, gray200, gray300, gray400, gray500, gray600, gray700, gray800, gray900 from "@outdoorsyco/ember-switchback/styles/color";
 @value red100, red200, red300, red400, red500, red600, red700, red800, red900 from "@outdoorsyco/ember-switchback/styles/color";
 @value orange100, orange200, orange300, orange400, orange500, orange600, orange700, orange800, orange900 from "@outdoorsyco/ember-switchback/styles/color";
-@value green100, green200, green300, green400, green500, green600, green700, green800, green900 from "@outdoorsyco/ember-switchback/styles/color";
+@value green100, green300, green400, green800, green900 from "@outdoorsyco/ember-switchback/styles/color";
 @value blue100, blue200, blue300, blue400, blue500, blue600, blue700, blue800, blue900 from "@outdoorsyco/ember-switchback/styles/color";
 
 :global(.background-gray100) { background-color: gray100; }
@@ -37,12 +37,8 @@
 :global(.background-orange900) { background-color: orange900; }
 
 :global(.background-green100) { background-color: green100; }
-:global(.background-green200) { background-color: green200; }
 :global(.background-green300) { background-color: green300; }
 :global(.background-green400) { background-color: green400; }
-:global(.background-green500) { background-color: green500; }
-:global(.background-green600) { background-color: green600; }
-:global(.background-green700) { background-color: green700; }
 :global(.background-green800) { background-color: green800; }
 :global(.background-green900) { background-color: green900; }
 

@@ -1,4 +1,4 @@
-@value brand200, brand400 from "theme";
+@value brand100, brand800 from "theme";
 @value focusedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
 /*
@@ -8,7 +8,7 @@
   &:focus,
   &[data-focused=true] {
     outline: solid 5px transparent;
-    background: brand400;
+    background: brand800;
     box-shadow: focusedShadow100;
   }
 }
