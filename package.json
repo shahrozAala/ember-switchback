@@ -65,7 +65,7 @@
     "coveralls": "^3.0.9",
     "ember": "^1.0.3",
     "ember-a11y-testing": "^2.0.0",
-    "ember-cli": "~3.17.0",
+    "ember-cli": "~3.18.0",
     "ember-cli-addon-docs": "github:jacojoubert/ember-cli-addon-docs#upgrade-helpers",
     "ember-cli-addon-docs-esdoc": "^0.2.3",
     "ember-cli-babel-polyfills": "^2.0.1",
