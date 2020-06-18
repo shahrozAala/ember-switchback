@@ -61,11 +61,7 @@ module.exports = {
     this.options = Object.assign({}, this.options, {
       cssModules: {
         plugins: [autoprefixer(['last 2 versions', 'ie 11']), postcssColorMod()],
-        headerModules: [
-          '@outdoorsyco/ember-switchback/styles/normalize',
-          '@outdoorsyco/ember-switchback/styles/state-errored',
-          '@outdoorsyco/ember-switchback/styles/state-focused',
-        ],
+        headerModules: ['@outdoorsyco/ember-switchback/styles/normalize'],
         footerModules: [
           '@outdoorsyco/ember-switchback/styles/text/font',
           '@outdoorsyco/ember-switchback/styles/text/color',

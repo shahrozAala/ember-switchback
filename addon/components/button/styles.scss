@@ -183,9 +183,9 @@ button.Button {
 /**
   * Variant: gray-secondary
   */
-@value gray100, gray200, gray300, gray400, gray500, gray600, gray700 from "@outdoorsyco/ember-switchback/styles/color";
-@value contentBackground from "theme";
-@value insetShadow100, raisedGray100 from "@outdoorsyco/ember-switchback/styles/shadow";
+@value gray100, gray200, gray300, gray400, gray500, gray600, gray700, red400, red200 from "@outdoorsyco/ember-switchback/styles/color";
+@value contentBackground, brand100, brand800 from "theme";
+@value insetShadow100, raisedGray100, erroredShadow100, focusedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
 .Button[data-variant=gray-secondary] {
   color: gray700;
@@ -201,10 +201,19 @@ button.Button {
   }
 
   /* Errored */
-  @include state-errored();
+  &[data-errored=true] {
+    background: red400;
+    box-shadow: erroredShadow100;
+  }
 
   /* Focused */
-  @include state-focused();
+  &:focus,
+  &[data-focused=true] {
+    outline: solid 5px transparent;
+    background: brand800;
+    box-shadow: focusedShadow100;
+  }
+
 
   /* Active */
   &:active,
@@ -249,7 +258,12 @@ button.Button {
   }
 
   /* Focused */
-  @include state-focused();
+  &:focus,
+  &[data-focused=true] {
+    outline: solid 5px transparent;
+    background: brand800;
+    box-shadow: focusedShadow100;
+  }
 
   /* Active */
   &:active,
@@ -287,10 +301,18 @@ button.Button {
   }
 
   /* Errored */
-  @include state-errored();
+  &[data-errored=true] {
+    background: red400;
+    box-shadow: erroredShadow100;
+  }
 
   /* Focused */
-  @include state-focused();
+  &:focus,
+  &[data-focused=true] {
+    outline: solid 5px transparent;
+    background: brand800;
+    box-shadow: focusedShadow100;
+  }
 
   /* Active */
   &:active,
@@ -335,10 +357,18 @@ button.Button {
   }
 
   /* Errored */
-  @include state-errored();
+  &[data-errored=true] {
+    background: red400;
+    box-shadow: erroredShadow100;
+  }
 
   /* Focused */
-  @include state-focused();
+  &:focus,
+  &[data-focused=true] {
+    outline: solid 5px transparent;
+    background: brand800;
+    box-shadow: focusedShadow100;
+  }
 
   /* Active */
   &:active,
@@ -383,7 +413,12 @@ button.Button {
   }
 
   /* Focused */
-  @include state-focused();
+  &:focus,
+  &[data-focused=true] {
+    outline: solid 5px transparent;
+    background: brand800;
+    box-shadow: focusedShadow100;
+  }
 
   /* Active */
   &:active,
@@ -422,10 +457,18 @@ button.Button {
   }
 
   /* Errored */
-  @include state-errored();
+  &[data-errored=true] {
+    background: red400;
+    box-shadow: erroredShadow100;
+  }
 
   /* Focused */
-  @include state-focused();
+  &:focus,
+  &[data-focused=true] {
+    outline: solid 5px transparent;
+    background: brand800;
+    box-shadow: focusedShadow100;
+  }
 
   /* Active */
   &:active,
@@ -469,10 +512,18 @@ button.Button {
   }
 
   /* Errored */
-  @include state-errored();
+  &[data-errored=true] {
+    background: red400;
+    box-shadow: erroredShadow100;
+  }
 
   /* Focused */
-  @include state-focused();
+  &:focus,
+  &[data-focused=true] {
+    outline: solid 5px transparent;
+    background: brand800;
+    box-shadow: focusedShadow100;
+  }
 
   /* Active */
   &:active,
@@ -516,7 +567,12 @@ button.Button {
   }
 
   /* Focused */
-  @include state-focused();
+  &:focus,
+  &[data-focused=true] {
+    outline: solid 5px transparent;
+    background: brand800;
+    box-shadow: focusedShadow100;
+  }
 
   /* Active */
   &:active,
