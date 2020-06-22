@@ -75,6 +75,7 @@ module.exports = {
           '@outdoorsyco/ember-switchback/styles/background/shadow',
           '@outdoorsyco/ember-switchback/styles/border/size',
           '@outdoorsyco/ember-switchback/styles/radius/radius',
+          '@outdoorsyco/ember-switchback/styles/display/display',
         ],
         virtualModules: defaultOptions.virtualModules,
       },
