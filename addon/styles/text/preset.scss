@@ -12,10 +12,11 @@
 }
 
 /**
-* link
+* links
 */
 @value brand100, brand800, brand800 from "theme";
-:global(.text-pre-link) {
+:global(.text-pre-link),
+:global(.text-pre-nested-links a) {
   display: inline;
   color: brand800;
   transition: color 0.3s, background 0.3s, box-shadow 0.3s;
