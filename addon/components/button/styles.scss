@@ -68,6 +68,10 @@ button.Button {
     opacity: 0.9;
     pointer-events: none;
   }
+
+  path {
+    fill: currentColor;
+  }
 }
 
 /* Sizes */
