@@ -78,6 +78,8 @@ export default class SwipeDownToDismissModifier extends Modifier {
    */
   @action
   onTouchMove(event) {
+    this.element.dataset.swiping = true;
+
     if (this.isScrollingContainer) {
       return;
     }
@@ -140,6 +142,7 @@ export default class SwipeDownToDismissModifier extends Modifier {
     this.yStart = null;
     this.offset = null;
     this.isScrollingContainer = false;
+    this.element.dataset.swiping = false;
   }
 
   /**
