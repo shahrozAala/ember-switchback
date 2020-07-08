@@ -20,9 +20,17 @@ export default modifier((element, [action]) => {
     !element.contains(event.target) ? action(event) : '';
   };
 
-  document.body.addEventListener('click', onClick, true);
+  if ('ontouchstart' in window) {
+    document.body.addEventListener('touchstart', onClick, true);
+  } else {
+    document.body.addEventListener('click', onClick, true);
+  }
 
   return () => {
-    document.body.removeEventListener('click', onClick, true);
+    if ('ontouchstart' in window) {
+      document.body.removeEventListener('touchstart', onClick, true);
+    } else {
+      document.body.removeEventListener('click', onClick, true);
+    }
   };
 });
