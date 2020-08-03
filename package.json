@@ -32,7 +32,7 @@
     "@ember/render-modifiers": "^1.0.2",
     "@glimmer/tracking": "^1.0.0",
     "@popperjs/core": "^2.4.2",
-    "autoprefixer": "^9.7.4",
+    "autoprefixer": "^9.8.6",
     "broccoli-debug": "^0.6.5",
     "broccoli-file-creator": "^2.1.1",
     "broccoli-merge-trees": "^4.2.0",
