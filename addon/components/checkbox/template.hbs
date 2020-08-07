@@ -1,7 +1,7 @@
 <div
   id={{this.inputId}}
   class={{@class}}
-  local-class="Checkbox"
+  local-class="Checkbox {{if (has-block) "CheckboxWithLabel"}}"
   tabindex="0"
   role="checkbox"
   aria-checked={{this.value}}

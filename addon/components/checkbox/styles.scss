@@ -6,16 +6,18 @@
 
 .Checkbox {
   position: relative;
-  display: grid;
-  grid-template-columns: 2rem auto;
-  grid-template-areas: "box label";
-  cursor: pointer;
   box-sizing: border-box;
   outline: none;
   user-select: none;
-  margin-right: 2rem;
   transition: color 0.3s;
   line-height: 1.375rem;
+  cursor: pointer;
+}
+
+.CheckboxWithLabel {
+  display: grid;
+  grid-template-columns: 2rem auto;
+  grid-template-areas: "box label";
 }
 
 .box {
