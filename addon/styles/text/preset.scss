@@ -1,5 +1,6 @@
 /* stylelint-disable font-family-no-missing-generic-family-keyword */
 /* stylelint-disable selector-pseudo-class-no-unknown */
+/* stylelint-disable media-feature-name-no-unknown */
 
 /**
 * subtle
@@ -15,6 +16,7 @@
 * links
 */
 @value brand100, brand800, brand800 from "theme";
+@value blue100, blue600 from "@outdoorsyco/ember-switchback/styles/color";
 :global(.text-pre-link),
 :global(.text-pre-nested-links a) {
   display: inline;
@@ -46,6 +48,23 @@
   &:focus-visible {
     outline: solid 5px transparent;
     text-decoration: underline;
+  }
+}
+
+@media (prefers-contrast: high) {
+  :global(.text-pre-link),
+  :global(.text-pre-nested-links a) {
+    color: blue600;
+
+    &:hover {
+      color: blue600;
+      background: blue100;
+      box-shadow:
+        0 -0.125rem 0 blue100,
+        0 0.125rem 0 blue100,
+        -0.125rem 0 0 blue100,
+        0.125rem 0 0 blue100;
+    }
   }
 }
 
