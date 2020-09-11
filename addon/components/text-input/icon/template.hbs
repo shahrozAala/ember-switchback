@@ -1,7 +1,7 @@
 {{! template-lint-disable no-invalid-interactive }}
 <div
   local-class="Icon"
-  data-size={{@size}}
+  data-size={{or @size "medium"}}
   {{on "click" this.focusInput}}
   ...attributes>
   {{yield}}

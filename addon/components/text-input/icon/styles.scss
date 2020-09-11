@@ -19,12 +19,14 @@
 }
 
 /* Sizes */
-.Icon[data-size=medium] svg {
+.Icon[data-size=medium] svg,
+.Icon[data-size=medium] img {
   height: 1.5rem;
   width: 1.5rem;
 }
 
-.Icon[data-size=large] svg {
+.Icon[data-size=large] svg,
+.Icon[data-size=large] img {
   height: 1.75rem;
   width: 1.75rem;
 }
