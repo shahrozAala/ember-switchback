@@ -26,6 +26,10 @@ Has no styling and is used to frame content inside other frames.
 
 {{docs/layout/frame/variant-no-styles}}
 
+### floating
+
+{{docs/layout/frame/variant-floating}}
+
 
 ## Arguments
 

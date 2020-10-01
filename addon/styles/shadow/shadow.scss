@@ -1,22 +1,21 @@
 /* stylelint-disable selector-pseudo-class-no-unknown */
 
 
-@value raisedShadow100, raisedShadow200, raisedShadow300, raisedShadow400, raisedShadow500, raisedShadow600 from "@outdoorsyco/ember-switchback/styles/shadow";
+@value raisedGray100, raisedGray200, raisedGray300, raisedGray400, raisedGray500, raisedGray600 from "@outdoorsyco/ember-switchback/styles/shadow";
 @value insetShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
-:global(.shadow-100) { box-shadow: raisedShadow100; }
-:global(.shadow-200) { box-shadow: raisedShadow200; }
-:global(.shadow-300) { box-shadow: raisedShadow300; }
-:global(.shadow-400) { box-shadow: raisedShadow400; }
-:global(.shadow-500) { box-shadow: raisedShadow500; }
-:global(.shadow-600) { box-shadow: raisedShadow600; }
+:global(.shadow-100) { box-shadow: raisedGray100; }
+:global(.shadow-200) { box-shadow: raisedGray200; }
+:global(.shadow-300) { box-shadow: raisedGray300; }
+:global(.shadow-400) { box-shadow: raisedGray400; }
+:global(.shadow-500) { box-shadow: raisedGray500; }
+:global(.shadow-600) { box-shadow: raisedGray600; }
 
-:global(.shadow-hover\:100:hover) { box-shadow: raisedShadow100; }
-:global(.shadow-hover\:200:hover) { box-shadow: raisedShadow200; }
-:global(.shadow-hover\:300:hover) { box-shadow: raisedShadow300; }
-:global(.shadow-hover\:400:hover) { box-shadow: raisedShadow400; }
-:global(.shadow-hover\:500:hover) { box-shadow: raisedShadow500; }
-:global(.shadow-hover\:600:hover) { box-shadow: raisedShadow600; }
+:global(.shadow-hover\:100:hover) { box-shadow: raisedGray100; }
+:global(.shadow-hover\:200:hover) { box-shadow: raisedGray200; }
+:global(.shadow-hover\:300:hover) { box-shadow: raisedGray300; }
+:global(.shadow-hover\:400:hover) { box-shadow: raisedGray400; }
+:global(.shadow-hover\:500:hover) { box-shadow: raisedGray500; }
 
 
 :global(.shadow-inner100) { box-shadow: insetShadow100; }
