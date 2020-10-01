@@ -49,7 +49,7 @@
     "ember-modifier": "^1.0.3",
     "ember-power-select": "^4.0.4",
     "fs-extra": "^9.0.1",
-    "match-all": "^1.2.5",
+    "match-all": "^1.2.6",
     "postcss-color-mod-function": "^3.0.3",
     "resize-observer-polyfill": "^1.5.1",
     "stylelint-config-recommended-scss": "^4.2.0"
