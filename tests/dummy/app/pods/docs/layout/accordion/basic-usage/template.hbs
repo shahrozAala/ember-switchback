@@ -1,0 +1,44 @@
+{{#docs-demo as |demo|}}
+  {{#demo.example name="accordion-basic-usage.hbs"}}
+    <Accordion>
+      <:title>
+        1997 Airstream Flying Cloud
+      </:title>
+      <:subhead>
+        Trailer
+      </:subhead>
+      <:body>
+        <div {{style margin="bottom-1"}}>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed nec luctus purus. Sed tempus eleifend tortor ut dictum. Vivamus vitae ligula nec leo bibendum eleifend.
+        </div>
+        <div {{style margin="bottom-1"}}>
+          Donec faucibus, dui at sollicitudin porta, magna ligula laoreet nulla, eu convallis neque odio nec arcu. Praesent bibendum, mauris maximus dignissim condimentum, leo libero vulputate nibh, sed mollis nulla enim quis orci. Nam id sodales ante, sed rhoncus leo. Donec sagittis vehicula lectus non rutrum. Sed sed massa risus. Sed ultrices metus quam, consequat fringilla purus maximus eget. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </div>
+        <div>
+          Nam at eros ac nulla sagittis pretium. Proin id magna nec nunc vestibulum venenatis id eu urna. Quisque egestas tellus nisi, eu efficitur odio lacinia non. Nam ac ex lacinia, porttitor massa id, iaculis lacus. Maecenas vel erat enim. Nulla vitae sagittis enim.
+        </div>
+      </:body>
+    </Accordion>
+
+    <Hr {{style margin="y-1"}} />
+
+    <Accordion>
+      <:title>
+        Cancellation policy — <span {{style text="green800"}}>flexible</span>
+      </:title>
+      <:body>
+        <div {{style margin="bottom-1"}}>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed nec luctus purus. Sed tempus eleifend tortor ut dictum. Vivamus vitae ligula nec leo bibendum eleifend.
+        </div>
+        <div {{style margin="bottom-1"}}>
+          Donec faucibus, dui at sollicitudin porta, magna ligula laoreet nulla, eu convallis neque odio nec arcu. Praesent bibendum, mauris maximus dignissim condimentum, leo libero vulputate nibh, sed mollis nulla enim quis orci. Nam id sodales ante, sed rhoncus leo. Donec sagittis vehicula lectus non rutrum. Sed sed massa risus. Sed ultrices metus quam, consequat fringilla purus maximus eget. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </div>
+        <div>
+          Nam at eros ac nulla sagittis pretium. Proin id magna nec nunc vestibulum venenatis id eu urna. Quisque egestas tellus nisi, eu efficitur odio lacinia non. Nam ac ex lacinia, porttitor massa id, iaculis lacus. Maecenas vel erat enim. Nulla vitae sagittis enim.
+        </div>
+      </:body>
+    </Accordion>
+  {{/demo.example}}
+
+  {{demo.snippet "accordion-basic-usage.hbs"}}
+{{/docs-demo}}

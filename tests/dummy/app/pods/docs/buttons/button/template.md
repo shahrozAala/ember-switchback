@@ -29,6 +29,10 @@ You can include an icon before the button label with an SVG.
 
 {{docs/buttons/button/variant-brand-tertiary}}
 
+### green-light-secondary
+
+{{docs/buttons/button/variant-green-light-secondary}}
+
 ### gray-secondary
 
 {{docs/buttons/button/variant-gray-secondary}}
@@ -80,6 +84,13 @@ Sets the button to an loading state. This also disables the button.
 `{string} '{device?}:{side}-{size}'`
 
 Utility argument. Adds margin to the component. See the {{link-to "grid" "docs.scales.grid"}} docs.
+
+### shape
+`{string} 'circle |`**`rectangle`**`'`
+
+Controls the shape of the button.
+
+{{docs/buttons/button/argument-shape}}
 
 ### size
 `{string} 'small |`**`medium`**`| large'`

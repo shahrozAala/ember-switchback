@@ -1,0 +1,52 @@
+/* stylelint-disable font-family-no-missing-generic-family-keyword */
+
+@value font700, font200 from "@outdoorsyco/ember-switchback/styles/typography";
+
+.Accordion {
+  display: grid;
+  grid-gap: 0 1rem;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "title toggle"
+    "body body";
+}
+
+.Accordion[data-subhead] {
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "title toggle"
+    "subhead toggle"
+    "body body";
+}
+
+.title {
+  grid-area: title;
+  font: font200;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: center !important;
+}
+
+.subhead {
+  grid-area: subhead;
+}
+
+.toggle {
+  grid-area: toggle;
+  align-self: center !important;
+}
+
+  .svg {
+    transition: transform 0.2s ease;
+    transform: rotate(-90deg);
+  }
+
+  .svg[data-expanded] {
+    transform: rotate(90deg);
+  }
+
+.body {
+  grid-area: body;
+  overflow: hidden;
+}

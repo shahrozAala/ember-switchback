@@ -26,4 +26,20 @@ export default class SwitchbackService extends Service {
 
     return 'Cancel';
   }
+
+  get labelForToggleOpen() {
+    if (this.intl) {
+      return this.intl.t('switchback.global.toggle-open');
+    }
+
+    return 'Open';
+  }
+
+  get labelForToggleClose() {
+    if (this.intl) {
+      return this.intl.t('switchback.global.toggle-close');
+    }
+
+    return 'Close';
+  }
 }

@@ -69,6 +69,7 @@ Router.map(function() {
     });
 
     this.route('layout', function() {
+      this.route('accordion');
       this.route('frame');
       this.route('hr');
     });

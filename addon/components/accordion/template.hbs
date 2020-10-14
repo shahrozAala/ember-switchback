@@ -1,0 +1,52 @@
+<div
+  local-class="Accordion"
+  role="region"
+  aria-labelledby={{this.titleId}}
+  data-subhead={{has-block "subhead"}}
+  ...attributes>
+
+  {{#if (has-block "title")}}
+    <label
+      local-class="title"
+      id={{this.titleId}}
+      for={{this.toggleId}}
+      data-test-title>
+      {{yield to="title"}}
+    </label>
+  {{/if}}
+
+  {{#if (has-block "subhead")}}
+    <div local-class="subhead">
+      {{yield to="subhead"}}
+    </div>
+  {{/if}}
+
+  <Button
+    id={{this.toggleId}}
+    local-class="toggle"
+    @variant="green-light-secondary"
+    @shape="circle"
+    @size="small"
+    aria-label={{if this.expanded this.switchback.labelForToggleClose this.switchback.labelForToggleOpen}}
+    {{on "click" (fn (mut this.expanded) (not this.expanded))}}>
+    <svg
+      local-class="svg"
+      width="20"
+      height="20"
+      fill="none"
+      data-expanded={{this.expanded}}
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      role="presentation">
+      <path fill="currentColor" fill-rule="evenodd" d="M6.273 10.566a.722.722 0 010-1.132l6.134-5.2a1.047 1.047 0 011.32 0 .722.722 0 010 1.132L8.253 10l5.474 4.634a.722.722 0 010 1.132 1.047 1.047 0 01-1.32 0l-6.134-5.2z" clip-rule="evenodd" />
+    </svg>
+  </Button>
+
+  <AnimatedContainer local-class="body">
+    {{#animated-if this.expanded use=this.fadeTransition duration=300}}
+      <div {{style padding="y-1.5"}} data-test-body>
+        {{yield to="body"}}
+      </div>
+    {{/animated-if}}
+  </AnimatedContainer>
+</div>

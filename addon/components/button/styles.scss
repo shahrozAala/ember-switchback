@@ -1,14 +1,5 @@
 @value sm, md from "@outdoorsyco/ember-switchback/styles/breakpoints";
 
-/**
-  * This specificity is needed to overcome the ember-cli-addon-docs css
-  * coming after switchback'. Addon-docs includes tailwind, which in
-  * turn includes normalize.css which should always be the first css file.
-  */
-button.Button {
-  border-radius: 0.25rem;
-}
-
 .Button {
   contain: content;
   appearance: none;
@@ -19,7 +10,6 @@ button.Button {
   margin: 0;
   outline: none !important;
   border: none;
-  border-radius: 0.25rem;
   fill: currentColor;
   padding: 1px;
   transition: box-shadow 0.2s, opacity 0.2s;
@@ -74,38 +64,88 @@ button.Button {
   }
 }
 
+/* Shapes */
+.Button[data-shape=rectangle] {
+  border-radius: 0.25rem;
+}
+
+.Button[data-shape=circle] {
+  border-radius: 100rem;
+}
+
+/**
+  * This specificity is needed to overcome the ember-cli-addon-docs css
+  * coming after switchback'. Addon-docs includes tailwind, which in
+  * turn includes normalize.css which should always be the first css file.
+  */
+  button.Button[data-shape=rectangle] {
+    border-radius: 0.25rem;
+  }
+
+  button.Button[data-shape=circle] {
+    border-radius: 100rem;
+  }
+
 /* Sizes */
 .Button[data-size=tiny] .label {
   font-size: 0.8em;
   height: calc(1.5rem - 2px);
   line-height: 1.5rem;
-  padding: 0 0.25rem;
   grid-gap: 0.5rem;
 }
+
+  .Button[data-size=tiny][data-shape=rectangle] .label {
+    padding: 0 0.25rem;
+  }
+
+  .Button[data-size=tiny][data-shape=circle] .label {
+    width: calc(1.5rem - 2px);
+  }
 
 .Button[data-size=small] .label {
   font-size: 0.9em;
   height: calc(2.25rem - 2px);
   line-height: 2rem;
-  padding: 0 1rem;
   grid-gap: 0.5rem;
 }
+
+  .Button[data-size=small][data-shape=rectangle] .label {
+    padding: 0 1rem;
+  }
+
+  .Button[data-size=small][data-shape=circle] .label {
+    width: calc(2.25rem - 2px);
+  }
 
 .Button[data-size=medium] .label {
   font-size: 1em;
   height: calc(3rem - 2px);
   line-height: 2.7rem;
-  padding: 0 1.5rem;
   grid-gap: 0.5rem;
 }
+
+  .Button[data-size=medium][data-shape=rectangle] .label {
+    padding: 0 1.5rem;
+  }
+
+  .Button[data-size=medium][data-shape=circle] .label {
+    width: calc(3rem - 2px);
+  }
 
 .Button[data-size=large] .label {
   font-size: 1.2em;
   height: calc(3.5rem - 2px);
   line-height: 3.4rem;
-  padding: 0 1.75rem;
   grid-gap: 0.5rem;
 }
+
+  .Button[data-size=large][data-shape=rectangle] .label {
+    padding: 0 1.75rem;
+  }
+
+  .Button[data-size=large][data-shape=circle] .label {
+    width: calc(3.5rem - 2px);
+  }
 
 /* Widths */
 .Button[data-width=auto] {
@@ -346,7 +386,7 @@ button.Button {
 /**
   * Variant: brand-secondary
   */
-@value brand100, brand800, brand800 from "theme";
+@value brand100, brand800 from "theme";
 @value insetShadow100, raisedGray100 from "@outdoorsyco/ember-switchback/styles/shadow";
 
 .Button[data-variant=brand-secondary] {
@@ -402,7 +442,7 @@ button.Button {
 * Variant: brand-tertiary
 */
 @value gray200, gray300, gray500, gray700 from "@outdoorsyco/ember-switchback/styles/color";
-@value contentBackground, brand800, brand800 from "theme";
+@value contentBackground, brand800 from "theme";
 
 .Button[data-variant=brand-tertiary] {
   color: brand800;
@@ -443,6 +483,36 @@ button.Button {
   /* Loading */
   &[data-loading] .loading {
     background: contentBackground;
+  }
+}
+
+
+/**
+* Variant: light-green-secondary
+*/
+@value green100, green800 from "@outdoorsyco/ember-switchback/styles/color";
+
+.Button[data-variant=green-light-secondary] {
+  color: green800;
+  background: green100;
+  padding: 2px;
+  transition: all 0.5s;
+
+  .content {
+    background: contentBackground;
+  }
+
+  /* Focused */
+  &:focus,
+  &:hover,
+  &[data-focused=true] {
+    background: brand800;
+  }
+
+  /* Active */
+  &:active,
+  &[data-active] {
+    background: brand800;
   }
 }
 
