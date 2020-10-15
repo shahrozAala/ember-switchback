@@ -44,7 +44,7 @@
 
   <AnimatedContainer local-class="body">
     {{#animated-if this.expanded use=this.fadeTransition duration=300}}
-      <div {{style padding="y-1.5"}} data-test-body>
+      <div data-test-body>
         {{yield to="body"}}
       </div>
     {{/animated-if}}
