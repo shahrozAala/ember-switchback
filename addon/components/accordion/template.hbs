@@ -27,6 +27,7 @@
     @variant="green-light-secondary"
     @shape="circle"
     @size="small"
+    data-test-toggle
     aria-label={{if this.expanded this.switchback.labelForToggleClose this.switchback.labelForToggleOpen}}
     {{on "click" (fn (mut this.expanded) (not this.expanded))}}>
     <svg
