@@ -88,7 +88,7 @@ export default class Form extends Component {
        */
       yield this.inputRegistry.setEach('isTouched', false);
     } catch (error) {
-      if (error.name !== 'FormSubmit') {
+      if (error?.name !== 'FormSubmit') {
         throw error;
       }
 
