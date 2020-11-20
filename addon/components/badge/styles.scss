@@ -16,3 +16,10 @@
   background: brand100;
   color: brand800;
 }
+
+@value gray200, gray900 from "@outdoorsyco/ember-switchback/styles/color";
+
+.Badge[data-variant=gray] {
+  background: gray200;
+  color: gray900;
+}

@@ -20,6 +20,10 @@ module('Integration | Component | Badge', function(hooks) {
         <Badge @variant="brand">
           Label
         </Badge>
+
+        <Badge @variant="gray">
+          Label
+        </Badge>
       </Frame>
     `);
 
