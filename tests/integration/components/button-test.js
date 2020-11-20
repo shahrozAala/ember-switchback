@@ -17,364 +17,111 @@ module('Integration | Component | Button', function(hooks) {
       </svg>
 
       <Frame {{style padding="all-1"}}>
-        <Heading {{style margin="y-1"}}>gray-secondary</Heading>
-
-        <Button @size="tiny">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Tiny
-        </Button>
-
-        <Button @size="small">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Small
-        </Button>
-
-        <Button>
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Medium
-        </Button>
-
-        <Button @size="large">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Large
-        </Button>
-
-        <Button @disabled={{true}}>
-          Disabled
-        </Button>
-
-        <Button @active={{true}}>
-          Active
-        </Button>
-
-        <Button @focused={{true}}>
-          Focused
-        </Button>
-
-        <Button @errored={{true}}>
-          Errored
-        </Button>
-
-        <Button @loading={{true}}>
-          Loading
-        </Button>
-
-        <Heading {{style margin="bottom-1"}}>gray-tertiary</Heading>
-
-        <Button @variant="gray-tertiary" @size="tiny">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Tiny
-        </Button>
-
-        <Button @variant="gray-tertiary" @size="small">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Small
-        </Button>
-
-        <Button @variant="gray-tertiary">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Medium
-        </Button>
-
-        <Button @variant="gray-tertiary" @size="large">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Large
-        </Button>
-
-        <Button @variant="gray-tertiary" @disabled={{true}}>
-          Disabled
-        </Button>
-
-        <Button @variant="gray-tertiary" @active={{true}}>
-          Active
-        </Button>
-
-        <Button @variant="gray-tertiary" @focused={{true}}>
-          Focused
-        </Button>
-
-        <Button @variant="gray-tertiary" @errored={{true}}>
-          Errored
-        </Button>
-
-        <Button @variant="gray-tertiary" @loading={{true}}>
-          Loading
-        </Button>
-
-        <Heading {{style margin="y-1"}}>brand-primary</Heading>
-
-        <Button @variant="brand-primary" @size="tiny">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Tiny
-        </Button>
-
-        <Button @variant="brand-primary" @size="small">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Small
-        </Button>
-
-        <Button @variant="brand-primary">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Medium
-        </Button>
-
-        <Button @variant="brand-primary" @size="large">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Large
-        </Button>
-
-        <Button @variant="brand-primary" @disabled={{true}}>
-          Disabled
-        </Button>
-
-        <Button @variant="brand-primary" @active={{true}}>
-          Active
-        </Button>
-
-        <Button @variant="brand-primary" @focused={{true}}>
-          Focused
-        </Button>
-
-        <Button @variant="brand-primary" @errored={{true}}>
-          Errored
-        </Button>
-
-        <Button @variant="brand-primary" @loading={{true}}>
-          Loading
-        </Button>
-
-        <Heading {{style margin="y-1"}}>brand-secondary</Heading>
-
-        <Button @variant="brand-secondary" @size="tiny">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Tiny
-        </Button>
-
-        <Button @variant="brand-secondary" @size="small">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Small
-        </Button>
-
-        <Button @variant="brand-secondary">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Medium
-        </Button>
-
-        <Button @variant="brand-secondary" @size="large">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Large
-        </Button>
-
-        <Button @variant="brand-secondary" @disabled={{true}}>
-          Disabled
-        </Button>
-
-        <Button @variant="brand-secondary" @active={{true}}>
-          Active
-        </Button>
-
-        <Button @variant="brand-secondary" @focused={{true}}>
-          Focused
-        </Button>
-
-        <Button @variant="brand-secondary" @errored={{true}}>
-          Errored
-        </Button>
-
-        <Button @variant="brand-secondary" @loading={{true}}>
-          Loading
-        </Button>
-
-        <Heading {{style margin="y-1"}}>brand-tertiary</Heading>
-
-        <Button @variant="brand-tertiary" @size="tiny">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Tiny
-        </Button>
-
-        <Button @variant="brand-tertiary" @size="small">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Small
-        </Button>
-
-        <Button @variant="brand-tertiary">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Medium
-        </Button>
-
-        <Button @variant="brand-tertiary" @size="large">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Large
-        </Button>
-
-        <Button @variant="brand-tertiary" @disabled={{true}}>
-          Disabled
-        </Button>
-
-        <Button @variant="brand-tertiary" @active={{true}}>
-          Active
-        </Button>
-
-        <Button @variant="brand-tertiary" @focused={{true}}>
-          Focused
-        </Button>
-
-        <Button @variant="brand-tertiary" @errored={{true}}>
-          Errored
-        </Button>
-
-        <Button @variant="brand-tertiary" @loading={{true}}>
-          Loading
-        </Button>
-
-        <Heading {{style margin="y-1"}}>red-primary</Heading>
-
-        <Button @variant="red-primary" @size="tiny">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Tiny
-        </Button>
-
-        <Button @variant="red-primary" @size="small">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Small
-        </Button>
-
-        <Button @variant="red-primary">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Medium
-        </Button>
-
-        <Button @variant="red-primary" @size="large">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Large
-        </Button>
-
-        <Button @variant="red-primary" @disabled={{true}}>
-          Disabled
-        </Button>
-
-        <Button @variant="red-primary" @active={{true}}>
-          Active
-        </Button>
-
-        <Button @variant="red-primary" @focused={{true}}>
-          Focused
-        </Button>
-
-        <Button @variant="red-primary" @errored={{true}}>
-          Errored
-        </Button>
-
-        <Button @variant="red-primary" @loading={{true}}>
-          Loading
-        </Button>
-
-        <Heading {{style margin="y-1"}}>red-secondary</Heading>
-
-        <Button @variant="red-secondary" @size="tiny">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Tiny
-        </Button>
-
-        <Button @variant="red-secondary" @size="small">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Small
-        </Button>
-
-        <Button @variant="red-secondary">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Medium
-        </Button>
-
-        <Button @variant="red-secondary" @size="large">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Large
-        </Button>
-
-        <Button @variant="red-secondary" @disabled={{true}}>
-          Disabled
-        </Button>
-
-        <Button @variant="red-secondary" @active={{true}}>
-          Active
-        </Button>
-
-        <Button @variant="red-secondary" @focused={{true}}>
-          Focused
-        </Button>
-
-        <Button @variant="red-secondary" @errored={{true}}>
-          Errored
-        </Button>
-
-        <Button @variant="red-secondary" @loading={{true}}>
-          Loading
-        </Button>
-
-        <Heading {{style margin="y-1"}}>filter-activated</Heading>
-
-        <Button @variant="filter-activated" @size="small">
-          <svg>
-            <use xlink:href="#example-icon" />
-          </svg>
-          Small
-        </Button>
+        {{#each (array "gray-secondary" "gray-tertiary" "brand-primary" "brand-secondary" "brand-tertiary" "red-primary" "red-secondary" "filter-activated") as |variant|}}
+          <Heading {{style margin="y-1"}}>{{variant}}</Heading>
+
+          <Button @variant={{variant}} @size="tiny">
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+            Tiny
+          </Button>
+
+          <Button @variant={{variant}} @size="small">
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+            Small
+          </Button>
+
+          <Button @variant={{variant}}>
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+            Medium
+          </Button>
+
+          <Button @variant={{variant}} @size="large">
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+            Large
+          </Button>
+
+          <Button @variant={{variant}} @disabled={{true}}>
+            Disabled
+          </Button>
+
+          <Button @variant={{variant}} @active={{true}}>
+            Active
+          </Button>
+
+          <Button @variant={{variant}} @focused={{true}}>
+            Focused
+          </Button>
+
+          <Button @variant={{variant}} @errored={{true}}>
+            Errored
+          </Button>
+
+          <Button @variant={{variant}} @loading={{true}}>
+            Loading
+          </Button>
+
+          <Button @variant={{variant}} @shape="circle" @size="tiny" aria-label="button">
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+          </Button>
+
+          <Button @variant={{variant}} @shape="circle" @size="small" aria-label="button">
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+          </Button>
+
+          <Button @variant={{variant}} @shape="circle" aria-label="button">
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+          </Button>
+
+          <Button @variant={{variant}} @shape="circle" @size="large" aria-label="button">
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+          </Button>
+
+          <Button @variant={{variant}} @shape="circle" @disabled={{true}} aria-label="button">
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+          </Button>
+
+          <Button @variant={{variant}} @shape="circle" @active={{true}} aria-label="button">
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+          </Button>
+
+          <Button @variant={{variant}} @shape="circle" @focused={{true}} aria-label="button">
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+          </Button>
+
+          <Button @variant={{variant}} @shape="circle" @errored={{true}} aria-label="button">
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+          </Button>
+
+          <Button @variant={{variant}} @shape="circle" @loading={{true}} aria-label="button">
+            <svg>
+              <use xlink:href="#example-icon" />
+            </svg>
+          </Button>
+        {{/each}}
       </Frame>
     `);
 
