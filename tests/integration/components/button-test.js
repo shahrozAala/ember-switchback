@@ -17,7 +17,7 @@ module('Integration | Component | Button', function(hooks) {
       </svg>
 
       <Frame {{style padding="all-1"}}>
-        {{#each (array "gray-secondary" "gray-tertiary" "brand-primary" "brand-secondary" "brand-tertiary" "red-primary" "red-secondary" "filter-activated") as |variant|}}
+        {{#each (array "gray-secondary" "gray-tertiary" "brand-primary" "brand-secondary" "brand-tertiary" "red-primary" "red-secondary" "filter-activated" "green-light-secondary") as |variant|}}
           <Heading {{style margin="y-1"}}>{{variant}}</Heading>
 
           <Button @variant={{variant}} @size="tiny">
