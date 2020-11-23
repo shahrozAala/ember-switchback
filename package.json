@@ -106,7 +106,7 @@
     "prettier-stylelint": "^0.4.2",
     "qunit-dom": "^1.2.0",
     "sass": "^1.26.10",
-    "stylelint": "^13.6.1",
+    "stylelint": "^13.8.0",
     "stylelint-scss": "^3.18.0"
   },
   "engines": {
