@@ -2,15 +2,20 @@
   display: flex;
 }
 
+.Counter > * + * {
+  margin-left: 0.5rem;
+}
+
 .value {
   flex: 1;
-  min-width: 3rem;
+  width: 3ch;
   text-align: center;
   outline: none;
   cursor: default;
   border: none;
   padding: 0;
   appearance: textfield;
+  font-variant-numeric: tabular-nums;
 
   &::-webkit-inner-spin-button,
   &::-webkit-outer-spin-button {
