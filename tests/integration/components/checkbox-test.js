@@ -5,10 +5,10 @@ import { percySnapshot } from 'ember-percy';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Checkbox', function(hooks) {
+module('Integration | Component | Checkbox', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     this.set('trueValue', true);
     this.set('falseValue', false);
     this.set('mixedValue', 'mixed');
@@ -109,7 +109,7 @@ module('Integration | Component | Checkbox', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Can update value via click', async function(assert) {
+  test('Can update value via click', async function (assert) {
     this.set('value', 'mixed');
 
     await render(hbs`
@@ -136,7 +136,7 @@ module('Integration | Component | Checkbox', function(hooks) {
     assert.ok(this.value === true, 'False goes toto true.');
   });
 
-  test('Can update value via space', async function(assert) {
+  test('Can update value via space', async function (assert) {
     this.set('value', 'mixed');
 
     await render(hbs`
@@ -163,12 +163,12 @@ module('Integration | Component | Checkbox', function(hooks) {
     assert.ok(this.value === true, 'False goes toto true.');
   });
 
-  test('Can update value via @onChange', async function(assert) {
-    let onChangeNoAction = function() {
+  test('Can update value via @onChange', async function (assert) {
+    let onChangeNoAction = function () {
       return;
     };
 
-    let onChange = function(value) {
+    let onChange = function (value) {
       this.set('value', value);
     };
 

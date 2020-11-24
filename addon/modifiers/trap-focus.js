@@ -43,7 +43,7 @@ export default modifier((element, args, { disabled = false }) => {
  *
  * @param {HTMLElement} element - The element to focus
  */
-let setElementFocus = function(element) {
+let setElementFocus = function (element) {
   element.setAttribute('tabindex', '0');
 
   let x = window.scrollX,

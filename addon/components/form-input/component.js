@@ -191,7 +191,7 @@ export default class FormInput extends Component {
    * ```
    */
   @task
-  focusIn = function*() {
+  focusIn = function* () {
     /**
      * We want to make sure we don't trigger a focus out if we are also focusing in.
      * This allows for tabbing through compound inputs such as Radioset without
@@ -217,7 +217,7 @@ export default class FormInput extends Component {
    * @method focusOut
    */
   @task
-  focusOut = function*() {
+  focusOut = function* () {
     /**
      * Having a timeout ensures that compound fields such as Radioset can be tabbed
      * through without triggering the error message to show up until the Radioset as

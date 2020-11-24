@@ -130,7 +130,7 @@ export default class Modal extends Component {
    * to where it was before the modal was shown.
    */
   @task
-  hide = function*(options = { cancelled: false }) {
+  hide = function* (options = { cancelled: false }) {
     this.renderModal = false;
 
     if (this.previousFocusElement) {

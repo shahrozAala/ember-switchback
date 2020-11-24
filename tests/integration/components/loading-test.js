@@ -4,10 +4,10 @@ import { render } from '@ember/test-helpers';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Loading', function(hooks) {
+module('Integration | Component | Loading', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('It renders', async function(assert) {
+  test('It renders', async function (assert) {
     await render(hbs`
       <Loading />
     `);

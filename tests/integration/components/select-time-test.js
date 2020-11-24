@@ -4,10 +4,10 @@ import { render, click } from '@ember/test-helpers';
 import { percySnapshot } from 'ember-percy';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Select Time', function(hooks) {
+module('Integration | Component | Select Time', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     this.set('novalue', '');
     this.set('onchange', () => {});
     this.set('value', 5000);
@@ -71,7 +71,7 @@ module('Integration | Component | Select Time', function(hooks) {
     // assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Min and max adjusts options', async function(assert) {
+  test('Min and max adjusts options', async function (assert) {
     this.set('onchange', () => {});
     this.set('value', 2.5 * 60 * 60); // 2:30am
     this.set('min', 2 * 60 * 60); // 2:00am
@@ -95,7 +95,7 @@ module('Integration | Component | Select Time', function(hooks) {
     assert.dom('.ember-power-select-option').exists({ count: 9 }, 'Min and max works');
   });
 
-  test('Increment works', async function(assert) {
+  test('Increment works', async function (assert) {
     this.set('onchange', () => {});
     this.set('value', 9000); // 2:30am
     this.set('min', 7200); // 2:00am
@@ -121,7 +121,7 @@ module('Integration | Component | Select Time', function(hooks) {
     assert.dom('.ember-power-select-option').exists({ count: 25 }, 'Increment works');
   });
 
-  test('Selection values are correct', async function(assert) {
+  test('Selection values are correct', async function (assert) {
     this.set('onchange', () => {});
     this.set('value', 9000); // 2:30am
     this.set('min', 7200); // 2:00am

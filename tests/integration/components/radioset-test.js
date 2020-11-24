@@ -5,10 +5,10 @@ import { percySnapshot } from 'ember-percy';
 import hbs from 'htmlbars-inline-precompile';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 
-module('Integration | Component | Radioset', function(hooks) {
+module('Integration | Component | Radioset', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     this.set('value', 'one');
     this.set('emptyValue', '');
 
@@ -58,7 +58,7 @@ module('Integration | Component | Radioset', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Keyboard navigation works', async function(assert) {
+  test('Keyboard navigation works', async function (assert) {
     this.set('value', '');
 
     await render(hbs`
@@ -90,12 +90,12 @@ module('Integration | Component | Radioset', function(hooks) {
     assert.dom('[data-option-three]').isFocused();
   });
 
-  test('Can update value via @onChange', async function(assert) {
-    let onChangeNoAction = function() {
+  test('Can update value via @onChange', async function (assert) {
+    let onChangeNoAction = function () {
       return;
     };
 
-    let onChange = function(value) {
+    let onChange = function (value) {
       this.set('value', value);
     };
 
@@ -127,8 +127,8 @@ module('Integration | Component | Radioset', function(hooks) {
     assert.ok(this.value === 'one', 'Value updated via @onChange');
   });
 
-  test('Keyboard navigation on textarea and input should not change the radioset selection', async function(assert) {
-    let onChangeNoAction = function() {
+  test('Keyboard navigation on textarea and input should not change the radioset selection', async function (assert) {
+    let onChangeNoAction = function () {
       return;
     };
 
@@ -160,7 +160,7 @@ module('Integration | Component | Radioset', function(hooks) {
     assert.dom('[data-option-two]').isNotFocused();
   });
 
-  test('Validation works', async function(assert) {
+  test('Validation works', async function (assert) {
     let noop = () => {};
 
     this.set('value', '');

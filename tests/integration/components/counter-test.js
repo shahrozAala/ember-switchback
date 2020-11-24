@@ -5,10 +5,10 @@ import hbs from 'htmlbars-inline-precompile';
 import { setupRenderingTest } from 'ember-qunit';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 
-module('Integration | Component | Counter', function(hooks) {
+module('Integration | Component | Counter', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     this.set('value', '2');
 
     await render(hbs`
@@ -67,8 +67,8 @@ module('Integration | Component | Counter', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('It increments and decrements respecting the step value', async function(assert) {
-    let onChange = async function(value) {
+  test('It increments and decrements respecting the step value', async function (assert) {
+    let onChange = async function (value) {
       this.set('value', value);
     };
 
@@ -102,8 +102,8 @@ module('Integration | Component | Counter', function(hooks) {
     assert.equal(this.value, 0);
   });
 
-  test("It snaps to max and won't go higher", async function(assert) {
-    let onChange = async function(value) {
+  test("It snaps to max and won't go higher", async function (assert) {
+    let onChange = async function (value) {
       this.set('value', value);
     };
 
@@ -126,8 +126,8 @@ module('Integration | Component | Counter', function(hooks) {
     assert.equal(this.value, 10);
   });
 
-  test("It snaps to min and won't go lower", async function(assert) {
-    let onChange = async function(value) {
+  test("It snaps to min and won't go lower", async function (assert) {
+    let onChange = async function (value) {
       this.set('value', value);
     };
 
@@ -150,8 +150,8 @@ module('Integration | Component | Counter', function(hooks) {
     assert.equal(this.value, 10);
   });
 
-  test('Keyboard manipulation works', async function(assert) {
-    let onChange = async function(value) {
+  test('Keyboard manipulation works', async function (assert) {
+    let onChange = async function (value) {
       this.set('value', value);
     };
 

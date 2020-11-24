@@ -5,10 +5,10 @@ import { percySnapshot } from 'ember-percy';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Frame', function(hooks) {
+module('Integration | Component | Frame', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     await render(hbs`
       <Frame>
         default
@@ -89,7 +89,7 @@ module('Integration | Component | Frame', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Content renders', async function(assert) {
+  test('Content renders', async function (assert) {
     await render(hbs`
       <Frame
         data-test-frame>
@@ -100,14 +100,14 @@ module('Integration | Component | Frame', function(hooks) {
     assert.dom('[data-test-frame]').hasText('default');
   });
 
-  test('onClick and onKeyDown works', async function(assert) {
+  test('onClick and onKeyDown works', async function (assert) {
     assert.expect(3);
 
-    this.set('onClick', function() {
+    this.set('onClick', function () {
       assert.deepEqual(true, true, 'onClick function gets called.');
     });
 
-    this.set('onKeyDown', function() {
+    this.set('onKeyDown', function () {
       assert.deepEqual(true, true, 'onKeyDown function gets called.');
     });
 
@@ -126,7 +126,7 @@ module('Integration | Component | Frame', function(hooks) {
     await triggerKeyEvent('[data-test-frame]', 'keydown', 65 /* a */);
   });
 
-  test('Frame not focusable without onKeyDown action', async function(assert) {
+  test('Frame not focusable without onKeyDown action', async function (assert) {
     await render(hbs`
       <Frame
         data-test-frame>
@@ -139,7 +139,7 @@ module('Integration | Component | Frame', function(hooks) {
       .hasAttribute('tabindex', '-1', 'Frame can not be tabbed on to.');
   });
 
-  test('Arguments get applied as data attributes', async function(assert) {
+  test('Arguments get applied as data attributes', async function (assert) {
     await render(hbs`
       <Frame
         @variant="no-style"
@@ -158,7 +158,7 @@ module('Integration | Component | Frame', function(hooks) {
     assert.dom('[data-test-frame').hasAttribute('data-selected', 'true', '@selected');
   });
 
-  test('Can override element tagName', async function(assert) {
+  test('Can override element tagName', async function (assert) {
     await render(hbs`
       <Frame @tagName="section">
         Label

@@ -5,10 +5,10 @@ import hbs from 'htmlbars-inline-precompile';
 import { percySnapshot } from 'ember-percy';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 
-module('Unit | Service | prompt', function(hooks) {
+module('Unit | Service | prompt', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Prompts gets added to registry and renders', async function(assert) {
+  test('Prompts gets added to registry and renders', async function (assert) {
     let prompt = this.owner.lookup('service:prompt');
 
     await render(hbs`
@@ -33,7 +33,7 @@ module('Unit | Service | prompt', function(hooks) {
     assert.dom('[data-test-modal]').exists({ count: 2 });
   });
 
-  test('Custom data passed through', async function(assert) {
+  test('Custom data passed through', async function (assert) {
     assert.expect(3);
     let prompt = this.owner.lookup('service:prompt');
 
@@ -56,7 +56,7 @@ module('Unit | Service | prompt', function(hooks) {
     await click('[data-test-accept]');
   });
 
-  test('Prompts accepting works', async function(assert) {
+  test('Prompts accepting works', async function (assert) {
     assert.expect(1);
     let prompt = this.owner.lookup('service:prompt');
 
@@ -77,7 +77,7 @@ module('Unit | Service | prompt', function(hooks) {
     await click('[data-test-accept]');
   });
 
-  test('Prompts cancelling works', async function(assert) {
+  test('Prompts cancelling works', async function (assert) {
     assert.expect(1);
 
     let prompt = this.owner.lookup('service:prompt');
@@ -99,7 +99,7 @@ module('Unit | Service | prompt', function(hooks) {
     await click('[data-test-cancel]');
   });
 
-  test('Question prompt a11y and percy', async function(assert) {
+  test('Question prompt a11y and percy', async function (assert) {
     assert.expect(3);
 
     let prompt = this.owner.lookup('service:prompt');
@@ -143,7 +143,7 @@ module('Unit | Service | prompt', function(hooks) {
     await click('[data-test-cancel]');
   });
 
-  test('Inform prompt a11y and percy', async function(assert) {
+  test('Inform prompt a11y and percy', async function (assert) {
     assert.expect(3);
 
     let prompt = this.owner.lookup('service:prompt');

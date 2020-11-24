@@ -5,10 +5,10 @@ import { percySnapshot } from 'ember-percy';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | rating', function(hooks) {
+module('Integration | Component | rating', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     await render(hbs`
       <Frame {{style padding="all-1.5"}}>
         <Rating
@@ -114,7 +114,7 @@ module('Integration | Component | rating', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Count gets shown', async function(assert) {
+  test('Count gets shown', async function (assert) {
     await render(hbs`
       <Rating
         @rating={{4.4}}
@@ -124,7 +124,7 @@ module('Integration | Component | rating', function(hooks) {
     assert.equal(this.element.textContent.trim(), '(20)');
   });
 
-  test('Percentage is correct', async function(assert) {
+  test('Percentage is correct', async function (assert) {
     await render(hbs`
       <Rating @rating={{4.4}} />
     `);

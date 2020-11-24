@@ -6,10 +6,10 @@ import { animationsSettled } from 'ember-animated/test-support';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Accordion', function(hooks) {
+module('Integration | Component | Accordion', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     await render(hbs`
       <Frame {{style padding="all-1"}}>
         <Accordion>
@@ -41,7 +41,7 @@ module('Integration | Component | Accordion', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('It can open and close', async function(assert) {
+  test('It can open and close', async function (assert) {
     await render(hbs`
       <Frame {{style padding="all-1"}}>
         <Accordion data-test-accordion>

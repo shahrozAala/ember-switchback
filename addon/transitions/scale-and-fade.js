@@ -7,7 +7,7 @@ import { parallel } from 'ember-animated';
  * Transition used by modal when showing and hiding.
  */
 // eslint-disable-next-line require-yield
-export default function*({ removedSprites, insertedSprites, keptSprites, duration }) {
+export default function* ({ removedSprites, insertedSprites, keptSprites, duration }) {
   removedSprites.forEach(sprite => {
     if (sprite.revealed) {
       parallel(opacity(sprite, { to: 0, duration }), scale(sprite, { from: 1, to: 0.9, duration }));

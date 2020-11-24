@@ -17,7 +17,7 @@ import move from 'ember-animated/motions/move';
  */
 export default class Slideup extends Component {
   // eslint-disable-next-line require-yield
-  slideupTransition = function*({ removedSprites, insertedSprites, duration }) {
+  slideupTransition = function* ({ removedSprites, insertedSprites, duration }) {
     insertedSprites.forEach(sprite => {
       sprite.applyStyles({ transition: 'none' });
       sprite.startAtPixel({ y: window.innerHeight });
@@ -32,7 +32,7 @@ export default class Slideup extends Component {
   };
 
   // eslint-disable-next-line require-yield
-  overlayTransition = function*({ removedSprites, insertedSprites, duration }) {
+  overlayTransition = function* ({ removedSprites, insertedSprites, duration }) {
     insertedSprites.forEach(sprite => {
       sprite.applyStyles({ opacity: '0' });
       opacity(sprite, { to: 1, duration });

@@ -5,10 +5,10 @@ import hbs from 'htmlbars-inline-precompile';
 import { setupRenderingTest } from 'ember-qunit';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 
-module('Integration | Component | Fieldset', function(hooks) {
+module('Integration | Component | Fieldset', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     this.set('number', '');
     this.set('expiry', '');
     this.set('vcc', '');

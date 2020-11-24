@@ -1,8 +1,8 @@
 import { maxlength } from '@outdoorsyco/ember-switchback/validators/maxlength';
 import { module, test } from 'qunit';
 
-module('Unit | Validators | maxlength', function() {
-  test('#maxlength', function(assert) {
+module('Unit | Validators | maxlength', function () {
+  test('#maxlength', function (assert) {
     assert.equal(maxlength(), true, 'Passing no arguments it returns true');
     assert.equal(maxlength(8), true, 'Passing one arg it returns true');
     assert.equal(

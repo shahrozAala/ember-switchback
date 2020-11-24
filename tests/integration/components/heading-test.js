@@ -4,10 +4,10 @@ import { render } from '@ember/test-helpers';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Heading', function(hooks) {
+module('Integration | Component | Heading', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('A11y', async function(assert) {
+  test('A11y', async function (assert) {
     await render(hbs`
       <Heading>
         template block text
@@ -18,7 +18,7 @@ module('Integration | Component | Heading', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Can set heading level', async function(assert) {
+  test('Can set heading level', async function (assert) {
     await render(hbs`
       <Heading @level="1">
         template block text

@@ -1,8 +1,8 @@
 import { min } from '@outdoorsyco/ember-switchback/validators/min';
 import { module, test } from 'qunit';
 
-module('Unit | Validators | min', function() {
-  test('#min', function(assert) {
+module('Unit | Validators | min', function () {
+  test('#min', function (assert) {
     assert.expect(7);
 
     assert.equal(min(), true, 'Passing no arguments it returns true');

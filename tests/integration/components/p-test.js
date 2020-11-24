@@ -4,10 +4,10 @@ import { render } from '@ember/test-helpers';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | P', function(hooks) {
+module('Integration | Component | P', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('A11y', async function(assert) {
+  test('A11y', async function (assert) {
     await render(hbs`
       <P>
         template block text

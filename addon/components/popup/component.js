@@ -64,7 +64,7 @@ export default class Popup extends Component {
   }
 
   @task
-  dismissTask = function*(event) {
+  dismissTask = function* (event) {
     yield timeout(200);
     tryInvoke(this.args, 'onDismiss', [event]);
   };

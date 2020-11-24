@@ -6,10 +6,10 @@ import { animationsSettled } from 'ember-animated/test-support';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Menu Button', function(hooks) {
+module('Integration | Component | Menu Button', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     this.set('action', () => {});
     this.set('options', [
       { label: 'Edit', icon: 'edit', action: this.action },
@@ -81,7 +81,7 @@ module('Integration | Component | Menu Button', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Can select an option with mouse', async function(assert) {
+  test('Can select an option with mouse', async function (assert) {
     assert.expect(2);
 
     this.set('action', async () => {
@@ -118,7 +118,7 @@ module('Integration | Component | Menu Button', function(hooks) {
     await click('[data-test-option]:first-of-type');
   });
 
-  test('Can navigate and select an option with keyboard', async function(assert) {
+  test('Can navigate and select an option with keyboard', async function (assert) {
     assert.expect(5);
 
     this.set('action', async () => {

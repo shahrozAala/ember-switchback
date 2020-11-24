@@ -5,10 +5,10 @@ import { percySnapshot } from 'ember-percy';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Close', function(hooks) {
+module('Integration | Component | Close', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     await render(hbs`
       <Frame {{style padding="all-2" margin="all-1"}}>
         <Close />

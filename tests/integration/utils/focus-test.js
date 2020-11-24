@@ -4,10 +4,10 @@ import { render } from '@ember/test-helpers';
 import { getTabableElements } from '@outdoorsyco/ember-switchback/utils/focus';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Button', function(hooks) {
+module('Integration | Component | Button', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Gets correct tabbable elements', async function(assert) {
+  test('Gets correct tabbable elements', async function (assert) {
     await render(hbs`
       <div data-test-element>
         <input />

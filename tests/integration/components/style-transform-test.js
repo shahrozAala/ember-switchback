@@ -3,10 +3,10 @@ import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | style transform', function(hooks) {
+module('Integration | Component | style transform', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('classes gets applied to html element', async function(assert) {
+  test('classes gets applied to html element', async function (assert) {
     await render(hbs`
       <div
         data-test-element
@@ -19,7 +19,7 @@ module('Integration | Component | style transform', function(hooks) {
     assert.dom('[data-test-element]').hasClass('text-font100');
   });
 
-  test('classes gets applied to component', async function(assert) {
+  test('classes gets applied to component', async function (assert) {
     await render(hbs`
       <AstTestHelper
         data-test-element
@@ -45,7 +45,7 @@ module('Integration | Component | style transform', function(hooks) {
     assert.equal(classList.length, 6);
   });
 
-  test('classes gets gets merged into existing classes', async function(assert) {
+  test('classes gets gets merged into existing classes', async function (assert) {
     await render(hbs`
       <div
         class="test"
@@ -60,7 +60,7 @@ module('Integration | Component | style transform', function(hooks) {
     assert.dom('[data-test-element]').hasClass('test');
   });
 
-  test('local-class helper works with style concatting', async function(assert) {
+  test('local-class helper works with style concatting', async function (assert) {
     await render(hbs`
       <AstTestHelperTwo data-test-element>
         text
@@ -77,7 +77,7 @@ module('Integration | Component | style transform', function(hooks) {
     assert.equal(classList.length, 9);
   });
 
-  test('local-class helper works with style', async function(assert) {
+  test('local-class helper works with style', async function (assert) {
     await render(hbs`
       <AstTestHelperThree data-test-element>
         text
@@ -93,7 +93,7 @@ module('Integration | Component | style transform', function(hooks) {
     assert.equal(classList.length, 8);
   });
 
-  test('local-class helper works with style when concatting', async function(assert) {
+  test('local-class helper works with style when concatting', async function (assert) {
     await render(hbs`
       <AstTestHelperTwo data-test-element>
         text
@@ -110,7 +110,7 @@ module('Integration | Component | style transform', function(hooks) {
     assert.equal(classList.length, 9);
   });
 
-  test('local-class helper works with style when no textNode', async function(assert) {
+  test('local-class helper works with style when no textNode', async function (assert) {
     await render(hbs`
       <AstTestHelperFour data-test-element>
         text

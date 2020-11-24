@@ -6,11 +6,11 @@ const Router = AddonDocsRouter.extend({
   rootURL: config.rootURL,
 });
 
-Router.map(function() {
-  docsRoute(this, function() {
+Router.map(function () {
+  docsRoute(this, function () {
     this.route('breakpoints');
 
-    this.route('styles', function() {
+    this.route('styles', function () {
       this.route('background');
       this.route('margin');
       this.route('padding');
@@ -21,7 +21,7 @@ Router.map(function() {
       this.route('display');
     });
 
-    this.route('scales', function() {
+    this.route('scales', function () {
       this.route('colors');
       this.route('shadows');
       this.route('typography');
@@ -29,19 +29,19 @@ Router.map(function() {
       this.route('text-styles');
     });
 
-    this.route('typography', function() {
+    this.route('typography', function () {
       this.route('heading');
       this.route('paragraph');
       this.route('text');
       this.route('list');
     });
 
-    this.route('buttons', function() {
+    this.route('buttons', function () {
       this.route('button');
       this.route('menu-button');
     });
 
-    this.route('forms', function() {
+    this.route('forms', function () {
       this.route('form');
       this.route('fieldset');
       this.route('input');
@@ -56,7 +56,7 @@ Router.map(function() {
       this.route('rater');
     });
 
-    this.route('modals', function() {
+    this.route('modals', function () {
       this.route('modal');
       this.route('prompts');
       this.route('popup');
@@ -68,13 +68,13 @@ Router.map(function() {
       this.route('layout-question');
     });
 
-    this.route('layout', function() {
+    this.route('layout', function () {
       this.route('accordion');
       this.route('frame');
       this.route('hr');
     });
 
-    this.route('utility', function() {
+    this.route('utility', function () {
       this.route('badge');
       this.route('close');
       this.route('like');

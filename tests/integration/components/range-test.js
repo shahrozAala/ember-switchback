@@ -9,11 +9,11 @@ import {
   moveMaxToPercent,
 } from '@outdoorsyco/ember-switchback/test-support/helpers/range';
 
-module('Integration | Component | Range', function(hooks) {
+module('Integration | Component | Range', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
-    let onChange = async function(value) {
+  test('Percy and a11y', async function (assert) {
+    let onChange = async function (value) {
       this.set('minValue', value.min);
       this.set('maxValue', value.max);
     };
@@ -58,8 +58,8 @@ module('Integration | Component | Range', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Max knob works via mouse', async function(assert) {
-    let onChange = async function(value) {
+  test('Max knob works via mouse', async function (assert) {
+    let onChange = async function (value) {
       this.set('minValue', value.min);
       this.set('maxValue', value.max);
     };
@@ -96,8 +96,8 @@ module('Integration | Component | Range', function(hooks) {
     assert.equal(this.maxValue, 100);
   });
 
-  test('Min knob works via mouse', async function(assert) {
-    let onChange = async function(value) {
+  test('Min knob works via mouse', async function (assert) {
+    let onChange = async function (value) {
       this.set('minValue', value.min);
       this.set('maxValue', value.max);
     };
@@ -135,8 +135,8 @@ module('Integration | Component | Range', function(hooks) {
     assert.equal(this.maxValue, 100);
   });
 
-  test('Max knob works via keyboard', async function(assert) {
-    let onChange = async function(value) {
+  test('Max knob works via keyboard', async function (assert) {
+    let onChange = async function (value) {
       this.set('minValue', value.min);
       this.set('maxValue', value.max);
     };
@@ -182,8 +182,8 @@ module('Integration | Component | Range', function(hooks) {
     assert.equal(this.minValue, 10);
   });
 
-  test('Min knob works via keyboard', async function(assert) {
-    let onChange = async function(value) {
+  test('Min knob works via keyboard', async function (assert) {
+    let onChange = async function (value) {
       this.set('minValue', value.min);
       this.set('maxValue', value.max);
     };

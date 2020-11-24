@@ -63,7 +63,7 @@ export default class Form extends Component {
    * @param {event} event The event that triggered the form submission
    */
   @task()
-  onSubmit = function*(event) {
+  onSubmit = function* (event) {
     if (event && event.preventDefault) {
       event.preventDefault();
     }
@@ -94,7 +94,7 @@ export default class Form extends Component {
 
       this.onSubmitError = get(error, 'message');
 
-      next(this, function() {
+      next(this, function () {
         let errorElement = document.querySelector('[data-form-error]');
 
         if (errorElement) {

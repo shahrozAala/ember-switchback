@@ -5,10 +5,10 @@ import hbs from 'htmlbars-inline-precompile';
 import { setupRenderingTest } from 'ember-qunit';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 
-module('Integration | Component | TextInput + TextareaInput', function(hooks) {
+module('Integration | Component | TextInput + TextareaInput', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     this.set('emptyValue', '');
     this.set('value', '20.00');
 
@@ -221,8 +221,8 @@ module('Integration | Component | TextInput + TextareaInput', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('@onChange works', async function(assert) {
-    let onChange = function(value) {
+  test('@onChange works', async function (assert) {
+    let onChange = function (value) {
       this.set('value', value);
     };
 

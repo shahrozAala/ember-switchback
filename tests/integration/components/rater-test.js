@@ -5,10 +5,10 @@ import { percySnapshot } from 'ember-percy';
 import hbs from 'htmlbars-inline-precompile';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 
-module('Integration | Component | Rater', function(hooks) {
+module('Integration | Component | Rater', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     this.set('rating', 0);
     this.set('midRating', 2);
 
@@ -68,8 +68,8 @@ module('Integration | Component | Rater', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Value binds and validation works', async function(assert) {
-    let onChange = async function(rating) {
+  test('Value binds and validation works', async function (assert) {
+    let onChange = async function (rating) {
       this.set('rating', rating);
     };
     let onSubmit = async () => true;
@@ -128,8 +128,8 @@ module('Integration | Component | Rater', function(hooks) {
     assert.equal(this.rating, 1);
   });
 
-  test('Can update value via keyboard', async function(assert) {
-    let onChange = async function(rating) {
+  test('Can update value via keyboard', async function (assert) {
+    let onChange = async function (rating) {
       this.set('rating', rating);
     };
 

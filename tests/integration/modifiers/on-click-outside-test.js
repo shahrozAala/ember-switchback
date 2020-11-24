@@ -3,10 +3,10 @@ import { setupRenderingTest } from 'ember-qunit';
 import { render, click } from '@ember/test-helpers';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Element Modifier | on-click-outside', function(hooks) {
+module('Integration | Element Modifier | on-click-outside', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('It works', async function(assert) {
+  test('It works', async function (assert) {
     assert.expect(1);
 
     let onClick = () => {

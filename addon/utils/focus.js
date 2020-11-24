@@ -85,7 +85,5 @@ export function focusFirstElement({ scope = document.body }) {
  * @param {HTMLElement} [params.scope=document.body] - And element in which the focus must stay
  */
 export function focusLastElement({ scope = document.body }) {
-  getTabableElements(scope)
-    .pop()
-    .focus();
+  getTabableElements(scope).pop().focus();
 }

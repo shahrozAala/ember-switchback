@@ -12,7 +12,7 @@ export default class FieldsetBasicUsageComponent extends Component {
   @tracked options = ['Canada', 'United Sates', 'Mexico'];
 
   @task
-  onSubmit = function*() {
+  onSubmit = function* () {
     yield timeout(1000);
     let error = new Error('Error saving form');
     error.name = 'FormSubmit';

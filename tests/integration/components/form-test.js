@@ -6,12 +6,12 @@ import { render, click, waitFor } from '@ember/test-helpers';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import { setupAnimationTest } from 'ember-animated/test-support';
 
-module('Integration | Component | Form', function(hooks) {
+module('Integration | Component | Form', function (hooks) {
   setupRenderingTest(hooks);
   setupAnimationTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
-    let onSubmit = async function() {
+  test('Percy and a11y', async function (assert) {
+    let onSubmit = async function () {
       let error = new Error('Error saving form');
       error.name = 'FormSubmit';
       throw error;
@@ -105,8 +105,8 @@ module('Integration | Component | Form', function(hooks) {
     percySnapshot(assert);
   });
 
-  test('Validation error messages show after submit', async function(assert) {
-    let onSubmit = async function() {};
+  test('Validation error messages show after submit', async function (assert) {
+    let onSubmit = async function () {};
 
     this.set('onSubmit', onSubmit);
 
@@ -164,8 +164,8 @@ module('Integration | Component | Form', function(hooks) {
     assert.dom('[data-test-input-error]').exists({ count: 3 });
   });
 
-  test('Error returned from onSubmit shows', async function(assert) {
-    let onSubmit = async function() {
+  test('Error returned from onSubmit shows', async function (assert) {
+    let onSubmit = async function () {
       let error = new Error('Error saving form');
       error.name = 'FormSubmit';
       throw error;
@@ -202,8 +202,8 @@ module('Integration | Component | Form', function(hooks) {
     assert.dom('[data-test-form-error]').hasText('Error saving form');
   });
 
-  test('Submit button shows loading state while onSubmit is in progress', async function(assert) {
-    let onSubmit = async function() {
+  test('Submit button shows loading state while onSubmit is in progress', async function (assert) {
+    let onSubmit = async function () {
       return new Promise(resolve => {
         setTimeout(resolve, 1000);
       });
@@ -230,8 +230,8 @@ module('Integration | Component | Form', function(hooks) {
     assert.dom('[data-submit-button]').hasAttribute('data-loading', 'true');
   });
 
-  test("Disabled inputs don't stop form from submitting", async function(assert) {
-    let onSubmit = async function() {
+  test("Disabled inputs don't stop form from submitting", async function (assert) {
+    let onSubmit = async function () {
       let error = new Error('Error saving form');
       error.name = 'FormSubmit';
       throw error;
@@ -270,8 +270,8 @@ module('Integration | Component | Form', function(hooks) {
     assert.dom('[data-test-form-error]').hasText('Error saving form');
   });
 
-  test("Inputs removed after first render don't cause errors", async function(assert) {
-    let onSubmit = async function() {
+  test("Inputs removed after first render don't cause errors", async function (assert) {
+    let onSubmit = async function () {
       let error = new Error('Error saving form');
       error.name = 'FormSubmit';
       throw error;

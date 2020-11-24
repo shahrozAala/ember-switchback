@@ -5,10 +5,10 @@ import { percySnapshot } from 'ember-percy';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Toggle', function(hooks) {
+module('Integration | Component | Toggle', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     this.set('trueValue', true);
     this.set('falseValue', false);
     this.set('nonbooleanValue', 'foo');
@@ -63,7 +63,7 @@ module('Integration | Component | Toggle', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Can update value via click', async function(assert) {
+  test('Can update value via click', async function (assert) {
     this.set('value', 'foo');
 
     await render(hbs`
@@ -89,7 +89,7 @@ module('Integration | Component | Toggle', function(hooks) {
     assert.ok(this.value === true, 'False goes to true.');
   });
 
-  test('Can update value via space', async function(assert) {
+  test('Can update value via space', async function (assert) {
     this.set('value', 'foo');
 
     await render(hbs`
@@ -115,12 +115,12 @@ module('Integration | Component | Toggle', function(hooks) {
     assert.ok(this.value === true, 'False goes toto true.');
   });
 
-  test('Calls the onChange action with the correct value', async function(assert) {
+  test('Calls the onChange action with the correct value', async function (assert) {
     assert.expect(1);
 
     this.set('value', 'false');
 
-    this.set('onChange', function(value) {
+    this.set('onChange', function (value) {
       assert.ok(value === true, 'onChange called with opposite of initial value.');
     });
 
@@ -137,14 +137,14 @@ module('Integration | Component | Toggle', function(hooks) {
     await click('[data-test-toggle]');
   });
 
-  test('Disabled is disabled', async function(assert) {
+  test('Disabled is disabled', async function (assert) {
     assert.expect(1);
 
     this.set('value', false);
     this.set('disabled', true);
 
     // expect the disabled toggle to not call the onChange action. Error if it does.
-    this.set('onChange', function(value) {
+    this.set('onChange', function (value) {
       assert.ok(value === true, 'this assert should not be called');
     });
 

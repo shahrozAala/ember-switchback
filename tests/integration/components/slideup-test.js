@@ -6,10 +6,10 @@ import { animationsSettled } from 'ember-animated/test-support';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Slideup', function(hooks) {
+module('Integration | Component | Slideup', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     await render(hbs`
       <Switchback />
       <Frame @padding="all-1" @margin="all-1">
@@ -32,7 +32,7 @@ module('Integration | Component | Slideup', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Calls onDismiss', async function(assert) {
+  test('Calls onDismiss', async function (assert) {
     assert.expect(3);
 
     this.set('show', true);
@@ -65,7 +65,7 @@ module('Integration | Component | Slideup', function(hooks) {
     assert.dom('[data-test-overlay]').doesNotExist('Slideup hides when show is false');
   });
 
-  test('Drag to dismiss works', async function(assert) {
+  test('Drag to dismiss works', async function (assert) {
     assert.expect(2);
 
     this.set('onDismiss', () => {

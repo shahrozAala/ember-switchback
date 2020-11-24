@@ -45,7 +45,7 @@ export default class Prompts extends Component {
    * @param {object} options Any data that the user may want to pass through
    */
   @task
-  accept = function*(prompt, modal, ...options) {
+  accept = function* (prompt, modal, ...options) {
     yield modal.close();
     prompt.accept(...options);
   };
@@ -57,7 +57,7 @@ export default class Prompts extends Component {
    * @param {object} options Any data that the user may want to pass through
    */
   @task
-  cancel = function*(prompt, modal, ...options) {
+  cancel = function* (prompt, modal, ...options) {
     yield modal.close();
     prompt.cancel(...options);
   };

@@ -5,10 +5,10 @@ import { percySnapshot } from 'ember-percy';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Button', function(hooks) {
+module('Integration | Component | Button', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     await render(hbs`
       <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
         <symbol id="example-icon" viewBox="0 0 448 512">
@@ -132,7 +132,7 @@ module('Integration | Component | Button', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Content renders', async function(assert) {
+  test('Content renders', async function (assert) {
     await render(hbs`
       <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
         <symbol id="example-icon" viewBox="0 0 448 512">
@@ -151,7 +151,7 @@ module('Integration | Component | Button', function(hooks) {
     assert.dom('[data-test-button]').hasText('Medium');
   });
 
-  test('Arguments get applied as data attributes', async function(assert) {
+  test('Arguments get applied as data attributes', async function (assert) {
     await render(hbs`
       <Button
         @variant="brand-primary"
@@ -179,7 +179,7 @@ module('Integration | Component | Button', function(hooks) {
     assert.dom('button').hasAttribute('type', 'submit', '@type');
   });
 
-  test('Loading argument disabled button and shows loading indicator', async function(assert) {
+  test('Loading argument disabled button and shows loading indicator', async function (assert) {
     await render(hbs`
       <Button @loading={{true}} data-test-button>
         Label
@@ -194,7 +194,7 @@ module('Integration | Component | Button', function(hooks) {
     assert.dom('[data-test-loading]').exists('Loading spinner is rendered');
   });
 
-  test('Can override element tagName', async function(assert) {
+  test('Can override element tagName', async function (assert) {
     await render(hbs`
       <Button @tagName="a">
         Label

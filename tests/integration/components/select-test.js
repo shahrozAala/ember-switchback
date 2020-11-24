@@ -4,10 +4,10 @@ import { render, click } from '@ember/test-helpers';
 import { percySnapshot } from 'ember-percy';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Select', function(hooks) {
+module('Integration | Component | Select', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     this.set('novalue', '');
     this.set('onchange', () => {});
     this.set('value', 'Canada');

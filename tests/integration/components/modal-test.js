@@ -5,10 +5,10 @@ import { percySnapshot } from 'ember-percy';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | Modal', function(hooks) {
+module('Integration | Component | Modal', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     await render(hbs`
       <Switchback />
       <Modal {{style padding="all-1.5"}} @maxWidth="30" as |m|>
@@ -43,10 +43,10 @@ module('Integration | Component | Modal', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('Can close with ESC, onClose gets called when modal closes', async function(assert) {
+  test('Can close with ESC, onClose gets called when modal closes', async function (assert) {
     assert.expect(1);
 
-    this.set('onClose', function(options) {
+    this.set('onClose', function (options) {
       assert.ok(options.cancelled, 'onClose function gets called after pressing ESC.');
     });
 
@@ -64,10 +64,10 @@ module('Integration | Component | Modal', function(hooks) {
     await triggerKeyEvent('[data-test-modal]', 'keydown', 27 /* ESC */);
   });
 
-  test('Can close with click on overlay', async function(assert) {
+  test('Can close with click on overlay', async function (assert) {
     assert.expect(1);
 
-    this.set('onClose', function(options) {
+    this.set('onClose', function (options) {
       assert.ok(options.cancelled, 'onClose function gets called after clicking overlay.');
     });
 
@@ -83,10 +83,10 @@ module('Integration | Component | Modal', function(hooks) {
     await click('[data-test-overlay');
   });
 
-  test('Can close via yielded action', async function(assert) {
+  test('Can close via yielded action', async function (assert) {
     assert.expect(2);
 
-    this.set('onClose', function(options) {
+    this.set('onClose', function (options) {
       assert.ok(!options.cancelled, 'onClose function gets called after clicking overlay.');
     });
 
@@ -106,7 +106,7 @@ module('Integration | Component | Modal', function(hooks) {
     assert.dom('[data-test-modal]').doesNotExist();
   });
 
-  test('closeOnEsc disables closing modal via clicking on overlay', async function(assert) {
+  test('closeOnEsc disables closing modal via clicking on overlay', async function (assert) {
     await render(hbs`
       <Switchback />
       <Modal @closeOnEsc={{false}}>
@@ -119,7 +119,7 @@ module('Integration | Component | Modal', function(hooks) {
     assert.dom('[data-test-overlay]').hasAttribute('data-enabled', 'false');
   });
 
-  test('Verify binding of size (fullscreen=false)', async function(assert) {
+  test('Verify binding of size (fullscreen=false)', async function (assert) {
     await render(hbs`
       <Switchback />
       <Modal @minWidth={{1}}>
@@ -132,7 +132,7 @@ module('Integration | Component | Modal', function(hooks) {
     assert.dom('[data-test-modal]').hasAttribute('data-fullscreen', 'false');
   });
 
-  test('Verify binding of size (fullscreen=true)', async function(assert) {
+  test('Verify binding of size (fullscreen=true)', async function (assert) {
     await render(hbs`
       <Switchback />
       <Modal @minWidth={{200}} @maxWidth={{200}}>
@@ -147,7 +147,7 @@ module('Integration | Component | Modal', function(hooks) {
     assert.dom('[data-test-modal]').hasAttribute('data-fullscreen', 'true');
   });
 
-  test('Verify tabbing wraps around', async function(assert) {
+  test('Verify tabbing wraps around', async function (assert) {
     await render(hbs`
       <Switchback />
       <Modal>

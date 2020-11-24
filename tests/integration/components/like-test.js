@@ -5,10 +5,10 @@ import { percySnapshot } from 'ember-percy';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
-module('Integration | Component | like', function(hooks) {
+module('Integration | Component | like', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('Percy and a11y', async function(assert) {
+  test('Percy and a11y', async function (assert) {
     await render(hbs`
       <BackgroundHelper>
         <Like @value={{true}} />
@@ -23,10 +23,10 @@ module('Integration | Component | like', function(hooks) {
     assert.ok(true, 'No a11y errors found.');
   });
 
-  test('onLike works', async function(assert) {
+  test('onLike works', async function (assert) {
     assert.expect(1);
 
-    this.set('onLike', function(options) {
+    this.set('onLike', function (options) {
       assert.ok(options === true, 'onLike function called with proper value.');
     });
 
