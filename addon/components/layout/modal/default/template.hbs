@@ -1,9 +1,11 @@
-{{yield (hash
-  Close=(component "close"
-    position="top-right"
-    onclick=(action @modal.close (hash cancelled=true)))
-  Heading=(component "heading"
-    id=@modal.labelledbyId)
-  P=(component "p")
-  ActionBar=(component "layout/modal/default/action-bar")
-)}}
+<div {{style padding="all-1.5"}}>
+  {{yield (hash
+    Close=(component "close"
+      position="top-right"
+      onclick=(action @modal.close (hash cancelled=true)))
+    Heading=(component "heading"
+      id=@modal.labelledbyId)
+    P=(component "p")
+    ActionBar=(component "layout/modal/default/action-bar")
+  )}}
+</div>

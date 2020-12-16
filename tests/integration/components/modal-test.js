@@ -11,7 +11,7 @@ module('Integration | Component | Modal', function (hooks) {
   test('Percy and a11y', async function (assert) {
     await render(hbs`
       <Switchback />
-      <Modal {{style padding="all-1.5"}} @maxWidth="30" as |m|>
+      <Modal @maxWidth="30" as |m|>
         <Layout::Modal::Default @modal={{m}} as |l|>
           <l.Heading {{style margin="bottom-0.5 right-2"}}>
             Add an additional driver to your rental
