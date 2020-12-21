@@ -50,6 +50,14 @@
   }
 
   /* Sizes */
+  &[data-size=small] {
+    padding: 0 0.65rem;
+
+    input {
+      height: calc(2rem - 2px);
+    }
+  }
+
   &[data-size=medium] input {
     height: calc(2.5rem - 2px); // Removes height of border
   }
