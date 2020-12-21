@@ -93,7 +93,7 @@
     "ember-template-lint": "^2.14.0",
     "ember-try": "^1.4.0",
     "ember-window-mock": "^0.6.0",
-    "eslint": "^7.11.0",
+    "eslint": "^7.16.0",
     "eslint-config-prettier": "^6.11.0",
     "eslint-plugin-ember": "^8.9.2",
     "eslint-plugin-node": "^11.1.0",
