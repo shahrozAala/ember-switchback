@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@ember/render-modifiers": "^1.0.2",
-    "@glimmer/tracking": "^1.0.2",
+    "@glimmer/tracking": "^1.0.3",
     "@popperjs/core": "^2.4.2",
     "autoprefixer": "^9.8.6",
     "broccoli-debug": "^0.6.5",
