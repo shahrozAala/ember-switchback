@@ -72,3 +72,9 @@
     {{this.validationErrors.firstObject.message}}
   </InputError>
 </div>
+
+{{#if @helperText}}
+  <Instructions
+    {{style text="font100 gray400" margin="top-0.25"}}
+    >{{@helperText}}</Instructions>
+{{/if}}
