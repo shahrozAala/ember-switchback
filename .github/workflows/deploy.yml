@@ -28,7 +28,7 @@ jobs:
 
       - name: Get dependancies
         run: yarn install
-        
+
       - name: Lint
         run: yarn lint
         shell: bash
@@ -36,10 +36,6 @@ jobs:
       - name: Test Default
         run: |
           PERCY_ENABLE=1 yarn test:coverage --reporter=dot
-
-      - name: Push code coverage
-        run: |
-          cat coverage/lcov.info | node_modules/coveralls/bin/coveralls.js
 
       - name: Deploy
         run: npm publish
