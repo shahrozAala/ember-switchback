@@ -26,6 +26,9 @@ jobs:
         run: echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" >> ~/.npmrc
         shell: bash
 
+      - name: Get dependancies
+        run: yarn install
+        
       - name: Lint
         run: yarn lint
         shell: bash
