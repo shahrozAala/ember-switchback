@@ -1,0 +1,45 @@
+name: Deploy
+
+on:
+  push:
+    tags: '*'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  Deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '10.15'
+          cache: 'yarn'
+
+      - name: Add NPM Token
+        run: echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" >> ~/.npmrc
+        shell: bash
+
+      - name: Lint
+        run: yarn lint
+        shell: bash
+
+      - name: Test Default
+        run: |
+          PERCY_ENABLE=1 yarn test:coverage --reporter=dot
+
+      - name: Push code coverage
+        run: |
+          cat coverage/lcov.info | node_modules/coveralls/bin/coveralls.js
+
+      - name: Deploy
+        run: npm publish
+
+      - name: Deploy docs
+        run: yarn deploy:docs

@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { render } from '@ember/test-helpers';
+import { getRootElement, render } from '@ember/test-helpers';
 import { percySnapshot } from 'ember-percy';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
@@ -9,6 +9,7 @@ module('Integration | Component | rating', function (hooks) {
   setupRenderingTest(hooks);
 
   test('Percy and a11y', async function (assert) {
+    getRootElement().setAttribute('tabIndex', '0');
     await render(hbs`
       <Frame {{style padding="all-1.5"}}>
         <Rating

@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { render, click } from '@ember/test-helpers';
+import { render, click, getRootElement } from '@ember/test-helpers';
 import { percySnapshot } from 'ember-percy';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
@@ -9,6 +9,7 @@ module('Integration | Component | like', function (hooks) {
   setupRenderingTest(hooks);
 
   test('Percy and a11y', async function (assert) {
+    getRootElement().setAttribute('tabIndex', '0');
     await render(hbs`
       <BackgroundHelper>
         <Like @value={{true}} />

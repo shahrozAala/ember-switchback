@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { render } from '@ember/test-helpers';
+import { render, getRootElement } from '@ember/test-helpers';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import hbs from 'htmlbars-inline-precompile';
 
@@ -8,6 +8,7 @@ module('Integration | Component | Heading', function (hooks) {
   setupRenderingTest(hooks);
 
   test('A11y', async function (assert) {
+    getRootElement().setAttribute('tabIndex', '0');
     await render(hbs`
       <Heading>
         template block text
