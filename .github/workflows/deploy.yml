@@ -39,6 +39,8 @@ jobs:
 
       - name: Deploy
         run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Deploy docs
         run: yarn deploy:docs
