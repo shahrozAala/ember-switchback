@@ -1,9 +1,9 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="frame-argument-tag.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="frame-argument-tag.hbs">
     <Frame @tagName="section">
       Content
     </Frame>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "frame-argument-tag.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="frame-argument-tag.hbs"/>
+</DocsDemo>

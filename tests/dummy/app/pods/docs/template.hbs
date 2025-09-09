@@ -1,87 +1,87 @@
-{{docs-header name="Switchback"}}
+<DocsHeader @name="Switchback" />
 
-{{#docs-viewer as |viewer|}}
-  {{#viewer.nav as |nav|}}
+<DocsViewer as |viewer|>
+  <viewer.nav as |nav|>
     <h5 local-class="section-title">Getting Started</h5>
-    {{nav.item "Introduction" "docs.index"}}
-    {{nav.item "Breakpoints" "docs.breakpoints"}}
+    <nav.item @label="Introduction" @route="docs.index" />
+    <nav.item @label="Breakpoints" @route="docs.breakpoints" />
 
     <h5 local-class="section-title">Scales</h5>
-    {{nav.item "Typography" "docs.scales.typography"}}
-    {{nav.item "Text Styles" "docs.scales.text-styles"}}
-    {{nav.item "Colors" "docs.scales.colors"}}
-    {{nav.item "Shadows" "docs.scales.shadows"}}
-    {{nav.item "Grid & Spacing" "docs.scales.grid"}}
+    <nav.item @label="Typography" @route="docs.scales.typography" />
+    <nav.item @label="Text Styles" @route="docs.scales.text-styles" />
+    <nav.item @label="Colors" @route="docs.scales.colors" />
+    <nav.item @label="Shadows" @route="docs.scales.shadows" />
+    <nav.item @label="Grid & Spacing" @route="docs.scales.grid" />
 
     <h5 local-class="section-title">Style Modifier</h5>
-    {{nav.item "Background" "docs.styles.background"}}
-    {{nav.item "Border" "docs.styles.border"}}
-    {{nav.item "Display" "docs.styles.display"}}
-    {{nav.item "Margin" "docs.styles.margin"}}
-    {{nav.item "Padding" "docs.styles.padding"}}
-    {{nav.item "Radius" "docs.styles.radius"}}
-    {{nav.item "Shadow" "docs.styles.shadow"}}
-    {{nav.item "Text" "docs.styles.text"}}
+    <nav.item @label="Background" @route="docs.styles.background" />
+    <nav.item @label="Border" @route="docs.styles.border" />
+    <nav.item @label="Display" @route="docs.styles.display" />
+    <nav.item @label="Margin" @route="docs.styles.margin" />
+    <nav.item @label="Padding" @route="docs.styles.padding" />
+    <nav.item @label="Radius" @route="docs.styles.radius" />
+    <nav.item @label="Shadow" @route="docs.styles.shadow" />
+    <nav.item @label="Text" @route="docs.styles.text" />
 
     <h5 local-class="section-title">Services & Components</h5>
-    {{nav.section "Typography"}}
-    {{nav.item "Heading" "docs.typography.heading"}}
-    {{nav.item "Paragraph" "docs.typography.paragraph"}}
-    {{nav.item "Text" "docs.typography.text"}}
-    {{nav.item "List" "docs.typography.list"}}
+    <nav.section @label="Typography" />
+    <nav.item @label="Heading" @route="docs.typography.heading" />
+    <nav.item @label="Paragraph" @route="docs.typography.paragraph" />
+    <nav.item @label="Text" @route="docs.typography.text" />
+    <nav.item @label="List" @route="docs.typography.list" />
 
-    {{nav.section "Layout"}}
+    <nav.section @label="Layout" />
     <New />
-    {{nav.item "Accordion" "docs.layout.accordion"}}
+    <nav.item @label="Accordion" @route="docs.layout.accordion" />
 
-    {{nav.item "Frame" "docs.layout.frame"}}
-    {{nav.item "Hr" "docs.layout.hr"}}
+    <nav.item @label="Frame" @route="docs.layout.frame" />
+    <nav.item @label="Hr" @route="docs.layout.hr" />
 
-    {{nav.section "Buttons"}}
-    {{nav.item "Button" "docs.buttons.button"}}
-    {{nav.item "Menu Button" "docs.buttons.menu-button"}}
+    <nav.section @label="Buttons" />
+    <nav.item @label="Button" @route="docs.buttons.button" />
+    <nav.item @label="Menu Button" @route="docs.buttons.menu-button" />
 
-    {{nav.section "Forms"}}
-    {{nav.item "Form" "docs.forms.form"}}
-    {{nav.item "Fieldset" "docs.forms.fieldset"}}
-    {{nav.item "Input" "docs.forms.input"}}
-    {{nav.item "Textarea" "docs.forms.textarea"}}
-    {{nav.item "Checkbox" "docs.forms.checkbox"}}
-    {{nav.item "Toggle" "docs.forms.toggle"}}
-    {{nav.item "Radioset" "docs.forms.radioset"}}
-    {{nav.item "Select" "docs.forms.select"}}
-    {{nav.item "Select Time" "docs.forms.select-time"}}
-    {{nav.item "Counter" "docs.forms.counter"}}
-    {{nav.item "Range" "docs.forms.range"}}
-    {{nav.item "Rater" "docs.forms.rater"}}
+    <nav.section @label="Forms" />
+    <nav.item @label="Form" @route="docs.forms.form" />
+    <nav.item @label="Fieldset" @route="docs.forms.fieldset" />
+    <nav.item @label="Input" @route="docs.forms.input" />
+    <nav.item @label="Textarea" @route="docs.forms.textarea" />
+    <nav.item @label="Checkbox" @route="docs.forms.checkbox" />
+    <nav.item @label="Toggle" @route="docs.forms.toggle" />
+    <nav.item @label="Radioset" @route="docs.forms.radioset" />
+    <nav.item @label="Select" @route="docs.forms.select" />
+    <nav.item @label="Select Time" @route="docs.forms.select-time" />
+    <nav.item @label="Counter" @route="docs.forms.counter" />
+    <nav.item @label="Range" @route="docs.forms.range" />
+    <nav.item @label="Rater" @route="docs.forms.rater" />
 
-    {{nav.section "Modals"}}
-    {{nav.item "Modal" "docs.modals.modal"}}
-    {{nav.item "Prompts" "docs.modals.prompts"}}
+    <nav.section @label="Modals" />
+    <nav.item @label="Modal" @route="docs.modals.modal" />
+    <nav.item @label="Prompts" @route="docs.modals.prompts" />
     <New />
-    {{nav.item "Popup" "docs.modals.popup"}}
+    <nav.item @label="Popup" @route="docs.modals.popup" />
 
-    {{nav.item "Slideup" "docs.modals.slideup"}}
-    {{nav.item "Dropdown" "docs.modals.dropdown"}}
+    <nav.item @label="Slideup" @route="docs.modals.slideup" />
+    <nav.item @label="Dropdown" @route="docs.modals.dropdown" />
 
     <New />
-    {{nav.item "Help" "docs.modals.help"}}
+    <nav.item @label="Help" @route="docs.modals.help" />
 
-    {{nav.item "Layout::Modal::Default" "docs.modals.layout-default"}}
-    {{nav.item "Layout::Modal::Inform" "docs.modals.layout-inform"}}
-    {{nav.item "Layout::Modal::Question" "docs.modals.layout-question"}}
+    <nav.item @label="Layout::Modal::Default" @route="docs.modals.layout-default" />
+    <nav.item @label="Layout::Modal::Inform" @route="docs.modals.layout-inform" />
+    <nav.item @label="Layout::Modal::Question" @route="docs.modals.layout-question" />
 
-    {{nav.section "Utility"}}
+    <nav.section @label="Utility" />
     <New />
-    {{nav.item "Badge" "docs.utility.badge"}}
+    <nav.item @label="Badge" @route="docs.utility.badge" />
 
-    {{nav.item "Close" "docs.utility.close"}}
-    {{nav.item "Like" "docs.utility.like"}}
-    {{nav.item "Loading" "docs.utility.loading"}}
-    {{nav.item "Rating" "docs.utility.rating"}}
-  {{/viewer.nav}}
+    <nav.item @label="Close" @route="docs.utility.close" />
+    <nav.item @label="Like" @route="docs.utility.like" />
+    <nav.item @label="Loading" @route="docs.utility.loading" />
+    <nav.item @label="Rating" @route="docs.utility.rating" />
+  </viewer.nav>
 
-  {{#viewer.main}}
+  <viewer.main>
     {{outlet}}
-  {{/viewer.main}}
-{{/docs-viewer}}
+  </viewer.main>
+</DocsViewer>

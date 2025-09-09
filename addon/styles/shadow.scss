@@ -1,26 +1,46 @@
-@value red500, green800 from "@outdoorsyco/ember-switchback/styles/color";
+@import "./color.scss";
 
-@value insetShadow100: inset 0px 1px 2px hsla(0, 0, 0, 0.1);
+/* CSS Modules exports */
+:export {
+  insetShadow100: inset 0px 1px 2px hsla(0, 0%, 0%, 0.1);
+  raisedShadow100: 0 1px 1px 0 hsla(0, 0%, 0%, 0.1), 0 1px 1px 0 hsla(0, 0%, 0%, 0.06);
+  raisedShadow200: 0 1px 3px 0 hsla(0, 0%, 0%, 0.1), 0 1px 2px 0 hsla(0, 0%, 0%, 0.06);
+  raisedShadow300: 0 4px 6px -1px hsla(0, 0%, 0%, 0.1), 0 2px 4px -1px hsla(0, 0%, 0%, 0.06);
+  raisedShadow400: 0 10px 15px -3px hsla(0, 0%, 0%, 0.1), 0 4px 6px -2px hsla(0, 0%, 0%, 0.05);
+  raisedShadow500: 0 20px 25px -5px hsla(0, 0%, 0%, 0.1), 0 10px 10px -5px hsla(0, 0%, 0%, 0.04);
+  raisedShadow600: 0 24px 64px 0 hsla(0, 0%, 0%, 0.15);
+  raisedGray100: 0 1px 1px 0 hsla(207, 6%, 23%, 0.1);
+  raisedGray200: 0 4px 9px -2px  hsla(207, 6%, 23%, 0.1), 0 1px 2px -1px hsla(207, 6%, 23%, 0.06);
+  raisedGray300: 0 5px 9px -1px  hsla(207, 6%, 23%, 0.1), 0 2px 4px -1px hsla(207, 6%, 23%, 0.06);
+  raisedGray400: 0 10px 15px -3px hsla(207, 6%, 23%, 0.1), 0 4px 6px -2px hsla(207, 6%, 23%, 0.05);
+  raisedGray500: 0 15px 25px -5px hsla(207, 6%, 23%, 0.1), 0 10px 10px -5px hsla(207, 6%, 23%, 0.04);
+  raisedGray600: 0 24px 64px 0 hsla(0, 0%, 0%, 0.15);
+  negativeGray500: 0 -15px 25px -5px hsla(207, 6%, 23%, 0.1), 0 -10px 10px -5px hsla(207, 6%, 23%, 0.04);
+  focusedShadow100: 0px 0px 0px 2px hsla(172, 50%, 28%, 0.2);
+  erroredShadow100: 0px 0px 0px 2px hsla(358, 80%, 58%, 0.2);
+}
+
+$insetShadow100: inset 0px 1px 2px hsla(0, 0%, 0%, 0.1);
 
 /* stylelint-disable max-line-length*/
 /* Deprecated, use shadows with color name in them */
-@value raisedShadow100: 0 1px 1px 0 hsla(0, 0%, 0%, 0.1), 0 1px 1px 0 hsla(0, 0%, 0%, 0.06);
-@value raisedShadow200: 0 1px 3px 0 hsla(0, 0%, 0%, 0.1), 0 1px 2px 0 hsla(0, 0%, 0%, 0.06);
-@value raisedShadow300: 0 4px 6px -1px hsla(0, 0%, 0%, 0.1), 0 2px 4px -1px hsla(0, 0%, 0%, 0.06);
-@value raisedShadow400: 0 10px 15px -3px hsla(0, 0%, 0%, 0.1), 0 4px 6px -2px hsla(0, 0%, 0%, 0.05);
-@value raisedShadow500: 0 20px 25px -5px hsla(0, 0%, 0%, 0.1), 0 10px 10px -5px hsla(0, 0%, 0%, 0.04);
-@value raisedShadow600: 0 24px 64px 0 hsla(0, 0%, 0%, 0.15);
+$raisedShadow100: 0 1px 1px 0 hsla(0, 0%, 0%, 0.1), 0 1px 1px 0 hsla(0, 0%, 0%, 0.06);
+$raisedShadow200: 0 1px 3px 0 hsla(0, 0%, 0%, 0.1), 0 1px 2px 0 hsla(0, 0%, 0%, 0.06);
+$raisedShadow300: 0 4px 6px -1px hsla(0, 0%, 0%, 0.1), 0 2px 4px -1px hsla(0, 0%, 0%, 0.06);
+$raisedShadow400: 0 10px 15px -3px hsla(0, 0%, 0%, 0.1), 0 4px 6px -2px hsla(0, 0%, 0%, 0.05);
+$raisedShadow500: 0 20px 25px -5px hsla(0, 0%, 0%, 0.1), 0 10px 10px -5px hsla(0, 0%, 0%, 0.04);
+$raisedShadow600: 0 24px 64px 0 hsla(0, 0%, 0%, 0.15);
 
-@value raisedGray100: 0 1px 1px 0 hsla(207, 6%, 23%, 0.1);
-@value raisedGray200: 0 4px 9px -2px  hsla(207, 6%, 23%, 0.1), 0 1px 2px -1px hsla(207, 6%, 23%, 0.06);
-@value raisedGray300: 0 5px 9px -1px  hsla(207, 6%, 23%, 0.1), 0 2px 4px -1px hsla(207, 6%, 23%, 0.06);
-@value raisedGray400: 0 10px 15px -3px hsla(207, 6%, 23%, 0.1), 0 4px 6px -2px hsla(207, 6%, 23%, 0.05);
-@value raisedGray500: 0 15px 25px -5px hsla(207, 6%, 23%, 0.1), 0 10px 10px -5px hsla(207, 6%, 23%, 0.04);
-@value raisedGray600: 0 24px 64px 0 hsla(0, 0%, 0%, 0.15);
+$raisedGray100: 0 1px 1px 0 hsla(207, 6%, 23%, 0.1);
+$raisedGray200: 0 4px 9px -2px  hsla(207, 6%, 23%, 0.1), 0 1px 2px -1px hsla(207, 6%, 23%, 0.06);
+$raisedGray300: 0 5px 9px -1px  hsla(207, 6%, 23%, 0.1), 0 2px 4px -1px hsla(207, 6%, 23%, 0.06);
+$raisedGray400: 0 10px 15px -3px hsla(207, 6%, 23%, 0.1), 0 4px 6px -2px hsla(207, 6%, 23%, 0.05);
+$raisedGray500: 0 15px 25px -5px hsla(207, 6%, 23%, 0.1), 0 10px 10px -5px hsla(207, 6%, 23%, 0.04);
+$raisedGray600: 0 24px 64px 0 hsla(0, 0%, 0%, 0.15);
 
-@value negativeGray500: 0 -15px 25px -5px hsla(207, 6%, 23%, 0.1), 0 -10px 10px -5px hsla(207, 6%, 23%, 0.04);
+$negativeGray500: 0 -15px 25px -5px hsla(207, 6%, 23%, 0.1), 0 -10px 10px -5px hsla(207, 6%, 23%, 0.04);
 /* stylelint-enable */
 
-@value focusedShadow100: 0px 0px 0px 2px color-mod(green800 a(20%));
+$focusedShadow100: 0px 0px 0px 2px rgba($green800, 0.2);
 
-@value erroredShadow100: 0px 0px 0px 2px color-mod(red500 a(20%));
+$erroredShadow100: 0px 0px 0px 2px rgba($red500, 0.2);

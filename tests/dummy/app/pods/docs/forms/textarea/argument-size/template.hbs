@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="textarea-argument-size.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="textarea-argument-size.hbs">
     <div {{style margin="bottom-0.5"}}>
       <TextareaInput
         @value={{this.value}}
@@ -13,7 +13,7 @@
       @onChange={{fn (mut this.value)}}
       @size="large"
       placeholder="Large" />
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "textarea-argument-size.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="textarea-argument-size.hbs"/>
+</DocsDemo>

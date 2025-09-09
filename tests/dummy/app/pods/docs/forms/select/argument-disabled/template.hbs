@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="select-argument-disabled.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="select-argument-disabled.hbs">
     <Select
       @value={{this.value}}
       @onChange={{action (mut this.value)}}
@@ -8,9 +8,9 @@
       @placeholder="Select a country" as |option|>
       {{option}}
     </Select>
-  {{/demo.example}}
+  </demo.example>
 
-  {{#demo.example name="select-placeholder-disabled.hbs"}}
+  <demo.example @name="select-placeholder-disabled.hbs">
     <Select
       @value={{false}}
       @onChange={{action (mut this.value)}}
@@ -19,9 +19,9 @@
       @placeholder="Select a country" as |option|>
       {{option}}
     </Select>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "select-argument-disabled.hbs"}}
-  {{demo.snippet "select-placeholder-disabled.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="select-argument-disabled.hbs"/>
+  <demo.snippet @name="select-placeholder-disabled.hbs"/>
+</DocsDemo>
 

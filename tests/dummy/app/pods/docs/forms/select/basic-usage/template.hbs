@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="select-basic-usage.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="select-basic-usage.hbs">
     <Select
       @value={{this.value}}
       @onChange={{action (mut this.value)}}
@@ -8,8 +8,8 @@
       @placeholder="Select a country" as |option|>
       {{option.name}}
     </Select>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "select-basic-usage.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="select-basic-usage.hbs"/>
+</DocsDemo>
 

@@ -1,10 +1,10 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="input-argument-max-width.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="input-argument-max-width.hbs">
     <TextInput
       @value={{this.value}}
       @onChange={{fn (mut this.value)}}
       @maxWidth="14" />
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "input-argument-max-width.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="input-argument-max-width.hbs"/>
+</DocsDemo>

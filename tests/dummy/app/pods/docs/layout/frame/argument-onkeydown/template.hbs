@@ -1,9 +1,9 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="frame-argument-onkeydown.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="frame-argument-onkeydown.hbs">
     <Frame @onKeyDown={{action "onKeyDown"}}>
       Content
     </Frame>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "frame-argument-onkeydown.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="frame-argument-onkeydown.hbs"/>
+</DocsDemo>

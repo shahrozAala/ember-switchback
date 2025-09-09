@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="radioset-block-usage.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="radioset-block-usage.hbs">
     <Radioset
       @value={{this.value}}
       @onChange={{fn (mut this.value)}} as |r|>
@@ -61,7 +61,7 @@
         {{/animated-if}}
       {{/animated-container}}
     </Radioset>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "radioset-block-usage.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="radioset-block-usage.hbs"/>
+</DocsDemo>

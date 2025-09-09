@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="rating-argument-size.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="rating-argument-size.hbs">
     <Rating
       {{style margin="all-1"}}
       @size="small"
@@ -11,7 +11,7 @@
       @size="medium"
       @rating={{3.5}}
       @count={{9}} />
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "rating-argument-size.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="rating-argument-size.hbs"/>
+</DocsDemo>

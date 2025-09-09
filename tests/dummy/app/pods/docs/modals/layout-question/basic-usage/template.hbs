@@ -1,6 +1,6 @@
-{{#docs-demo as |demo|}}
+<DocsDemo as |demo|>
   <ModalFrameStub>
-    {{#demo.example name="modal-layout-question-basic-usage.hbs"}}
+    <demo.example @name="modal-layout-question-basic-usage.hbs">
       <Layout::Modal::Question
         @modal={{this.modalStub}}
         @data={{hash
@@ -15,8 +15,8 @@
             variant="default"
           )
         }} />
-    {{/demo.example}}
+    </demo.example>
   </ModalFrameStub>
 
-  {{demo.snippet "modal-layout-question-basic-usage.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="modal-layout-question-basic-usage.hbs"/>
+</DocsDemo>

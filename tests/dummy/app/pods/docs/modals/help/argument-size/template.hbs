@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="help-argument-size.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="help-argument-size.hbs">
     <Help @size="small">
       <div {{style padding="all-1"}}>
         Test content
@@ -10,7 +10,7 @@
         Test content
       </div>
     </Help>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "help-argument-size.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="help-argument-size.hbs"/>
+</DocsDemo>

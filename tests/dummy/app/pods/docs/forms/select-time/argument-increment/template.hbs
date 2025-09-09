@@ -1,11 +1,11 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="select-time-argument-increment.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="select-time-argument-increment.hbs">
     <SelectTime
       @value={{this.value}}
       @increment={{1800}}
       @onChange={{action (mut this.value)}} />
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "select-time-argument-increment.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="select-time-argument-increment.hbs"/>
+</DocsDemo>
 

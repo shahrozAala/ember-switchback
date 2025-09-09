@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="textarea-block-usage.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="textarea-block-usage.hbs">
     <TextareaInput
       @value={{this.value}}
       @onChange={{fn (mut this.value)}} as |t|>
@@ -11,7 +11,7 @@
       </t.Footer>
 
     </TextareaInput>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "textarea-block-usage.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="textarea-block-usage.hbs"/>
+</DocsDemo>

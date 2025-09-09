@@ -4,6 +4,11 @@ const EmberAddon = require('ember-cli/lib/broccoli/ember-addon');
 
 module.exports = function (defaults) {
   let app = new EmberAddon(defaults, {
+    sassOptions: {
+      quietDeps: true,
+      verbose: false,
+      silenceDeprecations: ['import'],
+    },
     cssModules: {
       intermediateOutputPath: 'app/styles/app.scss',
       extension: 'scss',

@@ -1,9 +1,9 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="margin-value-padding.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="margin-value-padding.hbs">
     <div {{style padding="all-3 sm:all-1"}}>
       Element
     </div>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "margin-value-padding.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="margin-value-padding.hbs"/>
+</DocsDemo>

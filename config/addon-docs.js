@@ -3,9 +3,7 @@
 
 const AddonDocsConfig = require('ember-cli-addon-docs/lib/config');
 
-module.exports = class extends (
-  AddonDocsConfig
-) {
+module.exports = class extends AddonDocsConfig {
   getRootURL() {
     return '';
   }

@@ -1,9 +1,9 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="counter-basic-usage.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="counter-basic-usage.hbs">
     <Counter
       @value={{this.value}}
       @onChange={{action (mut this.value)}} />
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "counter-basic-usage.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="counter-basic-usage.hbs"/>
+</DocsDemo>

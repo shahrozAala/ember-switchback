@@ -1,4 +1,6 @@
-@value sm, md from "@outdoorsyco/ember-switchback/styles/breakpoints";
+@import "color";
+@import "shadow";
+@import "breakpoints";
 
 .Button {
   contain: content;
@@ -158,7 +160,7 @@
   width: 100%;
 }
 
-@media (max-width: md) {
+@media (max-width: $md) {
   .Button[data-width=md\:auto] {
     max-width: none;
     width: auto;
@@ -170,7 +172,7 @@
   }
 }
 
-@media (max-width: sm) {
+@media (max-width: $sm) {
   .Button[data-width=sm\:auto] {
     max-width: none;
     width: auto;
@@ -203,7 +205,7 @@
 .Button[disabled] {
   cursor: default;
   pointer-events: none;
-  color: gray600;
+  color: $gray600;
 }
 
 /* Loading */
@@ -227,213 +229,201 @@
 /**
   * Variant: gray-secondary
   */
-@value gray100, gray200, gray300, gray400, gray500, gray600, gray700, red400, red200 from "@outdoorsyco/ember-switchback/styles/color";
-@value contentBackground, brand100, brand800 from "theme";
-@value insetShadow100, raisedGray100, erroredShadow100, focusedShadow100 from "@outdoorsyco/ember-switchback/styles/shadow";
-
 .Button[data-variant=gray-secondary] {
-  color: gray700;
-  background: gray300;
-  box-shadow: raisedGray100;
+  color: $gray700;
+  background: $gray300;
+  box-shadow: $raisedGray100;
 
   .content {
-    background: contentBackground;
+    background: white;
   }
 
   svg {
-    fill: gray500;
+    fill: $gray500;
   }
 
   /* Errored */
   &[data-errored=true] {
-    background: red400;
-    box-shadow: erroredShadow100;
+    background: $red400;
+    box-shadow: $erroredShadow100;
   }
 
   /* Focused */
   &:focus,
   &[data-focused=true] {
     outline: solid 5px transparent;
-    background: brand800;
-    box-shadow: focusedShadow100;
+    background: $blue800;
+    box-shadow: $focusedShadow100;
   }
 
 
   /* Active */
   &:active,
   &[data-active] {
-    background: gray400;
+    background: $gray400;
     box-shadow: none;
 
     .content {
-      background: gray100;
-      box-shadow: insetShadow100;
+      background: $gray100;
+      box-shadow: $insetShadow100;
     }
   }
 
   /* Disabled */
   &[disabled] .content {
-    color: gray600;
-    background: gray100;
+    color: $gray600;
+    background: $gray100;
   }
 
   /* Loading */
   &[data-loading] .loading {
-    background: contentBackground;
+    background: white;
   }
 }
 
 /**
 * Variant: gray-tertiary
 */
-@value gray100, gray200, gray400, gray500, gray700 from "@outdoorsyco/ember-switchback/styles/color";
-@value contentBackground from "theme";
-
 .Button[data-variant=gray-tertiary] {
-  color: gray700;
-  background: contentBackground;
+  color: $gray700;
+  background: white;
 
   .content {
-    background: contentBackground;
+    background: white;
   }
 
   svg {
-    fill: gray500;
+    fill: $gray500;
   }
 
   /* Focused */
   &:focus,
   &[data-focused=true] {
     outline: solid 5px transparent;
-    background: brand800;
-    box-shadow: focusedShadow100;
+    background: $blue800;
+    box-shadow: $focusedShadow100;
   }
 
   /* Active */
   &:active,
   &[data-active] {
     box-shadow: none;
-    background: contentBackground;
+    background: white;
 
     .content {
-      background: gray100;
+      background: $gray100;
     }
   }
 
   /* Disabled */
   &[disabled] .content {
-    color: gray400;
+    color: $gray400;
   }
 
   /* Loading */
   &[data-loading] .loading {
-    background: contentBackground;
+    background: white;
   }
 }
 
 /**
   * Variant: brand-primary
   */
-@value brand100, brand800, brand800, brand800 from "theme";
-
 .Button[data-variant=brand-primary] {
   color: hsl(0, 0%, 100%);
-  background: brand800;
+  background: $blue800;
 
   .content {
-    background: brand800;
+    background: $blue800;
   }
 
   /* Errored */
   &[data-errored=true] {
-    background: red400;
-    box-shadow: erroredShadow100;
+    background: $red400;
+    box-shadow: $erroredShadow100;
   }
 
   /* Focused */
   &:focus,
   &[data-focused=true] {
     outline: solid 5px transparent;
-    background: brand800;
-    box-shadow: focusedShadow100;
+    background: $blue800;
+    box-shadow: $focusedShadow100;
   }
 
   /* Active */
   &:active,
   &[data-active] {
-    background: brand800;
+    background: $blue800;
     box-shadow: none;
 
     .content {
-      background: brand800;
+      background: $blue800;
       box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.10);
     }
   }
 
   /* Disabled */
   &[disabled] .content {
-    color: brand100;
-    background: brand800;
+    color: $blue100;
+    background: $blue800;
     box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.1);
   }
 
   /* Loading */
   &[data-loading=true] .loading {
-    background: brand800;
+    background: $blue800;
   }
 }
 
 /**
   * Variant: brand-secondary
   */
-@value brand100, brand800 from "theme";
-@value insetShadow100, raisedGray100 from "@outdoorsyco/ember-switchback/styles/shadow";
-
 .Button[data-variant=brand-secondary] {
-  --button-loading-background: contentBackground;
+  --button-loading-background: white;
 
-  color: brand800;
-  background: brand800;
-  box-shadow: raisedGray100;
+  color: $blue800;
+  background: $blue800;
+  box-shadow: $raisedGray100;
 
   .content {
-    background: contentBackground;
+    background: white;
   }
 
   /* Errored */
   &[data-errored=true] {
-    background: red400;
-    box-shadow: erroredShadow100;
+    background: $red400;
+    box-shadow: $erroredShadow100;
   }
 
   /* Focused */
   &:focus,
   &[data-focused=true] {
     outline: solid 5px transparent;
-    background: brand800;
-    box-shadow: focusedShadow100;
+    background: $blue800;
+    box-shadow: $focusedShadow100;
   }
 
   /* Active */
   &:active,
   &[data-active] {
-    background: brand800;
+    background: $blue800;
     box-shadow: none;
 
     .content {
-      background: brand100;
-      box-shadow: insetShadow100;
+      background: $blue100;
+      box-shadow: $insetShadow100;
     }
   }
 
   /* Disabled */
   &[disabled] .content {
-    color: brand800;
+    color: $blue800;
   }
 
   /* Loading */
   &[data-loading=true] .loading {
-    background: contentBackground;
+    background: white;
     background: var(--button-loading-background);
   }
 }
@@ -441,48 +431,45 @@
 /**
 * Variant: brand-tertiary
 */
-@value gray200, gray300, gray500, gray700 from "@outdoorsyco/ember-switchback/styles/color";
-@value contentBackground, brand800 from "theme";
-
 .Button[data-variant=brand-tertiary] {
-  color: brand800;
-  background: contentBackground;
+  color: $blue800;
+  background: white;
 
   .content {
-    background: contentBackground;
+    background: white;
   }
 
   svg {
-    fill: brand800;
+    fill: $blue800;
   }
 
   /* Focused */
   &:focus,
   &[data-focused=true] {
     outline: solid 5px transparent;
-    background: brand800;
-    box-shadow: focusedShadow100;
+    background: $blue800;
+    box-shadow: $focusedShadow100;
   }
 
   /* Active */
   &:active,
   &[data-active] {
     box-shadow: none;
-    background: contentBackground;
+    background: white;
 
     .content {
-      background: brand100;
+      background: $blue100;
     }
   }
 
   /* Disabled */
   &[disabled] .content {
-    color: brand800;
+    color: $blue800;
   }
 
   /* Loading */
   &[data-loading] .loading {
-    background: contentBackground;
+    background: white;
   }
 }
 
@@ -490,29 +477,27 @@
 /**
 * Variant: light-green-secondary
 */
-@value green100, green800 from "@outdoorsyco/ember-switchback/styles/color";
-
 .Button[data-variant=green-light-secondary] {
-  color: green800;
-  background: green100;
+  color: $green800;
+  background: $green100;
   padding: 2px;
   transition: all 0.5s;
 
   .content {
-    background: contentBackground;
+    background: white;
   }
 
   /* Focused */
   &:focus,
   &:hover,
   &[data-focused=true] {
-    background: brand800;
+    background: $blue800;
   }
 
   /* Active */
   &:active,
   &[data-active] {
-    background: brand800;
+    background: $blue800;
   }
 }
 
@@ -520,52 +505,50 @@
 /**
   * Variant: red-primary
   */
-@value red100, red400, red500, red600, red700 from "@outdoorsyco/ember-switchback/styles/color";
-
 .Button[data-variant=red-primary] {
   color: hsl(0, 0%, 100%);
-  background: red600;
+  background: $red600;
 
   .content {
-    background: red600;
+    background: $red600;
   }
 
   /* Errored */
   &[data-errored=true] {
-    background: red400;
-    box-shadow: erroredShadow100;
+    background: $red400;
+    box-shadow: $erroredShadow100;
   }
 
   /* Focused */
   &:focus,
   &[data-focused=true] {
     outline: solid 5px transparent;
-    background: brand800;
-    box-shadow: focusedShadow100;
+    background: $blue800;
+    box-shadow: $focusedShadow100;
   }
 
   /* Active */
   &:active,
   &[data-active] {
-    background: red700;
+    background: $red700;
     box-shadow: none;
 
     .content {
-      background: red700;
+      background: $red700;
       box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.10);
     }
   }
 
   /* Disabled */
   &[disabled] .content {
-    color: red100;
-    background: red400;
+    color: $red100;
+    background: $red400;
     box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.1);
   }
 
   /* Loading */
   &[data-loading=true] .loading {
-    background: red400;
+    background: $red400;
   }
 }
 
@@ -573,52 +556,49 @@
 /**
   * Variant: red-secondary
   */
-@value red100, red500, red600 from "@outdoorsyco/ember-switchback/styles/color";
-@value insetShadow100, raisedGray100 from "@outdoorsyco/ember-switchback/styles/shadow";
-
 .Button[data-variant=red-secondary] {
-  color: red600;
-  background: red500;
-  box-shadow: raisedGray100;
+  color: $red600;
+  background: $red500;
+  box-shadow: $raisedGray100;
 
   .content {
-    background: contentBackground;
+    background: white;
   }
 
   /* Errored */
   &[data-errored=true] {
-    background: red400;
-    box-shadow: erroredShadow100;
+    background: $red400;
+    box-shadow: $erroredShadow100;
   }
 
   /* Focused */
   &:focus,
   &[data-focused=true] {
     outline: solid 5px transparent;
-    background: brand800;
-    box-shadow: focusedShadow100;
+    background: $blue800;
+    box-shadow: $focusedShadow100;
   }
 
   /* Active */
   &:active,
   &[data-active] {
-    background: red500;
+    background: $red500;
     box-shadow: none;
 
     .content {
-      background: red100;
-      box-shadow: insetShadow100;
+      background: $red100;
+      box-shadow: $insetShadow100;
     }
   }
 
   /* Disabled */
   &[disabled] .content {
-    color: red500;
+    color: $red500;
   }
 
   /* Loading */
   &[data-loading=true] .loading {
-    background: contentBackground;
+    background: white;
   }
 }
 
@@ -626,36 +606,34 @@
 /**
   * Variant: filter-activated
   */
-@value brand100, brand300, brand800, brand800 from theme;
-
 .Button[data-variant=filter-activated] {
-  color: brand800;
-  background: brand800;
+  color: $blue800;
+  background: $blue800;
 
   .content {
-    background: brand100;
+    background: $blue100;
   }
 
   svg {
-    fill: brand800;
+    fill: $blue800;
   }
 
   /* Focused */
   &:focus,
   &[data-focused=true] {
     outline: solid 5px transparent;
-    background: brand800;
-    box-shadow: focusedShadow100;
+    background: $blue800;
+    box-shadow: $focusedShadow100;
   }
 
   /* Active */
   &:active,
   &[data-active] {
-    background: brand300;
+    background: $blue300;
     box-shadow: none;
 
     .content {
-      box-shadow: insetShadow100;
+      box-shadow: $insetShadow100;
     }
   }
 }

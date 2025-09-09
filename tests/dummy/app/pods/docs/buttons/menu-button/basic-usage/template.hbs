@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="menu-button-basic-usage.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="menu-button-basic-usage.hbs">
     <MenuButton @options={{array
         (hash label="Edit" icon="edit" action=this.action)
         (hash label="Duplicate" icon="copy" action=this.action)
@@ -16,8 +16,8 @@
         </m.Option>
       </m.Options>
     </MenuButton>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "menu-button-basic-usage.hbs"}}
-  {{demo.snippet "menu-button-basic-usage.js"}}
-{{/docs-demo}}
+  <demo.snippet @name="menu-button-basic-usage.hbs"/>
+  <demo.snippet @name="menu-button-basic-usage.js"/>
+</DocsDemo>

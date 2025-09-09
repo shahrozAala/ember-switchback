@@ -1,6 +1,6 @@
-{{#docs-demo as |demo|}}
+<DocsDemo as |demo|>
   <ModalFrameStub>
-    {{#demo.example name="modal-layout-default-basic-usage.hbs"}}
+    <demo.example @name="modal-layout-default-basic-usage.hbs">
       <Layout::Modal::Default
         @modal={{this.modalStub}} as |l|>
         <l.Heading {{style margin="bottom-0.5 right-2"}}>
@@ -23,8 +23,8 @@
         </l.ActionBar>
         <l.Close />
       </Layout::Modal::Default>
-    {{/demo.example}}
+    </demo.example>
   </ModalFrameStub>
 
-  {{demo.snippet "modal-layout-default-basic-usage.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="modal-layout-default-basic-usage.hbs"/>
+</DocsDemo>

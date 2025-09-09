@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="frame-advanced-usage.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="frame-advanced-usage.hbs">
     <Frame
       @highlight="left-red"
       @onClick={{action this.onClick}}
@@ -16,7 +16,7 @@
       {{style padding="all-1"}}>
       Selectable card
     </Frame>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "frame-advanced-usage.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="frame-advanced-usage.hbs"/>
+</DocsDemo>

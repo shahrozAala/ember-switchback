@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="dropdown-basic-usage.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="dropdown-basic-usage.hbs">
     <Dropdown @placement="bottom" as |dd|>
       <Button {{on "click" dd.open}}>
         Open
@@ -14,7 +14,7 @@
         </div>
       </dd.Container>
     </Dropdown>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "dropdown-basic-usage.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="dropdown-basic-usage.hbs"/>
+</DocsDemo>

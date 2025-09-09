@@ -1,11 +1,11 @@
-{{#docs-demo as |demo|}}
+<DocsDemo as |demo|>
   <BackgroundHelper>
-    {{#demo.example name="like-argument-count.hbs"}}
+    <demo.example @name="like-argument-count.hbs">
       <Like
         @value={{true}}
         @count="20" />
-    {{/demo.example}}
+    </demo.example>
   </BackgroundHelper>
 
-  {{demo.snippet "like-argument-count.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="like-argument-count.hbs"/>
+</DocsDemo>

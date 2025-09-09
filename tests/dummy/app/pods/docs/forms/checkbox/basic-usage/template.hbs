@@ -1,11 +1,11 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="checkbox-basic-usage.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="checkbox-basic-usage.hbs">
     <Checkbox
       @value={{this.value}}
       @onChange={{fn (mut this.value)}}>
       I agree to the terms
     </Checkbox>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "checkbox-basic-usage.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="checkbox-basic-usage.hbs"/>
+</DocsDemo>

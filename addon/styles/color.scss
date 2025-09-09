@@ -1,95 +1,140 @@
-@value white: hsl(255, 100%, 100%);
+/* CSS Modules exports */
+:export {
+  white: hsl(255, 100%, 100%);
+  gray100: hsl(220, 20%, 97%);
+  gray200: hsl(204, 14%, 89%);
+  gray300: hsl(210, 14%, 84%);
+  gray400: hsl(212, 14%, 80%);
+  gray500: hsl(208, 12%, 72%);
+  gray600: hsl(210, 10%, 58%);
+  gray700: hsl(210, 10%, 42%);
+  gray800: hsl(208, 8%, 36%);
+  gray900: hsl(207, 6%, 23%);
+  red100: hsl(356, 100%, 97%);
+  red200: hsl(358, 93%, 86%);
+  red300: hsl(358, 90%, 73%);
+  red400: hsl(358, 86%, 64%);
+  red500: hsl(358, 80%, 58%);
+  red600: hsl(358, 71%, 48%);
+  red700: hsl(358, 78%, 42%);
+  red800: hsl(358, 88%, 32%);
+  red900: hsl(358, 92%, 20%);
+  orange100: hsl(28, 100%, 97%);
+  orange200: hsl(30, 94%, 88%);
+  orange300: hsl(31, 94%, 74%);
+  orange400: hsl(33, 94%, 66%);
+  orange500: hsl(33, 99%, 57%);
+  orange600: hsl(33, 90%, 52%);
+  orange700: hsl(31, 92%, 44%);
+  orange800: hsl(30, 92%, 33%);
+  orange900: hsl(28, 93%, 18%);
+  green100: hsl(154, 70%, 94%);
+  green300: hsl(143, 56%, 79%);
+  green400: hsl(149, 50%, 64%);
+  green800: hsl(172, 50%, 28%);
+  green900: hsl(172, 51%, 22%);
+  blue100: hsl(210, 88%, 97%);
+  blue200: hsl(210, 86%, 88%);
+  blue300: hsl(210, 82%, 72%);
+  blue400: hsl(210, 80%, 62%);
+  blue500: hsl(210, 76%, 54%);
+  blue600: hsl(210, 72%, 48%);
+  blue700: hsl(210, 78%, 40%);
+  blue800: hsl(210, 84%, 30%);
+  blue900: hsl(210, 87%, 18%);
+}
 
-@value gray100: hsl(220, 20%, 97%);
-@value gray200: hsl(204, 14%, 89%);
-@value gray300: hsl(210, 14%, 84%);
-@value gray400: hsl(212, 14%, 80%);
-@value gray500: hsl(208, 12%, 72%);
-@value gray600: hsl(210, 10%, 58%);
-@value gray700: hsl(210, 10%, 42%);
-@value gray800: hsl(208, 8%, 36%);
-@value gray900: hsl(207, 6%, 23%);
+$white: hsl(255, 100%, 100%);
+$gray100: hsl(220, 20%, 97%);
+$gray200: hsl(204, 14%, 89%);
+$gray300: hsl(210, 14%, 84%);
+$gray400: hsl(212, 14%, 80%);
+$gray500: hsl(208, 12%, 72%);
+$gray600: hsl(210, 10%, 58%);
+$gray700: hsl(210, 10%, 42%);
+$gray800: hsl(208, 8%, 36%);
+$gray900: hsl(207, 6%, 23%);
 
-@value red100: hsl(356, 100%, 97%);
-@value red200: hsl(358, 93%, 86%);
-@value red300: hsl(358, 90%, 73%);
-@value red400: hsl(358, 86%, 64%);
-@value red500: hsl(358, 80%, 58%);
-@value red600: hsl(358, 71%, 48%);
-@value red700: hsl(358, 78%, 42%);
-@value red800: hsl(358, 88%, 32%);
-@value red900: hsl(358, 92%, 20%);
+$red100: hsl(356, 100%, 97%);
+$red200: hsl(358, 93%, 86%);
+$red300: hsl(358, 90%, 73%);
+$red400: hsl(358, 86%, 64%);
+$red500: hsl(358, 80%, 58%);
+$red600: hsl(358, 71%, 48%);
+$red700: hsl(358, 78%, 42%);
+$red800: hsl(358, 88%, 32%);
+$red900: hsl(358, 92%, 20%);
 
-@value orange100: hsl(28, 100%, 97%);
-@value orange200: hsl(30, 94%, 88%);
-@value orange300: hsl(31, 94%, 74%);
-@value orange400: hsl(33, 94%, 66%);
-@value orange500: hsl(33, 99%, 57%);
-@value orange600: hsl(33, 90%, 52%);
-@value orange700: hsl(31, 92%, 44%);
-@value orange800: hsl(30, 92%, 33%);
-@value orange900: hsl(28, 93%, 18%);
+$orange100: hsl(28, 100%, 97%);
+$orange200: hsl(30, 94%, 88%);
+$orange300: hsl(31, 94%, 74%);
+$orange400: hsl(33, 94%, 66%);
+$orange500: hsl(33, 99%, 57%);
+$orange600: hsl(33, 90%, 52%);
+$orange700: hsl(31, 92%, 44%);
+$orange800: hsl(30, 92%, 33%);
+$orange900: hsl(28, 93%, 18%);
 
-@value green100: hsl(154, 70%, 94%);
-@value green300: hsl(143, 56%, 79%);
-@value green400: hsl(149, 50%, 64%);
-@value green800: hsl(172, 50%, 28%);
-@value green900: hsl(172, 51%, 22%);
+$green100: hsl(154, 70%, 94%);
+$green300: hsl(143, 56%, 79%);
+$green400: hsl(149, 50%, 64%);
+$green800: hsl(172, 50%, 28%);
+$green900: hsl(172, 51%, 22%);
 
-@value blue100: hsl(210, 88%, 97%);
-@value blue200: hsl(210, 86%, 88%);
-@value blue300: hsl(210, 82%, 72%);
-@value blue400: hsl(210, 80%, 62%);
-@value blue500: hsl(210, 76%, 54%);
-@value blue600: hsl(210, 72%, 48%);
-@value blue700: hsl(210, 78%, 40%);
-@value blue800: hsl(210, 84%, 30%);
-@value blue900: hsl(210, 87%, 18%);
+$blue100: hsl(210, 88%, 97%);
+$blue200: hsl(210, 86%, 88%);
+$blue300: hsl(210, 82%, 72%);
+$blue400: hsl(210, 80%, 62%);
+$blue500: hsl(210, 76%, 54%);
+$blue600: hsl(210, 72%, 48%);
+$blue700: hsl(210, 78%, 40%);
+$blue800: hsl(210, 84%, 30%);
+$blue900: hsl(210, 87%, 18%);
 
-[data-color=white] { color: white !important; }
+[data-color=white] { color: $white !important; }
 
-[data-color=gray100] { color: gray100 !important; }
-[data-color=gray200] { color: gray200 !important; }
-[data-color=gray300] { color: gray300 !important; }
-[data-color=gray400] { color: gray400 !important; }
-[data-color=gray500] { color: gray500 !important; }
-[data-color=gray600] { color: gray600 !important; }
-[data-color=gray700] { color: gray700 !important; }
-[data-color=gray800] { color: gray800 !important; }
-[data-color=gray900] { color: gray900 !important; }
+[data-color=gray100] { color: $gray100 !important; }
+[data-color=gray200] { color: $gray200 !important; }
+[data-color=gray300] { color: $gray300 !important; }
+[data-color=gray400] { color: $gray400 !important; }
+[data-color=gray500] { color: $gray500 !important; }
+[data-color=gray600] { color: $gray600 !important; }
+[data-color=gray700] { color: $gray700 !important; }
+[data-color=gray800] { color: $gray800 !important; }
+[data-color=gray900] { color: $gray900 !important; }
 
-[data-color=red100] { color: red100 !important; }
-[data-color=red200] { color: red200 !important; }
-[data-color=red300] { color: red300 !important; }
-[data-color=red400] { color: red400 !important; }
-[data-color=red500] { color: red500 !important; }
-[data-color=red600] { color: red600 !important; }
-[data-color=red700] { color: red700 !important; }
-[data-color=red800] { color: red800 !important; }
-[data-color=red900] { color: red900 !important; }
+[data-color=red100] { color: $red100 !important; }
+[data-color=red200] { color: $red200 !important; }
+[data-color=red300] { color: $red300 !important; }
+[data-color=red400] { color: $red400 !important; }
+[data-color=red500] { color: $red500 !important; }
+[data-color=red600] { color: $red600 !important; }
+[data-color=red700] { color: $red700 !important; }
+[data-color=red800] { color: $red800 !important; }
+[data-color=red900] { color: $red900 !important; }
 
-[data-color=orange100] { color: orange100 !important; }
-[data-color=orange200] { color: orange200 !important; }
-[data-color=orange300] { color: orange300 !important; }
-[data-color=orange400] { color: orange400 !important; }
-[data-color=orange500] { color: orange500 !important; }
-[data-color=orange600] { color: orange600 !important; }
-[data-color=orange700] { color: orange700 !important; }
-[data-color=orange800] { color: orange800 !important; }
-[data-color=orange900] { color: orange900 !important; }
+[data-color=orange100] { color: $orange100 !important; }
+[data-color=orange200] { color: $orange200 !important; }
+[data-color=orange300] { color: $orange300 !important; }
+[data-color=orange400] { color: $orange400 !important; }
+[data-color=orange500] { color: $orange500 !important; }
+[data-color=orange600] { color: $orange600 !important; }
+[data-color=orange700] { color: $orange700 !important; }
+[data-color=orange800] { color: $orange800 !important; }
+[data-color=orange900] { color: $orange900 !important; }
 
-[data-color=green100] { color: green100 !important; }
-[data-color=green300] { color: green300 !important; }
-[data-color=green400] { color: green400 !important; }
-[data-color=green800] { color: green800 !important; }
-[data-color=green900] { color: green900 !important; }
+[data-color=green100] { color: $green100 !important; }
+[data-color=green300] { color: $green300 !important; }
+[data-color=green400] { color: $green400 !important; }
+[data-color=green800] { color: $green800 !important; }
+[data-color=green900] { color: $green900 !important; }
 
-[data-color=blue100] { color: blue100 !important; }
-[data-color=blue200] { color: blue200 !important; }
-[data-color=blue300] { color: blue300 !important; }
-[data-color=blue400] { color: blue400 !important; }
-[data-color=blue500] { color: blue500 !important; }
-[data-color=blue600] { color: blue600 !important; }
-[data-color=blue700] { color: blue700 !important; }
-[data-color=blue800] { color: blue800 !important; }
-[data-color=blue900] { color: blue900 !important; }
+[data-color=blue100] { color: $blue100 !important; }
+[data-color=blue200] { color: $blue200 !important; }
+[data-color=blue300] { color: $blue300 !important; }
+[data-color=blue400] { color: $blue400 !important; }
+[data-color=blue500] { color: $blue500 !important; }
+[data-color=blue600] { color: $blue600 !important; }
+[data-color=blue700] { color: $blue700 !important; }
+[data-color=blue800] { color: $blue800 !important; }
+[data-color=blue900] { color: $blue900 !important; }

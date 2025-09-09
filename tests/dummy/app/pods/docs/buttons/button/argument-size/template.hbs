@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="button-argument-size.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="button-argument-size.hbs">
     <Button @size="small">
       Save Changes
     </Button>
@@ -39,7 +39,7 @@
     <Button @size="large" @variant="red-secondary">
       Save Changes
     </Button>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "button-argument-size.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="button-argument-size.hbs"/>
+</DocsDemo>

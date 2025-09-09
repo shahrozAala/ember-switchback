@@ -1,6 +1,6 @@
 /* stylelint-disable font-family-no-missing-generic-family-keyword */
 
-@value font700, font200 from "@outdoorsyco/ember-switchback/styles/typography";
+$font200: normal normal 400 normal 16px/1.5 sans-serif;
 
 .Accordion {
   display: grid;
@@ -22,7 +22,7 @@
 
 .title {
   grid-area: title;
-  font: font200;
+  font: $font200;
   font-weight: 600;
   cursor: pointer;
   align-self: center !important;

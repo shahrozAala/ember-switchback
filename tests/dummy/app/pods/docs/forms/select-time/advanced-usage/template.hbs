@@ -1,12 +1,12 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="select-time-advanced-usage.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="select-time-advanced-usage.hbs">
     <SelectTime
       @value={{this.value}}
       @onChange={{action (mut this.value)}} as |time|>
       {{time}}
     </SelectTime>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "select-time-advanced-usage.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="select-time-advanced-usage.hbs"/>
+</DocsDemo>
 

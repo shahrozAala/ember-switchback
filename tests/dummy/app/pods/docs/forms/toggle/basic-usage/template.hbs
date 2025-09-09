@@ -1,11 +1,11 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="toggle-basic-usage.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="toggle-basic-usage.hbs">
     <Toggle
       @value={{this.value}}
       @onChange={{fn (mut this.value)}}>
       Click to enable or disable the feature.
     </Toggle>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "toggle-basic-usage.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="toggle-basic-usage.hbs"/>
+</DocsDemo>

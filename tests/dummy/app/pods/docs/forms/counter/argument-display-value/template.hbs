@@ -1,10 +1,10 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="counter-argument-display-value.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="counter-argument-display-value.hbs">
     <Counter
       @value={{this.value}}
       @displayValue={{concat "$" (or this.value 0) ".00"}}
       @onChange={{action (mut this.value)}} />
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "counter-argument-display-value.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="counter-argument-display-value.hbs"/>
+</DocsDemo>

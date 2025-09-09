@@ -1,9 +1,9 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="prompts-method-question.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="prompts-method-question.hbs">
     <Button {{on "click" this.showPrompt}}>
       Show Question
     </Button>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "prompts-method-question.js" label="component.js"}}
-{{/docs-demo}}
+  <demo.snippet @name="prompts-method-question.js" @label="component.js"/>
+</DocsDemo>

@@ -1,10 +1,10 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="input-attribute-placeholder.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="input-attribute-placeholder.hbs">
     <TextInput
       @value={{this.value}}
       @onChange={{fn (mut this.value)}}
       placeholder="Email address" />
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "input-attribute-placeholder.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="input-attribute-placeholder.hbs"/>
+</DocsDemo>

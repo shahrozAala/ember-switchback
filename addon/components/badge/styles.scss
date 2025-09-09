@@ -1,4 +1,7 @@
-@value brand100, brand800 from "theme";
+$blue100: hsl(210, 88%, 97%);
+$blue800: hsl(210, 84%, 30%);
+$gray200: hsl(204, 14%, 89%);
+$gray900: hsl(207, 6%, 23%);
 
 .Badge {
   display: inline-block;
@@ -13,13 +16,11 @@
 }
 
 .Badge[data-variant=brand] {
-  background: brand100;
-  color: brand800;
+  background: $blue100;
+  color: $blue800;
 }
 
-@value gray200, gray900 from "@outdoorsyco/ember-switchback/styles/color";
-
 .Badge[data-variant=gray] {
-  background: gray200;
-  color: gray900;
+  background: $gray200;
+  color: $gray900;
 }

@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="button-argument-errored.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="button-argument-errored.hbs">
     <Button @errored={{true}}>
       View Profile
     </Button>
@@ -11,7 +11,7 @@
     <Button @errored={{true}} @variant="red-secondary">
       Delete
     </Button>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "button-argument-errored.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="button-argument-errored.hbs"/>
+</DocsDemo>

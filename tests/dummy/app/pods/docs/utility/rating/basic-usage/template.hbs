@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="rating-basic-usage.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="rating-basic-usage.hbs">
     <Rating
       {{style margin="all-1"}}
       @rating={{4}}
@@ -9,7 +9,7 @@
       {{style margin="all-1"}}
       @rating={{3.5}}
       @count={{9}} />
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "rating-basic-usage.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="rating-basic-usage.hbs"/>
+</DocsDemo>

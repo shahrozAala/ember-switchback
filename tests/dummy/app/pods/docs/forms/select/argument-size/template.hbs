@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="select-argument-size.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="select-argument-size.hbs">
     <Select
       @size="medium"
       @value={{this.value}}
@@ -18,8 +18,8 @@
       @placeholder="Large" as |option|>
       {{option}}
     </Select>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "select-argument-size.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="select-argument-size.hbs"/>
+</DocsDemo>
 

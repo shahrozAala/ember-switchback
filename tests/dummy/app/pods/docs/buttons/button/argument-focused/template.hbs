@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="button-argument-focused.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="button-argument-focused.hbs">
     <Button @focused={{true}}>
       View Profile
     </Button>
@@ -11,7 +11,7 @@
     <Button @focused={{true}} @variant="red-secondary">
       Delete
     </Button>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "button-argument-focused.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="button-argument-focused.hbs"/>
+</DocsDemo>

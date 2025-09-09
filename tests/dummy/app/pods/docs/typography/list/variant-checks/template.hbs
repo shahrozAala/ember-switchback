@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="list-variant-checks.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="list-variant-checks.hbs">
     <List @variant="checks" as |l|>
       <l.Item>
         Camper Van
@@ -11,7 +11,7 @@
         15'
       </l.Item>
     </List>
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "list-variant-checks.hbs"}}
-{{/docs-demo}}
+  <demo.snippet @name="list-variant-checks.hbs"/>
+</DocsDemo>

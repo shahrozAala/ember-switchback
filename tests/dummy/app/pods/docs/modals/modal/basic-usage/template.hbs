@@ -1,5 +1,5 @@
-{{#docs-demo as |demo|}}
-  {{#demo.example name="modal-basic-usage.hbs"}}
+<DocsDemo as |demo|>
+  <demo.example @name="modal-basic-usage.hbs">
     <Button {{on "click" (action (mut this.showModal) (not this.showModal))}}>
       Show Modal
     </Button>
@@ -28,8 +28,8 @@
         </Layout::Modal::Default>
       </Modal>
     {{/if}}
-  {{/demo.example}}
+  </demo.example>
 
-  {{demo.snippet "modal-basic-usage.hbs"}}
-  {{demo.snippet "modal-basic-usage.js" label="component.js"}}
-{{/docs-demo}}
+  <demo.snippet @name="modal-basic-usage.hbs"/>
+  <demo.snippet @name="modal-basic-usage.js" @label="component.js"/>
+</DocsDemo>
