@@ -12,7 +12,7 @@ module('Integration | Component | Accordion', function (hooks) {
   test('Percy and a11y', async function (assert) {
     await render(hbs`
       <Frame {{style padding="all-1"}}>
-        <Accordion>
+        <Accordion data-test-accordion>
           <:title>
             1997 Airstream Flying Cloud
           </:title>
@@ -37,7 +37,7 @@ module('Integration | Component | Accordion', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-accordion]');
     assert.ok(true, 'No a11y errors found.');
   });
 

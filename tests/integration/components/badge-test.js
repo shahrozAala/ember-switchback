@@ -11,7 +11,7 @@ module('Integration | Component | Badge', function (hooks) {
   test('Percy and a11y', async function (assert) {
     getRootElement().setAttribute('tabIndex', '0');
     await render(hbs`
-      <Frame {{style padding="all-1"}}>
+      <Frame data-test-badge-container {{style padding="all-1"}}>
         <Heading {{style margin="y-1"}}>brand</Heading>
 
         <Badge>
@@ -31,7 +31,7 @@ module('Integration | Component | Badge', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-badge-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 });

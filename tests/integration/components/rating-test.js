@@ -11,7 +11,7 @@ module('Integration | Component | rating', function (hooks) {
   test('Percy and a11y', async function (assert) {
     getRootElement().setAttribute('tabIndex', '0');
     await render(hbs`
-      <Frame {{style padding="all-1.5"}}>
+      <Frame data-test-rating-container {{style padding="all-1.5"}}>
         <Rating
           @rating={{0}}
           @count={{20}} />
@@ -111,7 +111,7 @@ module('Integration | Component | rating', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-rating-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 

@@ -25,7 +25,7 @@ module('Integration | Component | Range', function (hooks) {
     this.set('onChange', onChange);
 
     await render(hbs`
-      <Frame {{style padding="all-2" margin="all-1"}}>
+      <Frame data-test-range-container {{style padding="all-2" margin="all-1"}}>
         <Heading {{style margin="bottom-1"}}>Normal</Heading>
 
         <Range
@@ -54,7 +54,7 @@ module('Integration | Component | Range', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-range-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 

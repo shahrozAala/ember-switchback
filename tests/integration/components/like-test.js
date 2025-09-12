@@ -11,7 +11,7 @@ module('Integration | Component | like', function (hooks) {
   test('Percy and a11y', async function (assert) {
     getRootElement().setAttribute('tabIndex', '0');
     await render(hbs`
-      <BackgroundHelper>
+      <BackgroundHelper data-test-like-container >
         <Like @value={{true}} />
         <Like @value={{false}} @count="20" />
       </BackgroundHelper>
@@ -20,7 +20,7 @@ module('Integration | Component | like', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-like-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 

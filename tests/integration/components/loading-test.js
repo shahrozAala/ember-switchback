@@ -9,10 +9,10 @@ module('Integration | Component | Loading', function (hooks) {
 
   test('It renders', async function (assert) {
     await render(hbs`
-      <Loading />
+      <Loading data-test-loading-container />
     `);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-loading-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 });

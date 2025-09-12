@@ -16,7 +16,7 @@ module('Integration | Component | Button', function (hooks) {
         </symbol>
       </svg>
 
-      <Frame {{style padding="all-1"}}>
+      <Frame data-test-button-container {{style padding="all-1"}}>
         {{#each (array "gray-secondary" "gray-tertiary" "brand-primary" "brand-secondary" "brand-tertiary" "red-primary" "red-secondary" "filter-activated" "green-light-secondary") as |variant|}}
           <Heading {{style margin="y-1"}}>{{variant}}</Heading>
 
@@ -128,7 +128,7 @@ module('Integration | Component | Button', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-button-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 

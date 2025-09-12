@@ -9,10 +9,12 @@ module('Integration | Component | Hr', function (hooks) {
 
   test('A11y', async function (assert) {
     await render(hbs`
-      <Hr />
+      <div data-test-hr-container>
+        <Hr />
+      </div>
     `);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-hr-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 });

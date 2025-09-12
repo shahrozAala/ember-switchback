@@ -14,7 +14,7 @@ module('Integration | Component | Toggle', function (hooks) {
     this.set('nonbooleanValue', 'foo');
 
     await render(hbs`
-      <Frame {{style padding="all-1" margin="all-1"}}>
+      <Frame data-test-toggle-container {{style padding="all-1" margin="all-1"}}>
         <Toggle @value={{this.trueValue}}>
           True
         </Toggle>
@@ -59,7 +59,7 @@ module('Integration | Component | Toggle', function (hooks) {
     percySnapshot(assert);
     assert.ok(true, 'Percy screenshot taken.');
 
-    await a11yAudit();
+    await a11yAudit('[data-test-toggle-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 

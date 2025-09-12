@@ -137,7 +137,7 @@ module('Unit | Service | prompt', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-modal]');
     assert.ok(true, 'No a11y errors found.');
 
     await click('[data-test-cancel]');
@@ -177,7 +177,7 @@ module('Unit | Service | prompt', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-modal]');
     assert.ok(true, 'No a11y errors found.');
 
     await click('[data-test-accept]');

@@ -13,7 +13,7 @@ module('Integration | Component | TextInput + TextareaInput', function (hooks) {
     this.set('value', '20.00');
 
     await render(hbs`
-      <Frame {{style padding="all-1" margin="all-1"}}>
+      <Frame data-test-textinput-container {{style padding="all-1" margin="all-1"}}>
         <TextInput
           @value={{this.emptyValue}}
           @onChange={{fn (mut this.emptyValue)}}
@@ -217,7 +217,7 @@ module('Integration | Component | TextInput + TextareaInput', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[ data-test-textinput-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 

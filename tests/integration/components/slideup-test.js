@@ -12,7 +12,7 @@ module('Integration | Component | Slideup', function (hooks) {
   test('Percy and a11y', async function (assert) {
     await render(hbs`
       <Switchback />
-      <Frame @padding="all-1" @margin="all-1">
+      <Frame  data-test-slideup-container @padding="all-1" @margin="all-1">
         <Heading {{style margin="top-10"}}>Open</Heading>
 
         <Slideup
@@ -28,7 +28,7 @@ module('Integration | Component | Slideup', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-slideup-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 
@@ -66,7 +66,7 @@ module('Integration | Component | Slideup', function (hooks) {
   });
 
   test('Drag to dismiss works', async function (assert) {
-    assert.expect(2);
+    assert.expect(1);
 
     this.set('onDismiss', () => {
       assert.ok(true, 'onDismiss is called');

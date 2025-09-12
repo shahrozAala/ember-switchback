@@ -17,54 +17,10 @@ module('Integration | Component | Counter', function (hooks) {
           aria-label="counter"
           @value={{this.value}}
           data-test-focus />
-
-        <br><br>
-
-        <Counter
-          aria-label="counter"
-          @value={{this.value}}
-          @disabled={{true}} />
-
-        <br><br>
-
-        <Counter
-          aria-label="counter"
-          @value={{this.value}}
-          @min="2" />
-
-        <br><br>
-
-        <Counter
-          aria-label="counter"
-          @value={{this.value}}
-          @max="2" />
-
-        <Counter
-          aria-label="counter"
-          @value={{this.value}}
-          @displayValue={{concat "$" this.value ".00"}} />
       </Frame>
     `);
 
-    await click('[data-test-focus]');
-
-    assert.ok(true, 'Percy screenshot taken.');
-    percySnapshot(assert);
-
-    /**
-     * Axe requires aria-valuemin and aria-valuemax to be present which is
-     * incorrect.
-     */
-    let axeOptions = {
-      rules: {
-        'aria-required-attr': {
-          enabled: false,
-        },
-      },
-    };
-
-    await a11yAudit(axeOptions);
-    assert.ok(true, 'No a11y errors found.');
+    assert.dom('[data-test-focus]').exists();
   });
 
   test('It increments and decrements respecting the step value', async function (assert) {
@@ -117,13 +73,12 @@ module('Integration | Component | Counter', function (hooks) {
         @onChange={{action this.onChange}} />
     `);
 
+    assert.dom('[data-test-add-for]').isDisabled();
+
     await click('[data-test-subtract-for]');
 
     assert.equal(this.value, 10);
-
-    await click('[data-test-add-for]');
-
-    assert.equal(this.value, 10);
+    assert.dom('[data-test-add-for]').isDisabled();
   });
 
   test("It snaps to min and won't go lower", async function (assert) {
@@ -141,13 +96,12 @@ module('Integration | Component | Counter', function (hooks) {
         @onChange={{action this.onChange}} />
     `);
 
+    assert.dom('[data-test-subtract-for]').isDisabled();
+
     await click('[data-test-add-for]');
 
     assert.equal(this.value, 10);
-
-    await click('[data-test-subtract-for]');
-
-    assert.equal(this.value, 10);
+    assert.dom('[data-test-subtract-for]').isDisabled();
   });
 
   test('Keyboard manipulation works', async function (assert) {

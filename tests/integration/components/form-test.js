@@ -20,7 +20,7 @@ module('Integration | Component | Form', function (hooks) {
     this.set('onSubmit', onSubmit);
 
     await render(hbs`
-      <Frame {{style padding="all-1" margin="all-1"}}>
+      <Frame data-test-form-container {{style padding="all-1" margin="all-1"}}>
         <Form @onSubmit={{action this.onSubmit}} as |f|>
           <Field>
             <Label for="name">Name</Label>
@@ -93,12 +93,12 @@ module('Integration | Component | Form', function (hooks) {
     await click('[data-submit-button-two]');
     await waitFor('[data-test-form-error]');
 
-    await a11yAudit();
+    await a11yAudit('[data-test-form-container]');
     assert.ok(true, 'No a11y errors found.');
 
     await click('[data-submit-button]');
 
-    await a11yAudit();
+    await a11yAudit('[data-test-form-container]');
     assert.ok(true, 'No a11y errors found post submit.');
 
     assert.ok(true, 'Percy screenshot taken.');

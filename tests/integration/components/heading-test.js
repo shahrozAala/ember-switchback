@@ -10,12 +10,12 @@ module('Integration | Component | Heading', function (hooks) {
   test('A11y', async function (assert) {
     getRootElement().setAttribute('tabIndex', '0');
     await render(hbs`
-      <Heading>
+      <Heading data-test-heading-container>
         template block text
       </Heading>
     `);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-heading-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 

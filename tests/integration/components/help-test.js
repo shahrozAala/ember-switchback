@@ -12,7 +12,7 @@ module('Integration | Component | Help', function (hooks) {
     await render(hbs`
       <Switchback />
 
-      <Frame {{style padding="all-3" margin="all-1"}}>
+      <Frame data-test-help-container {{style padding="all-3" margin="all-1"}}>
         <Help @size="small">
           This is test content
         </Help>
@@ -45,7 +45,7 @@ module('Integration | Component | Help', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-help-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 });

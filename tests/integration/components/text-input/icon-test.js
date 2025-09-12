@@ -10,7 +10,7 @@ module('Integration | Component | TextInput/Icon', function (hooks) {
 
   test('Percy and a11y', async function (assert) {
     await render(hbs`
-      <Frame {{style margin="all-1" padding="all-1"}}>
+      <Frame data-test-textinput-icon {{style margin="all-1" padding="all-1"}}>
         <TextInput
           @value={{this.value}}
           @onChange={{fn (mut this.value)}}
@@ -45,7 +45,7 @@ module('Integration | Component | TextInput/Icon', function (hooks) {
     await percySnapshot(assert);
     assert.ok(true, 'Percy screenshot taken.');
 
-    await a11yAudit();
+    await a11yAudit('[data-test-textinput-icon]');
     assert.ok(true, 'No a11y errors found.');
   });
 });

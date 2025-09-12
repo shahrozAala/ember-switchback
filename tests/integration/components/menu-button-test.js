@@ -27,7 +27,7 @@ module('Integration | Component | Menu Button', function (hooks) {
         }
       </style>
 
-      <Frame {{style padding="all-12" margin="all-1"}}>
+      <Frame data-test-menu-button-container {{style padding="all-12" margin="all-1"}}>
         <Heading>Open</Heading>
 
         <MenuButton
@@ -77,7 +77,7 @@ module('Integration | Component | Menu Button', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-menu-button-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 

@@ -14,7 +14,7 @@ module('Integration | Component | Checkbox', function (hooks) {
     this.set('mixedValue', 'mixed');
 
     await render(hbs`
-      <Frame {{style padding="all-1" margin="all-1"}}>
+      <Frame data-test-checkbox-container {{style padding="all-1" margin="all-1"}}>
         <Heading {{style margin="bottom-1"}}>Normal</Heading>
 
         <Field>
@@ -105,7 +105,7 @@ module('Integration | Component | Checkbox', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-checkbox-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 

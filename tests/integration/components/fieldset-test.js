@@ -3,22 +3,24 @@ import { percySnapshot } from 'ember-percy';
 import { render, focus, blur, settled } from '@ember/test-helpers';
 import hbs from 'htmlbars-inline-precompile';
 import { setupRenderingTest } from 'ember-qunit';
-import a11yAudit from 'ember-a11y-testing/test-support/audit';
+import { a11yAudit } from 'ember-a11y-testing/test-support';
 
 module('Integration | Component | Fieldset', function (hooks) {
   setupRenderingTest(hooks);
 
   test('Percy and a11y', async function (assert) {
-    this.set('number', '');
-    this.set('expiry', '');
-    this.set('vcc', '');
-    this.set('country', '');
-    this.set('onchange', () => {});
-    this.set('options', ['Canada', 'United Sates', 'Mexico']);
+    this.setProperties({
+      number: '',
+      expiry: '',
+      vcc: '',
+      country: '',
+      onchange: () => {},
+      options: ['Canada', 'United States', 'Mexico'],
+    });
 
     await render(hbs`
       <Switchback />
-      <Frame {{style padding="all-1" margin="all-1"}}>
+      <Frame data-test-fieldset-container {{style padding="all-1" margin="all-1"}}>
         <Label for="cardnumber">Credit card</Label>
         <Fieldset {{style margin="bottom-1"}} as |g|>
           <g.Row>
@@ -81,7 +83,7 @@ module('Integration | Component | Fieldset', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-fieldset-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 });

@@ -10,7 +10,7 @@ module('Integration | Component | Close', function (hooks) {
 
   test('Percy and a11y', async function (assert) {
     await render(hbs`
-      <Frame {{style padding="all-2" margin="all-1"}}>
+      <Frame data-test-close-container {{style padding="all-2" margin="all-1"}}>
         <Close />
       </Frame>
     `);
@@ -18,7 +18,7 @@ module('Integration | Component | Close', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-close-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 });

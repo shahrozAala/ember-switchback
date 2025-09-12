@@ -11,82 +11,84 @@ module('Integration | Component | Frame', function (hooks) {
   test('Percy and a11y', async function (assert) {
     getRootElement().setAttribute('tabIndex', '0');
     await render(hbs`
-      <Frame>
-        default
-      </Frame>
+      <div data-test-frame-container>
+        <Frame>
+          default
+        </Frame>
 
-      <br>
+        <br>
 
-      <Frame
-        @highlight="left-red"
-        {{style padding="all-1"}}>
-        left-red<br>
-        padding=all-1
-      </Frame>
+        <Frame
+          @highlight="left-red"
+          {{style padding="all-1"}}>
+          left-red<br>
+          padding=all-1
+        </Frame>
 
-      <br>
+        <br>
 
-      <Frame
-        @highlight="left-green"
-        {{style margin="all-1"}}>
-        left-green<br>
-        margin=all-1
-      </Frame>
+        <Frame
+          @highlight="left-green"
+          {{style margin="all-1"}}>
+          left-green<br>
+          margin=all-1
+        </Frame>
 
-      <br>
+        <br>
 
-      <Frame
-        @highlight="left-orange">
-        left-orange
-      </Frame>
+        <Frame
+          @highlight="left-orange">
+          left-orange
+        </Frame>
 
-      <br>
+        <br>
 
-      <Frame
-        @highlight="left-blue">
-        left-blue
-      </Frame>
+        <Frame
+          @highlight="left-blue">
+          left-blue
+        </Frame>
 
-      <br>
+        <br>
 
-      <Frame
-        @highlight="top-red">
-        top-red
-      </Frame>
+        <Frame
+          @highlight="top-red">
+          top-red
+        </Frame>
 
-      <br>
+        <br>
 
-      <Frame
-        @highlight="top-green">
-        top-green
-      </Frame>
+        <Frame
+          @highlight="top-green">
+          top-green
+        </Frame>
 
-      <br>
+        <br>
 
-      <Frame
-        @highlight="top-orange">
-        top-orange
-      </Frame>
+        <Frame
+          @highlight="top-orange">
+          top-orange
+        </Frame>
 
-      <br>
+        <br>
 
-      <Frame
-        @highlight="top-blue">
-        top-blue
-      </Frame>
+        <Frame
+          @highlight="top-blue">
+          top-blue
+        </Frame>
 
-      <br>
+        <br>
 
-      <Frame
-        @selected={{true}}>
-        Selected
-      </Frame>
+        <Frame
+          @selected={{true}}>
+          Selected
+        </Frame>
+      </div>
     `);
 
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-frame-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 
@@ -104,11 +106,11 @@ module('Integration | Component | Frame', function (hooks) {
   test('onClick and onKeyDown works', async function (assert) {
     assert.expect(3);
 
-    this.set('onClick', function () {
+    this.set('onClick', () => {
       assert.deepEqual(true, true, 'onClick function gets called.');
     });
 
-    this.set('onKeyDown', function () {
+    this.set('onKeyDown', () => {
       assert.deepEqual(true, true, 'onKeyDown function gets called.');
     });
 

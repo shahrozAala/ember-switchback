@@ -18,7 +18,7 @@ module('Integration | Component | Popup', function (hooks) {
         }
       </style>
 
-      <Frame {{style padding="all-10" margin="all-1"}}>
+      <Frame data-test-popup-container {{style padding="all-10" margin="all-1"}}>
         <Button id="target-top">
           Top Target
         </Button>
@@ -101,7 +101,7 @@ module('Integration | Component | Popup', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-popup-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 });

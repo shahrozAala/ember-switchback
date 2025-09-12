@@ -13,7 +13,7 @@ module('Integration | Component | Radioset', function (hooks) {
     this.set('emptyValue', '');
 
     await render(hbs`
-      <Frame {{style padding="all-1" margin="all-1"}}>
+      <Frame data-test-radioset-container {{style padding="all-1" margin="all-1"}}>
         <Radioset
           @value={{this.value}}
           @onChange={{fn (mut this.value)}} as |r|>
@@ -54,7 +54,7 @@ module('Integration | Component | Radioset', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit();
+    await a11yAudit('[data-test-radioset-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 
