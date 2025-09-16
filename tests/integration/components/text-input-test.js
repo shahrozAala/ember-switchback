@@ -217,7 +217,7 @@ module('Integration | Component | TextInput + TextareaInput', function (hooks) {
     assert.ok(true, 'Percy screenshot taken.');
     percySnapshot(assert);
 
-    await a11yAudit('[ data-test-textinput-container]');
+    await a11yAudit('[data-test-textinput-container]');
     assert.ok(true, 'No a11y errors found.');
   });
 
