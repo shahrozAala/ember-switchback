@@ -1,9 +1,7 @@
 import { module, test } from 'qunit';
-import { percySnapshot } from 'ember-percy';
 import { render, click, triggerKeyEvent } from '@ember/test-helpers';
 import hbs from 'htmlbars-inline-precompile';
 import { setupRenderingTest } from 'ember-qunit';
-import a11yAudit from 'ember-a11y-testing/test-support/audit';
 
 module('Integration | Component | Counter', function (hooks) {
   setupRenderingTest(hooks);

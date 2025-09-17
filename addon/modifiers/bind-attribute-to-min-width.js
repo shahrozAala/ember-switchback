@@ -14,7 +14,6 @@ function bindAttributeToMinWidth(element, _, { attribute }) {
   // Also observe the children for content changes
   Array.from(element.children).forEach(child => resizeObserver.observe(child));
 
-
   window.addEventListener('resize', updateAttribute);
 
   schedule('afterRender', this, updateAttribute);
