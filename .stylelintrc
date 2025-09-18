@@ -1,23 +1,50 @@
 {
-  extends: 'stylelint-config-recommended-scss',
-  rules: {
-    'color-no-hex': true,
-    'at-rule-no-unknown': null,
-    'scss/at-rule-no-unknown': [true, {
-        'ignoreAtRules': ['value']
-      }],
-    'no-descending-specificity': null,
-    'unit-whitelist': ['rem', '%', 's', 'px', 'em', 'vw', 'vh', 'ch', 'deg', 'fr'],
-    'string-quotes': 'double',
-    'selector-attribute-quotes': 'never',
-    'function-url-quotes': 'always',
-    'at-rule-no-vendor-prefix': true,
-    'media-feature-name-no-vendor-prefix': true,
-    'property-no-vendor-prefix': true,
-    'selector-no-vendor-prefix': true,
-    'value-no-vendor-prefix': true,
-    'max-nesting-depth': 3,
-    'selector-max-compound-selectors': 3,
-    'max-line-length': 200
+  "extends": "stylelint-config-recommended-scss",
+  "customSyntax": "postcss-scss",
+  "rules": {
+    "color-no-hex": true,
+    "at-rule-no-unknown": null,
+    "scss/at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": ["value"]
+      }
+    ],
+    "no-descending-specificity": null,
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": ["export"]
+      }
+    ],
+    "property-no-unknown": [
+      true,
+      {
+        "ignoreSelectors": [":export"],
+        "ignoreProperties": [
+          "white", "gray100", "gray200", "gray300", "gray400", "gray500", "gray600", "gray700", "gray800", "gray900",
+          "red100", "red200", "red300", "red400", "red500", "red600", "red700", "red800", "red900",
+          "orange100", "orange200", "orange300", "orange400", "orange500", "orange600", "orange700", "orange800", "orange900",
+          "green100", "green300", "green400", "green800", "green900",
+          "blue100", "blue200", "blue300", "blue400", "blue500", "blue600", "blue700", "blue800", "blue900",
+          "insetShadow100", "raisedShadow100", "raisedShadow200", "raisedShadow300", "raisedShadow400", "raisedShadow500", "raisedShadow600",
+          "raisedGray100", "raisedGray200", "raisedGray300", "raisedGray400", "raisedGray500", "raisedGray600",
+          "negativeGray500", "focusedShadow100", "erroredShadow100",
+          "font100", "font200", "font300", "font400", "font500", "font600", "font700", "font800", "font900"
+        ]
+      }
+    ],
+    "unit-allowed-list": ["rem", "%", "s", "px", "em", "vw", "vh", "ch", "deg", "fr"],
+    "string-quotes": "double",
+    "selector-attribute-quotes": "never",
+    "function-url-quotes": "always",
+    "at-rule-no-vendor-prefix": true,
+    "media-feature-name-no-vendor-prefix": true,
+    "property-no-vendor-prefix": true,
+    "selector-no-vendor-prefix": true,
+    "value-no-vendor-prefix": true,
+    "max-nesting-depth": 3,
+    "selector-max-compound-selectors": 3,
+    "max-line-length": 200
   }
 }
