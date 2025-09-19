@@ -6,11 +6,15 @@ module.exports = {
   launch_in_ci: ['Chrome'],
   launch_in_dev: ['Chrome'],
   browser_start_timeout: 120,
+  test_page_timeout: 300,
+  browser_disconnect_timeout: 300,
+  browser_reconnect_timeout: 300,
   browser_args: {
     Chrome: {
       ci: [
         // --no-sandbox is needed when running Chrome inside a container
         process.env.CI ? '--no-sandbox' : null,
+        process.env.CI ? '--disable-gpu' : null,
         '--headless',
         '--disable-dev-shm-usage',
         '--disable-software-rasterizer',
